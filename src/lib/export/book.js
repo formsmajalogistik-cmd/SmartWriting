@@ -16,6 +16,7 @@
 //   • no hyphenation support, so justified German lines can run loose.
 import { countWords } from '../progress.js'
 import { isMentionedLoc } from '../presence.js'
+import { primaryTitle } from '../titles.js'
 
 const MM = 2.834645669 // 1 mm in PDF points
 
@@ -116,6 +117,13 @@ export function shapeProse(nodes) {
 
 // ---- per-chapter info page -------------------------------------------------
 
+// "Name (Haupttitel)" — the primary title rides along on the info page.
+function withTitle(character) {
+  if (!character) return '(unbekannt)'
+  const t = primaryTitle(character)
+  return t ? `${character.name} (${t})` : character.name
+}
+
 // Where each PRESENT character starts and (optionally) ends this chapter.
 // Characters only mentioned are listed separately (mentionedLines) and never
 // carry a place.
@@ -126,7 +134,7 @@ function characterLines(chapter, snapshot) {
   )
   return rows
     .map((l) => {
-      const name = snapshot.characters?.find((c) => c.id === l.character_id)?.name || '(unbekannt)'
+      const name = withTitle(snapshot.characters?.find((c) => c.id === l.character_id))
       const from = placeName(l.place_id)
       const to = placeName(l.end_place_id)
       // "→" is not in WinAnsi, which the standard PDF fonts use — spell it out.
@@ -140,7 +148,7 @@ function characterLines(chapter, snapshot) {
 function mentionedLines(chapter, snapshot) {
   return (snapshot.locations || [])
     .filter((l) => l.chapter_id === chapter.id && l.character_id && isMentionedLoc(l))
-    .map((l) => snapshot.characters?.find((c) => c.id === l.character_id)?.name || '(unbekannt)')
+    .map((l) => withTitle(snapshot.characters?.find((c) => c.id === l.character_id)))
     .sort((a, b) => a.localeCompare(b))
 }
 

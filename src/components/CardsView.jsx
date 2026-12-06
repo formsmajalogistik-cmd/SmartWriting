@@ -8,6 +8,7 @@ import ListField from './ListField.jsx'
 import CharacterRelations from './CharacterRelations.jsx'
 import { aliasWarning as sharedAliasWarning } from '../lib/aliases.js'
 import { matchesBookFilter, bookPresence, setBookPresencePatch } from '../lib/presence.js'
+import { characterSearchMatch, primaryTitle } from '../lib/titles.js'
 
 // Generic worldbuilding cards view: a list of cards on the left, a detail
 // editor on the right. Driven by a config (see cardConfig.js) so Characters
@@ -70,7 +71,8 @@ export default function CardsView({ config, items, onCreate, onUpdate, onDelete,
         return false
       }
       if (onlyProvisional && it.name_final) return false
-      if (q && !it.name.toLowerCase().includes(q)) return false
+      // Characters are found by name, alias or title; places by name.
+      if (q && (config.titles ? !characterSearchMatch(it, q) : !it.name.toLowerCase().includes(q))) return false
       return true
     })
   }, [items, search, onlyProvisional, activeTab, roleFilter, statusFilter, books, activeBookId, bookFilterId, includeMentioned, config.filters])
@@ -175,6 +177,15 @@ export default function CardsView({ config, items, onCreate, onUpdate, onDelete,
                     return st ? <span className={`char-status st-${st}`}>{st}</span> : null
                   })()}
                 </div>
+                {config.titles && (() => {
+                  const m = search.trim() ? characterSearchMatch(it, search) : null
+                  const t = m?.via === 'title' ? m.text : primaryTitle(it)
+                  return t ? (
+                    <span className={`char-title card-item-title ${m?.via === 'title' ? 'match' : ''}`} title={t}>
+                      {t}
+                    </span>
+                  ) : null
+                })()}
                 <span className="card-item-sub">
                   {config.subtitleKeys
                     .map((k) => subtitleValue(it, k))
@@ -246,6 +257,9 @@ function buildDraft(config, card) {
   }
   if (config.aliases) {
     cardObj.aliases = Array.isArray(card.card?.aliases) ? card.card.aliases : []
+  }
+  if (config.titles) {
+    cardObj.titles = Array.isArray(card.card?.titles) ? card.card.titles : []
   }
   return { ...top, card: cardObj }
 }
@@ -380,13 +394,20 @@ function CardEditor({ config, card, onUpdate, onDelete }) {
   return (
     <div className="card-editor">
       <div className="card-editor-head">
-        <input
-          className="card-name-input"
-          value={draft.name}
-          placeholder={`Name der ${config.singular}`}
-          onChange={(e) => setTop('name', e.target.value)}
-          onBlur={onNameBlur}
-        />
+        <div className="card-name-wrap">
+          <input
+            className="card-name-input"
+            value={draft.name}
+            placeholder={`Name der ${config.singular}`}
+            onChange={(e) => setTop('name', e.target.value)}
+            onBlur={onNameBlur}
+          />
+          {config.titles && draft.card.titles?.[0] && (
+            <span className="char-title card-head-title" title={draft.card.titles.join(' · ')}>
+              {draft.card.titles[0]}
+            </span>
+          )}
+        </div>
         <label className="checkbox name-final">
           <input
             type="checkbox"
@@ -402,6 +423,20 @@ function CardEditor({ config, card, onUpdate, onDelete }) {
       {!draft.name_final && (
         <div className="provisional-note">
           <span className="badge provisional">provisorisch</span> Name noch nicht festgelegt.
+        </div>
+      )}
+
+      {config.titles && (
+        <div className="alias-block title-block">
+          <ListField
+            label="Titel"
+            placeholder="z. B. Herrin der Stürme …"
+            hint="Der erste Titel steht klein unter dem Namen. Reihenfolge per Ziehen oder mit den Pfeilen. Titel sind suchbar, aber keine #Links — für einen Link eine Kurzform als Alias anlegen."
+            value={draft.card.titles}
+            onChange={(arr) => setCardField('titles', arr)}
+            reorderable
+            firstLabel="Haupttitel"
+          />
         </div>
       )}
 

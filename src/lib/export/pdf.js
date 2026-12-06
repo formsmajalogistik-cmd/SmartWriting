@@ -34,6 +34,7 @@ import {
   bodyNumbering,
   chapterPageCounts,
 } from './book.js'
+import { cardPdfNodes } from './cardPdf.js'
 
 export { TRIM_PRESETS, DEFAULT_TRIM }
 
@@ -338,18 +339,6 @@ async function portraitToJpegDataUrl(card, getPortraitUrl) {
   return canvas.toDataURL('image/jpeg', 0.9)
 }
 
-function fieldRows(card, fields, fromCard) {
-  const rows = []
-  for (const f of fields) {
-    let v = fromCard ? card.card?.[f.key] : card[f.key]
-    if (Array.isArray(v)) v = v.filter(Boolean).join(', ')
-    if (v == null || String(v).trim() === '') continue
-    rows.push({ text: f.label, style: 'label' })
-    rows.push({ text: String(v), margin: [0, 0, 0, 2] })
-  }
-  return rows
-}
-
 export async function exportCardPdf(kind, card, snapshot, opts, filename, onStage) {
   const pdfMake = await getPdfMake(onStage)
   const config = kind === 'character' ? CHARACTER_CONFIG : PLACE_CONFIG
@@ -364,14 +353,7 @@ export async function exportCardPdf(kind, card, snapshot, opts, filename, onStag
     }
   }
 
-  content.push({ text: card.name || '(ohne Namen)', style: 'h1' })
-  if (!card.name_final) content.push({ text: 'provisorischer Name', style: 'meta' })
-
-  content.push(...fieldRows(card, config.topFields, false))
-  if (config.detailFields) content.push(...fieldRows(card, config.detailFields, true))
-  if (config.listFields) content.push(...fieldRows(card, config.listFields, true))
-  if (config.physicalNotes) content.push(...fieldRows(card, config.physicalNotes, true))
-  content.push(...fieldRows(card, config.cardFields, true))
+  content.push(...cardPdfNodes(kind, card, config))
 
   const blob = await docToBlob(pdfMake, baseDoc(content, { title: card.name }))
   triggerDownload(blob, filename)

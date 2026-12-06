@@ -19,6 +19,9 @@ export const CHARACTER_CONFIG = {
   aliases: true,
   // Relationship block (Beziehungen) — characters only.
   relations: true,
+  // "Titel" (card.titles): an ordered list of epithets; the FIRST is shown in
+  // a smaller line beneath the name wherever the name appears.
+  titles: true,
   // Subtabs organise the CARDS VIEW only — # autocomplete and metadata
   // selectors always see every character regardless of tier.
   subtabs: [

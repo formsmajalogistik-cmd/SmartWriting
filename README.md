@@ -393,6 +393,30 @@ diesem Kapitel"** multi-select; selecting an event adds the chapter to that
 event's `card.chapter_ids`, linking chapters and events **both ways**. Run
 `supabase/migrations/0003_events_card.sql` once (adds the `card` jsonb column).
 
+### Titel (character epithets)
+
+Character cards carry a **"Titel"** list (`card.titles` in the card jsonb — no
+migration), for the epithets gods and rulers collect. The **first title is the
+primary one**; reorder by dragging or with the up/down arrows (those also work
+by keyboard and touch).
+
+- **Beneath the name**, smaller and muted, wherever a character name appears:
+  Figuren list entries and the card header, "Figuren im Kapitel" (also in the
+  mobile drawer) and the metadata lists, the `#` autocomplete, relationship
+  graph nodes (once zoomed in — at overview zoom it would clutter) and the
+  per-character relationship view. The `#Name` hover preview shows **all**
+  titles, primary first. On the map the titles go into the token tooltip only,
+  never permanently onto the map. Long titles are cut with an ellipsis; the full
+  text is in the hover title.
+- **Search:** the Figuren search, the character selectors (metadata / Figuren
+  im Kapitel) and the `#` autocomplete match titles too and show the hit as
+  "Varlea — <Titel>". Picking it inserts the character's **name**: titles are
+  never link targets in the prose (they usually contain spaces) — for a link,
+  add a short form as an alias.
+- **Exports:** `world-data.json` (`titles` per character, besides `card.titles`),
+  the character-card PDF (primary title under the name, the others below) and
+  the book PDF's chapter info pages ("Varlea (Herrin der Stürme)").
+
 ### Chronik (in-universe timeline)
 
 Dated world history, relative to the story: `year_offset` counts whole years
@@ -678,7 +702,9 @@ layouts. `npm run test:presence` covers anwesend vs. erwähnt: map tokens,
 carry-forward and journeys, the PDF info page and Markdown export, the book
 filter, the text-mention assist and the panel layout rule. `npm run
 test:chronik` covers the Chronik: honest fuzzy dating, the event link, filters,
-era bands, book starts, both scales and the world-JSON export.
+era bands, book starts, both scales and the world-JSON export. `npm run
+test:titles` covers character titles: the list helpers, search matching,
+reorder, the exports, and that a title is never a link target.
 
 ## Not yet built (later phases, per SPEC)
 

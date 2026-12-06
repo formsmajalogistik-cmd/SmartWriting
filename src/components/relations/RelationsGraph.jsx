@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../../state/store.jsx'
 import { primaryImagePath } from '../../lib/portraits.js'
 import { familyLayout, forceLayout } from '../../lib/relationships.js'
+import { characterTitles, truncate } from '../../lib/titles.js'
 
 // The relationship graph itself: plain SVG, no graph library — the layouts live
 // in lib/relationships.js (a deterministic force simulation for the network
@@ -104,6 +105,8 @@ export default function RelationsGraph({
 
   const pos = (id) => layout.get(id)
   const showLabels = v.scale > 0.55
+  // The primary title only once zoomed in — at overview zoom it would clutter.
+  const showTitles = v.scale > 0.9
 
   return (
     <div className="rg-wrap" ref={wrapRef}>
@@ -190,7 +193,7 @@ export default function RelationsGraph({
                 role="button"
                 onKeyDown={(e) => e.key === 'Enter' && onOpen(n.id)}
               >
-                <title>{`${n.name} — Karte öffnen`}</title>
+                <title>{`${n.name}${characterTitles(n).length ? ` · ${characterTitles(n).join(' · ')}` : ''} — Karte öffnen`}</title>
                 <circle className="rg-node-bg" r={R} />
                 {url ? (
                   <image
@@ -211,6 +214,11 @@ export default function RelationsGraph({
                 {showLabels && (
                   <text className="rg-node-label" y={R + LABEL_GAP} textAnchor="middle">
                     {n.name}
+                  </text>
+                )}
+                {showLabels && showTitles && characterTitles(n)[0] && (
+                  <text className="rg-node-title" y={R + LABEL_GAP + 13} textAnchor="middle">
+                    {truncate(characterTitles(n)[0], 24)}
                   </text>
                 )}
                 {/* Isolate this node's neighbourhood (clicking the node opens

@@ -5,6 +5,7 @@ import { ROLE_LABELS } from '../data/types.js'
 import { deriveCharacterStatus } from '../lib/characterStatus.js'
 import { cardAliases } from '../lib/hashlinks.js'
 import { primaryImagePath } from '../lib/portraits.js'
+import { characterTitles } from '../lib/titles.js'
 
 // Compact preview of a character or place card, shown when hovering/tapping a
 // resolved #link. Character: PRIMARY portrait + key details incl. Geschlecht
@@ -63,6 +64,15 @@ export default function CardPreview({ kind, card, onOpen }) {
             {card.name}
             {!card.name_final && <span className="badge provisional small">prov.</span>}
           </strong>
+          {kind === 'character' && characterTitles(card).length > 0 && (
+            // ALL titles here, primary first.
+            <span className="card-preview-titles">
+              <span className="char-title">{characterTitles(card)[0]}</span>
+              {characterTitles(card).length > 1 && (
+                <span className="card-preview-sub">{characterTitles(card).slice(1).join(' · ')}</span>
+              )}
+            </span>
+          )}
           {cardAliases(card).length > 0 && (
             <span className="card-preview-sub card-preview-aliases">
               auch: {cardAliases(card).join(', ')}

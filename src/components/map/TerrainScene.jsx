@@ -652,7 +652,7 @@ function Tokens({
                 e.stopPropagation()
                 onOpenCharacter(t.characterId)
               }}
-              title={t.name || '(ohne Namen)'}
+              title={`${t.name || '(ohne Namen)'}${t.titles?.length ? ` — ${t.titles.join(' · ')}` : ''}`}
             >
               <span className="token-portrait">
                 {url ? (

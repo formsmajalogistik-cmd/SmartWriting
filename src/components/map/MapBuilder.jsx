@@ -61,6 +61,7 @@ import {
   mountainDelta,
   idx,
 } from '../../lib/terrain/model.js'
+import { characterTitles } from '../../lib/titles.js'
 
 const AUTOSAVE_MS = 1000
 
@@ -375,6 +376,8 @@ export default function MapBuilder({ terrain }) {
         name_final: ch.name_final,
         portrait_path: ch.card?.portrait_path || null,
         movesTo: endPlace?.name || null,
+        // Titles go into the tooltip only — never permanently onto the map.
+        titles: characterTitles(ch),
       }
       if (endPlaceId) moves.push({ characterId, placeIds: [placeId, endPlaceId] })
       if (place && coords && Number.isFinite(coords.col) && Number.isFinite(coords.row)) {
@@ -1684,7 +1687,7 @@ export default function MapBuilder({ terrain }) {
                             type="button"
                             className="timeline-item"
                             onClick={() => openCharacter(o.characterId)}
-                            title="Figur-Karte öffnen"
+                            title={o.titles?.length ? `${o.titles.join(' · ')} — Figur-Karte öffnen` : 'Figur-Karte öffnen'}
                           >
                             <span className={o.name_final ? '' : 'prov'}>{o.name || '(ohne Namen)'}</span>
                             <span className="timeline-sub">

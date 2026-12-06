@@ -6,7 +6,9 @@ import { Plus } from 'lucide-react'
 //
 // Props:
 //   placeholder
-//   options        — [{ id, name }] of items NOT yet selected
+//   options        — [{ id, name, terms? }] of items NOT yet selected; `terms`
+//                    are extra searchable texts (e.g. a character's titles) —
+//                    a hit there shows as „Name — Begriff“
 //   onPick(id)     — add an existing item
 //   onCreate(name) — create a new stub and add it (optional: without it the
 //                    list only picks existing items, no "anlegen" entry)
@@ -17,7 +19,16 @@ export default function AddCombo({ placeholder, options, onPick, onCreate }) {
   const query = q.trim()
   const filtered = useMemo(() => {
     const lc = query.toLowerCase()
-    return options.filter((o) => o.name.toLowerCase().includes(lc)).slice(0, 8)
+    const out = []
+    for (const o of options) {
+      if (o.name.toLowerCase().includes(lc)) out.push({ o, via: null })
+      else if (lc) {
+        const term = (o.terms || []).find((t) => (t || '').toLowerCase().includes(lc))
+        if (term) out.push({ o, via: term })
+      }
+      if (out.length >= 8) break
+    }
+    return out
   }, [options, query])
   const exact = options.some((o) => o.name.toLowerCase() === query.toLowerCase())
   const canCreate = !!onCreate && query.length > 0 && !exact
@@ -48,7 +59,7 @@ export default function AddCombo({ placeholder, options, onPick, onCreate }) {
       />
       {open && (filtered.length > 0 || canCreate) && (
         <ul className="combo-list">
-          {filtered.map((o) => (
+          {filtered.map(({ o, via }) => (
             <li
               key={o.id}
               className="combo-option"
@@ -58,6 +69,7 @@ export default function AddCombo({ placeholder, options, onPick, onCreate }) {
               }}
             >
               {o.name}
+              {via && <span className="combo-via" title={via}> — {via}</span>}
             </li>
           ))}
           {canCreate && (

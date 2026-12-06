@@ -7,6 +7,7 @@ import { primaryImagePath } from '../lib/portraits.js'
 import { makeResolver } from '../lib/hashlinks.js'
 import { chapterCast, unlinkedTextMentions } from '../lib/presence.js'
 import { aliasWarning } from '../lib/aliases.js'
+import { characterTitles, primaryTitle } from '../lib/titles.js'
 import AddCombo from './AddCombo.jsx'
 import ListField from './ListField.jsx'
 
@@ -87,7 +88,7 @@ export default function ChapterCastPanel({ chapter, body }) {
         </nav>
         <AddCombo
           placeholder="Figur suchen oder anlegen …"
-          options={unlinked}
+          options={unlinked.map((c) => ({ id: c.id, name: c.name, terms: characterTitles(c) }))}
           onPick={(id) => add(id)}
           onCreate={createAndAdd}
         />
@@ -195,6 +196,11 @@ function CastCard({ character: c, chapter, presence, expanded, onToggle }) {
             {c.name}
             {!c.name_final && <span className="badge provisional small">prov.</span>}
           </span>
+          {primaryTitle(c) && (
+            <span className="char-title cast-title" title={characterTitles(c).join(' · ')}>
+              {primaryTitle(c)}
+            </span>
+          )}
           <span className="cast-sub">
             {[role, status].filter(Boolean).join(' · ') || '—'}
           </span>

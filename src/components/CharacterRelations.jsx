@@ -16,6 +16,7 @@ import {
   relationsOf,
   wouldCycle,
 } from '../lib/relationships.js'
+import { characterTitles, primaryTitle } from '../lib/titles.js'
 
 // The relationship block on a character card: the immediate family as a small
 // tree, every other connection grouped by type, the DERIVED relatives (dashed /
@@ -101,12 +102,18 @@ export default function CharacterRelations({ characterId }) {
     }
   }
 
+  // Chip tooltip: the character's titles (if any), then the action.
+  const titleTip = (id) => {
+    const t = characterTitles(cardOf(id))
+    return t.length ? `${t.join(' · ')} — Karte öffnen` : 'Karte öffnen'
+  }
+
   function FamilyChip({ id, extra }) {
     const card = cardOf(id)
     return (
       <button
         className={`rel-chip ${card && !card.name_final ? 'provisional' : ''}`}
-        title="Karte öffnen"
+        title={titleTip(id)}
         onClick={() => openCard('character', id)}
       >
         {nameOf(id)}
@@ -162,7 +169,8 @@ export default function CharacterRelations({ characterId }) {
         <div className="rel-tree-row rel-tree-self">
           <span className="rel-tree-label">Diese Figur</span>
           <span className="rel-tree-items">
-            <span className="rel-chip self">{me.name}</span>
+            <span className="rel-chip self" title={characterTitles(me).join(' · ') || undefined}>{me.name}</span>
+            {primaryTitle(me) && <span className="char-title rel-self-title" title={characterTitles(me).join(' · ')}>{primaryTitle(me)}</span>}
             {family.spouses.map((id) => (
               <FamilyChip key={id} id={id} extra={<em className="rel-chip-role">Partner</em>} />
             ))}
@@ -199,7 +207,7 @@ export default function CharacterRelations({ characterId }) {
               <span className="rel-type">{e.label}</span>
               <button
                 className={`rel-chip ${cardOf(e.otherId) && !cardOf(e.otherId).name_final ? 'provisional' : ''}`}
-                title="Karte öffnen"
+                title={titleTip(e.otherId)}
                 onClick={() => openCard('character', e.otherId)}
               >
                 {nameOf(e.otherId)}

@@ -9,6 +9,7 @@
 // `portrait_files` (every image, storage path → bundle file) so a rebuild can
 // re-link the whole gallery, not just the cover image.
 import { characterImagePaths, primaryImagePath, portraitBundleName } from '../portraits.js'
+import { characterTitles } from '../titles.js'
 
 // The bundle file for a character's PRIMARY image (kept for compatibility with
 // existing backups and rebuild tooling).
@@ -60,6 +61,8 @@ export function buildWorldJson(snapshot, exportedAt = new Date().toISOString()) 
     })),
     characters: (snapshot.characters ?? []).map((c) => ({
       ...c,
+      // Explicit copy of card.titles (primary first) for readers of the JSON.
+      titles: characterTitles(c),
       portrait_file: portraitFileName(c), // primary image (bundle-relative)
       portrait_files: portraitFileList(c), // ALL images: storage path → file
     })),

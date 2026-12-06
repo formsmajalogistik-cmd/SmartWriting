@@ -5,6 +5,7 @@ import { CHAPTER_STATUSES } from '../data/types.js'
 import { countWords } from '../lib/progress.js'
 import AddCombo from './AddCombo.jsx'
 import { isMentionedLoc } from '../lib/presence.js'
+import { characterTitles, primaryTitle } from '../lib/titles.js'
 
 // Per-chapter metadata. Characters and places present are SELECTED from the
 // project's cards (storing ids, never names). Each PRESENT character gets a
@@ -82,6 +83,8 @@ export default function MetadataPanel({ chapter }) {
     .sort((a, b) => a.name.localeCompare(b.name))
 
   const unselectedCharacters = characters.filter((c) => !presentCharSet.has(c.id))
+  // The selector also finds a character by title („Varlea — Herrin der …“).
+  const characterOptions = unselectedCharacters.map((c) => ({ id: c.id, name: c.name, terms: characterTitles(c) }))
   const unselectedPlaces = places.filter((p) => !presentPlaceSet.has(p.id))
 
   // Place options for a character's location dropdowns: the present places,
@@ -195,7 +198,7 @@ export default function MetadataPanel({ chapter }) {
         </div>
         <AddCombo
           placeholder="Figur suchen oder anlegen …"
-          options={unselectedCharacters}
+          options={characterOptions}
           onPick={pickCharacter}
           onCreate={createCharacterPresent}
         />
@@ -209,6 +212,11 @@ export default function MetadataPanel({ chapter }) {
                   <span className="present-name">
                     {c.name}
                     {!c.name_final && <span className="badge provisional small">prov.</span>}
+                    {primaryTitle(c) && (
+                      <span className="char-title" title={characterTitles(c).join(' · ')}>
+                        {primaryTitle(c)}
+                      </span>
+                    )}
                   </span>
                   <button
                     className="icon-btn presence-switch"
@@ -273,7 +281,7 @@ export default function MetadataPanel({ chapter }) {
         </div>
         <AddCombo
           placeholder="Erwähnte Figur suchen oder anlegen …"
-          options={unselectedCharacters}
+          options={characterOptions}
           onPick={pickMentioned}
           onCreate={createCharacterMentioned}
         />
@@ -287,6 +295,11 @@ export default function MetadataPanel({ chapter }) {
                   <span className="present-name">
                     {c.name}
                     {!c.name_final && <span className="badge provisional small">prov.</span>}
+                    {primaryTitle(c) && (
+                      <span className="char-title" title={characterTitles(c).join(' · ')}>
+                        {primaryTitle(c)}
+                      </span>
+                    )}
                   </span>
                   <button
                     className="icon-btn presence-switch"

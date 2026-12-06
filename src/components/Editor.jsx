@@ -4,6 +4,7 @@ import { Marked } from 'marked'
 import { Bold, Italic, User, MapPin, Flag, Mountain, Map as MapIcon } from 'lucide-react'
 import { useStore } from '../state/store.jsx'
 import { makeResolver, hashlinkExtension, cardAliases } from '../lib/hashlinks.js'
+import { characterTitles, primaryTitle, truncate } from '../lib/titles.js'
 import { noBlockquote, GUILLEMET_MAP } from '../lib/markdown.js'
 import { getCaretCoordinates } from '../lib/caret.js'
 import CardPreview from './CardPreview.jsx'
@@ -152,7 +153,7 @@ export default function Editor({ value, onChange, preview, focusSelection, onFoc
     // author's call, never a silent guess.
     const withAliases = (rows, kind) =>
       rows.flatMap((r) => {
-        const base = { id: r.id, name: r.name, kind, name_final: r.name_final }
+        const base = { id: r.id, name: r.name, kind, name_final: r.name_final, title: kind === 'character' ? primaryTitle(r) : '' }
         return [base, ...cardAliases(r).map((a) => ({ ...base, alias: a }))]
       })
     const label = (o) => o.alias || o.name
@@ -162,11 +163,19 @@ export default function Editor({ value, onChange, preview, focusSelection, onFoc
       ...regions.map((r) => ({ id: r.id, name: r.name, kind: 'region', name_final: true })),
       ...geoFeatures.map((g) => ({ id: g.id, name: g.name, kind: 'geo', name_final: true })),
     ].filter((o) => label(o) && label(o).toLowerCase().includes(q))
-    all.sort((a, b) => {
-      const as = label(a).toLowerCase().startsWith(q) ? 0 : 1
-      const bs = label(b).toLowerCase().startsWith(q) ? 0 : 1
-      return as - bs || label(a).localeCompare(label(b))
-    })
+    // TITLES are searchable too ("Varlea — Herrin der Stürme"), but a title is
+    // never a link target: picking it inserts the character's NAME.
+    if (q) {
+      const found = new Set(all.filter((o) => o.kind === 'character').map((o) => o.id))
+      for (const c of characters) {
+        if (found.has(c.id)) continue
+        const t = characterTitles(c).find((x) => x.toLowerCase().includes(q))
+        if (t) all.push({ id: c.id, name: c.name, kind: 'character', name_final: c.name_final, viaTitle: t })
+      }
+    }
+    // Name/alias prefix hits first, other name hits next, title hits last.
+    const rank = (o) => (o.viaTitle ? 2 : label(o).toLowerCase().startsWith(q) ? 0 : 1)
+    all.sort((a, b) => rank(a) - rank(b) || label(a).localeCompare(label(b)))
     const items = all.slice(0, 8)
     if (!items.length) return setAc(null)
     setAc({ items, index: 0, anchor: caretAnchor(ta, caret), tokenStart, caret })
@@ -539,7 +548,7 @@ function HashAutocomplete({ anchor, items, index, onPick, onHover }) {
     >
       {items.map((it, i) => (
         <li
-          key={it.kind + it.id + (it.alias || '')}
+          key={it.kind + it.id + (it.alias || '') + (it.viaTitle || '')}
           className={`hash-ac-item ${i === index ? 'active' : ''}`}
           onMouseDown={(e) => {
             e.preventDefault()
@@ -558,8 +567,16 @@ function HashAutocomplete({ anchor, items, index, onPick, onHover }) {
               <>
                 {it.alias} <span className="hash-ac-main">— {it.name}</span>
               </>
+            ) : it.viaTitle ? (
+              <>
+                {it.name}{' '}
+                <span className="hash-ac-main" title={it.viaTitle}>— {truncate(it.viaTitle, 34)}</span>
+              </>
             ) : (
               it.name
+            )}
+            {it.kind === 'character' && !it.viaTitle && it.title && (
+              <span className="char-title hash-ac-title" title={it.title}>{it.title}</span>
             )}
           </span>
           {!it.name_final && <span className="badge provisional small">prov.</span>}
