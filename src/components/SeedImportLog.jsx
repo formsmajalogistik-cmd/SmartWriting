@@ -23,6 +23,35 @@ export function ImportCounts({ counts = {} }) {
   )
 }
 
+// Merge imports log per section: { sections: { places: { neu, ergaenzt, … } } }.
+const SECTION_LABELS = {
+  regions: 'Regionen',
+  places: 'Orte',
+  gods: 'Gottheiten',
+  relationships: 'Beziehungen',
+  chapterTitles: 'Kapiteltitel',
+}
+const MERGE_LABELS = [
+  ['neu', 'neu'],
+  ['ergaenzt', 'ergänzt'],
+  ['unveraendert', 'unverändert'],
+  ['konflikt', 'Konflikt'],
+  ['offen', 'offen'],
+  ['uebersprungen', 'übersprungen'],
+  ['nicht_mehr_in_quelle', 'nicht mehr in der Quelle'],
+]
+export function countsText(counts = {}) {
+  if (counts.sections) {
+    return Object.entries(counts.sections)
+      .map(([sec, c]) => {
+        const parts = MERGE_LABELS.filter(([k]) => c[k]).map(([k, label]) => `${c[k]} ${label}`)
+        return `${SECTION_LABELS[sec] || sec}: ${parts.join(', ') || '—'}`
+      })
+      .join(' · ')
+  }
+  return COUNT_LABELS.filter(([k]) => counts[k]).map(([k, label]) => `${counts[k]} ${label}`).join(' · ') || 'keine Änderungen'
+}
+
 export function ImportLog({ rows }) {
   const fmt = (iso) =>
     new Date(iso).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -42,11 +71,7 @@ export function ImportLog({ rows }) {
             <td>{fmt(l.created_at)}</td>
             <td>{l.seed_file}</td>
             <td>{l.seed_version || '—'}</td>
-            <td>
-              {COUNT_LABELS.filter(([k]) => l.counts?.[k])
-                .map(([k, label]) => `${l.counts[k]} ${label}`)
-                .join(' · ') || 'keine Änderungen'}
-            </td>
+            <td>{countsText(l.counts)}</td>
           </tr>
         ))}
       </tbody>

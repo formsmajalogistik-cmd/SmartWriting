@@ -46,6 +46,7 @@ export function chapterToMarkdown(ch, snapshot) {
     status: ch.status,
     pov: ch.pov || '',
     summary: ch.summary || '',
+    ...(ch.praemali_title ? { praemali_title: ch.praemali_title, praemali_etymology: ch.praemali_etymology || '' } : {}),
     characters_present: present.characters,
     characters_mentioned: present.mentioned,
     places_present: present.places,

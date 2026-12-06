@@ -588,6 +588,35 @@ export function StoreProvider({ children }) {
     [activeProjectId, refreshLexicon, refreshSeedImports],
   )
 
+  // Seed MERGE (Orte & Pantheon …): confirmed writes into the author's own
+  // regions, places, characters, relationships and chapters — parents first so
+  // new places can point at new regions and relationships at new gods.
+  const applySeedMerge = useCallback(
+    async ({ writes, logs = [] }) => {
+      for (const t of ['regions', 'places', 'characters', 'relationships', 'chapters']) {
+        const w = writes[t]
+        if (!w || (!w.creates.length && !w.updates.length)) continue
+        await repo.applySeedWrites(t, activeProjectId, { creates: w.creates, updates: w.updates })
+      }
+      const made = []
+      for (const l of logs) {
+        made.push(
+          await repo.createSeedImport(activeProjectId, { target: 'merge', seed_file: l.file, seed_version: l.version, counts: l.counts }),
+        )
+      }
+      await Promise.all([
+        refreshRegions(activeProjectId),
+        refreshPlaces(activeProjectId),
+        refreshCharacters(activeProjectId),
+        refreshRelationships(activeProjectId),
+        refreshChapters(activeProjectId),
+      ])
+      await refreshSeedImports(activeProjectId)
+      return made
+    },
+    [activeProjectId, refreshRegions, refreshPlaces, refreshCharacters, refreshRelationships, refreshChapters, refreshSeedImports],
+  )
+
   // --- Praemali actions (custom lexicon + saved phrases) ----------------
   const createCustomLexicon = useCallback(
     async (opts) => {
@@ -1309,6 +1338,7 @@ export function StoreProvider({ children }) {
     updateLexiconEntry,
     deleteLexiconEntry,
     applySeedImport,
+    applySeedMerge,
     createCustomLexicon,
     updateCustomLexicon,
     deleteCustomLexicon,

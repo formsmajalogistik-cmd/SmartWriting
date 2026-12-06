@@ -16,7 +16,8 @@
     "test:chronik": "node src/lib/chronik.test.mjs",
     "test:titles": "node src/lib/titles.test.mjs",
     "test:seedimport": "node src/lib/seedImport.test.mjs",
-    "test:woerterbuch": "node src/lib/woerterbuch.test.mjs"
+    "test:woerterbuch": "node src/lib/woerterbuch.test.mjs",
+    "test:seedmerge": "node src/lib/seedMerge.test.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

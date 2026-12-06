@@ -191,6 +191,29 @@ export default function MetadataPanel({ chapter }) {
         />
       </label>
 
+      <label className="field meta-praemali">
+        <span>Praemali-Titel</span>
+        <input
+          type="text"
+          value={chapter.praemali_title ?? ''}
+          placeholder="z. B. Walnasotr"
+          aria-label="Praemali-Titel"
+          onChange={(e) => updateChapter(chapter.id, { praemali_title: e.target.value })}
+        />
+      </label>
+      {(chapter.praemali_title || chapter.praemali_etymology) && (
+        <label className="field meta-praemali-ety">
+          <span>Etymologie des Praemali-Titels</span>
+          <textarea
+            rows={2}
+            value={chapter.praemali_etymology ?? ''}
+            placeholder="Wie der Titel gebildet ist …"
+            aria-label="Etymologie des Praemali-Titels"
+            onChange={(e) => updateChapter(chapter.id, { praemali_etymology: e.target.value })}
+          />
+        </label>
+      )}
+
       {/* Characters present ------------------------------------------------ */}
       <div className="field">
         <div className="field-head">

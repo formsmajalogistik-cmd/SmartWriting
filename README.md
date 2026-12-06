@@ -144,6 +144,18 @@ creates `seed_imports` (the import log: `target`, `seed_file`,
 `seed_version`, `counts` jsonb), plus indexes, the `set_updated_at` triggers
 and user-scoped RLS on both. Re-runnable.
 
+### 1c-7. Praemali chapter titles + merge provenance
+For the Praemali-Titel field and the Orte & Pantheon merge, run:
+
+```
+supabase/migrations/0021_seed_merge.sql
+```
+
+Adds `chapters.praemali_title`, `chapters.praemali_etymology`, and a
+`seed_meta` jsonb (merge provenance) on `chapters` and `regions`. Places and
+characters keep the same provenance in `card.seed_meta` (no schema change).
+Re-runnable.
+
 ### 1d. (Optional) Google Drive backup table
 Only needed if you offer the opt-in **Google Drive backup**. Run:
 
@@ -762,6 +774,57 @@ Updates from the conlang chat get in by replacing the file in `seed/ilema/`
 (bump its `version`) and running the import again.
 
 Tests: `npm run test:seedimport`, `npm run test:woerterbuch`.
+
+## Seed merge: Orte & Pantheon (Export → Quellen-Import)
+
+`seed/ilema/ilema-orte.json` and `ilema-pantheon.json` are merged into the
+project's EXISTING data in one preview (`src/lib/seedMerge.js` — generic rules,
+`src/lib/ilemaMerge.js` — the Ilema mapping, `SeedMergeDialog.jsx`). Nothing is
+written before you confirm; the preview shows per section neu / ergänzt /
+unverändert / Konflikt.
+
+- **Matching:** by provenance first, else by name OR alias (case-insensitive).
+  One match → merge into it; none → new record; several (e.g. separate
+  "Valkorin" and "Bambam" cards) → Konflikt: pick the target or skip. A card
+  already fed by another record of the same file is a Konflikt too.
+- **Fill only empty fields.** Your values are never overwritten — the preview
+  lists them as "bleibt deins". Long seed text goes into the notes as one
+  marked block (`[Aus dem Ortsregister:]` … `[Ende Ortsregister]`,
+  `[Aus dem Pantheon-Dokument:]` … `[Ende Pantheon-Dokument]`); a re-import
+  updates that block in place and never touches your notes around it.
+- **Aliases** are merged as a union and never removed (an imported alias you
+  deleted is not re-added).
+- **Re-import:** per field the import remembers what it wrote. An imported
+  value you did not touch follows seed changes; one you edited is kept, and if
+  the seed changed it too you choose (Meine behalten / Neue übernehmen). A
+  field you emptied stays empty. Unchanged records are skipped; records gone
+  from the seed are listed, never deleted. Each confirm logs one
+  `seed_imports` row per file with per-section counts.
+
+Mapping:
+- **Regionen** (Agrinal, Adneroth, Dwenrih, Rumatia, Wanilomnir): matched by
+  name; empty description ← meaning — compass + notes; missing ones are created
+  (no map cells).
+- **Orte** (51): place_type, region (by name; the capital, Praema, Ilema and
+  realms without a region stay empty), aliases (incl. ancient forms like
+  "Satri Lamral" and the seed name when your card is called otherwise),
+  Sprachform ← meaning, Kurzbeschreibung ← meaning — location, etymology →
+  notes block. New places get no coordinates (map: "Nicht auf der Karte").
+- **Gottheiten** (18): role Gottheit (only if your role field is empty — a
+  Mortius you made Antagonist stays Antagonist and in the Hauptliste),
+  Geschlecht ← presents_as, Sprachform ← root — meaning, aliases; group, domain,
+  suffix, pair partner and notes → notes block. Titles, per-book status and
+  book appearances are never written.
+- **Beziehungen** (8): created when missing (same pair + type, either direction
+  for symmetric types); existing relationships are never changed.
+- **Praemali-Kapiteltitel:** new chapter metadata field *Praemali-Titel* (+
+  etymology). Matched to Book 1 chapters by the GERMAN title, not the number (a
+  Prolog shifts numbering). Titles without a matching chapter are listed: assign
+  one by hand, or keep it for later (asked again next import). A chapter that
+  already holds another register title cannot be picked.
+- New names and aliases resolve in `#` autocomplete and Offene Namen at once.
+
+Tests: `npm run test:seedmerge`.
 
 ## Praemali translator — lexicon merge architecture
 

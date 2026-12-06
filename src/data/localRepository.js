@@ -27,10 +27,18 @@ import {
   makeSeedImport,
   nowIso,
 } from './types.js'
+import { applyMergeOps } from '../lib/seedMerge.js'
 
 // Tables a seed import may write (the generic importer's targets).
 const SEED_TARGETS = {
   lexicon: { store: STORES.lexicon, make: makeLexiconEntry, clean: cleanLexiconPatch },
+  // Merge targets (seedMerge.js): content is spread over the factory defaults;
+  // updates arrive as merge ops applied to the row as it is NOW.
+  regions: { store: STORES.regions, make: makeRegion, spread: true },
+  places: { store: STORES.places, make: makePlace, spread: true },
+  characters: { store: STORES.characters, make: makeCharacter, spread: true },
+  relationships: { store: STORES.relationships, make: (o) => makeRelationship(o) },
+  chapters: { store: STORES.chapters, make: null },
 }
 
 async function byProject(store, projectId) {
@@ -777,11 +785,18 @@ export function createLocalRepository() {
       const target = SEED_TARGETS[table]
       if (!target) throw new Error(`Seed-Import: unbekanntes Ziel ${table}`)
       const db = await getDb()
-      for (const c of creates) await db.put(target.store, target.make({ project_id: projectId, ...c }))
+      for (const c of creates) {
+        if (!target.make) throw new Error(`Seed-Import: ${table} kann nicht angelegt werden`)
+        const made = target.make({ project_id: projectId, ...c })
+        const row = target.spread ? { ...made, ...c, project_id: projectId } : made
+        if (c.id) row.id = c.id
+        await db.put(target.store, row)
+      }
       for (const u of updates) {
         const existing = await db.get(target.store, u.id)
         if (!existing) continue
-        await db.put(target.store, { ...existing, ...target.clean(u.patch), updated_at: nowIso() })
+        const next = u.ops ? applyMergeOps(existing, u.ops, u.meta) : { ...existing, ...target.clean(u.patch) }
+        await db.put(target.store, { ...next, updated_at: nowIso() })
       }
       for (const id of deletes) await db.delete(target.store, id)
     },

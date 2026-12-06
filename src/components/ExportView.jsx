@@ -3,10 +3,11 @@ import { FileArchive, FileText, IdCard, Loader2, AlertTriangle, Check, Info, Boo
 import { useStore } from '../state/store.jsx'
 import { slugify, triggerDownload } from '../lib/export/util.js'
 import { TRIM_PRESETS, DEFAULT_TRIM } from '../lib/export/book.js'
-import { SEED_SOURCES } from '../lib/seedSources.js'
+import { SEED_SOURCES, MERGE_SOURCES } from '../lib/seedSources.js'
 import { ImportLog } from './SeedImportLog.jsx'
 // The import dialog (and the seed file it reads) loads only when opened.
 const SeedImportDialog = lazy(() => import('./SeedImportDialog.jsx'))
+const SeedMergeDialog = lazy(() => import('./SeedMergeDialog.jsx'))
 
 // Export hub: recoverable ZIP (Markdown + JSON) and readable PDFs.
 export default function ExportView() {
@@ -307,6 +308,30 @@ export default function ExportView() {
                 </li>
               )
             })}
+            {MERGE_SOURCES.map((src) => {
+              const last = seedImports.find((l) => src.files.includes(l.seed_file))
+              return (
+                <li key={src.id} data-source={src.id}>
+                  <span>
+                    <b>{src.label}</b>{' '}
+                    {src.files.map((f, i) => (
+                      <span key={f}>
+                        {i > 0 && ' + '}
+                        <code>{src.folder}/{f}</code>
+                      </span>
+                    ))}
+                    <span className="hint">
+                      {' '}
+                      · in vorhandene Regionen, Orte, Figuren, Beziehungen und Kapitel —{' '}
+                      {last ? `zuletzt importiert: ${new Date(last.created_at).toLocaleString('de-DE')}` : 'noch nie importiert'}
+                    </span>
+                  </span>
+                  <button type="button" className="toggle sm" onClick={() => setImportSource(src)}>
+                    Vorschau &amp; Import …
+                  </button>
+                </li>
+              )
+            })}
           </ul>
           {seedImports.length > 0 && (
             <details className="si-log" open>
@@ -318,7 +343,11 @@ export default function ExportView() {
       </div>
       {importSource && (
         <Suspense fallback={null}>
-          <SeedImportDialog source={importSource} existingRows={rowsFor(importSource.adapter.table)} onClose={() => setImportSource(null)} />
+          {importSource.type === 'merge' ? (
+            <SeedMergeDialog source={importSource} onClose={() => setImportSource(null)} />
+          ) : (
+            <SeedImportDialog source={importSource} existingRows={rowsFor(importSource.adapter.table)} onClose={() => setImportSource(null)} />
+          )}
         </Suspense>
       )}
     </div>

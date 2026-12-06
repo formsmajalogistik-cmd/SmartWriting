@@ -2587,3 +2587,23 @@ select:focus, input:focus, textarea:focus {
   .si-foot { flex-wrap: wrap; }
 }
 .si-foot .toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ===================== Seed merge preview ===================== */
+.seed-merge { width: 980px; }
+.sm-overview { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 12px; }
+.sm-overview th, .sm-overview td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.sm-overview thead th { color: var(--text-dim); font-weight: 600; font-size: 12px; }
+.sm-overview td.warn { color: #fbbf24; font-weight: 600; }
+.sm-section h4 { margin: 16px 0 4px; font-size: 14px; }
+.sm-list { list-style: none; margin: 0; padding: 0 10px 8px; max-height: 420px; overflow-y: auto; }
+.sm-item { border-top: 1px solid var(--border); padding: 6px 0; font-size: 13px; }
+.sm-name { font-weight: 600; }
+.sm-detail { color: var(--text-dim); font-size: 12px; }
+.sm-dim { color: var(--text-dim); }
+.sm-fields { margin: 3px 0 0; padding-left: 18px; font-size: 12px; }
+.sm-flabel { color: var(--text-dim); }
+.sm-kept { font-size: 12px; color: #86efac; margin-top: 2px; }
+.sm-pick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: #fbbf24; margin-top: 4px; }
+.sm-pick select { background: var(--bg-3); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+.sm-fconflict { margin-top: 6px; }
+.meta-praemali-ety textarea { width: 100%; font-size: 12px; }

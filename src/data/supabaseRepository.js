@@ -7,7 +7,18 @@
 // appropriate project_id. Books still live in projects.settings.books.
 import { supabase, currentUserId } from './supabaseClient.js'
 import { nullifyEmptyRefs } from './db.js'
-import { cleanRelationshipPatch, cleanTimelinePatch, makeLexiconEntry, cleanLexiconPatch, makeSeedImport } from './types.js'
+import {
+  cleanRelationshipPatch,
+  cleanTimelinePatch,
+  makeLexiconEntry,
+  cleanLexiconPatch,
+  makeSeedImport,
+  makeRegion,
+  makePlace,
+  makeCharacter,
+  makeRelationship,
+} from './types.js'
+import { applyMergeOps } from '../lib/seedMerge.js'
 
 // Private Storage bucket for character portraits. Access is governed by the
 // bucket's RLS policies (user-scoped by path); images are served via short-
@@ -819,17 +830,43 @@ export function createSupabaseRepository() {
       unwrap(await supabase.from('lexicon').delete().eq('id', id))
     },
     async applySeedWrites(table, projectId, { creates = [], updates = [], deletes = [] } = {}) {
-      if (table !== 'lexicon') throw new Error(`Seed-Import: unbekanntes Ziel ${table}`)
       const user_id = await currentUserId()
+      const strip = ({ created_at: _c, updated_at: _u, ...row }) => row
+      if (table === 'lexicon') {
+        if (creates.length) {
+          const rows = creates.map((c) => {
+            const { id: _id, ...row } = strip(makeLexiconEntry({ project_id: projectId, ...c }))
+            return { ...row, user_id }
+          })
+          for (let i = 0; i < rows.length; i += 200) unwrap(await supabase.from(table).insert(rows.slice(i, i + 200)).select('id'))
+        }
+        for (const u of updates) {
+          unwrap(await supabase.from(table).update(nullifyEmptyRefs(cleanLexiconPatch(u.patch))).eq('id', u.id).select('id'))
+        }
+        if (deletes.length) unwrap(await supabase.from(table).delete().in('id', deletes))
+        return
+      }
+      // Merge targets: creates carry their planned id (other rows reference it);
+      // updates are merge ops applied to the row as the server has it now.
+      const MAKE = { regions: makeRegion, places: makePlace, characters: makeCharacter, relationships: makeRelationship }
+      if (!(table in MAKE) && table !== 'chapters') throw new Error(`Seed-Import: unbekanntes Ziel ${table}`)
       if (creates.length) {
+        if (!MAKE[table]) throw new Error(`Seed-Import: ${table} kann nicht angelegt werden`)
         const rows = creates.map((c) => {
-          const { id: _id, created_at: _c, updated_at: _u, ...row } = makeLexiconEntry({ project_id: projectId, ...c })
-          return { ...row, user_id }
+          const made = MAKE[table]({ project_id: projectId, ...c })
+          const row = table === 'relationships' ? made : { ...made, ...c, project_id: projectId }
+          return nullifyEmptyRefs({ ...strip(row), id: c.id || row.id, user_id })
         })
         for (let i = 0; i < rows.length; i += 200) unwrap(await supabase.from(table).insert(rows.slice(i, i + 200)).select('id'))
       }
       for (const u of updates) {
-        unwrap(await supabase.from(table).update(nullifyEmptyRefs(cleanLexiconPatch(u.patch))).eq('id', u.id).select('id'))
+        const { data: current, error } = await supabase.from(table).select('*').eq('id', u.id).maybeSingle()
+        if (error) throw new Error(error.message)
+        if (!current) continue
+        const next = applyMergeOps(current, u.ops || [], u.meta)
+        const top = new Set([...(u.ops || []).map((o) => o.path.split('.')[0]), u.meta?.path.split('.')[0]].filter(Boolean))
+        const patch = Object.fromEntries([...top].map((k) => [k, next[k]]))
+        unwrap(await supabase.from(table).update(nullifyEmptyRefs(patch)).eq('id', u.id).select('id'))
       }
       if (deletes.length) unwrap(await supabase.from(table).delete().in('id', deletes))
     },
