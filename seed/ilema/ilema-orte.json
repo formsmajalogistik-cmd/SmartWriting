@@ -1,0 +1,627 @@
+{
+ "version": 1,
+ "source": "Orts- & Titelregister (Place Names & Titles Registry)",
+ "regions": [
+  {
+   "name": "Agrinal",
+   "meaning": "\"The western land\"",
+   "compass": "West",
+   "description": "Ag- + G-R-N (west/fertility) + -al (land). Closest to standard Common Speech; Praemali is ceremonial only here."
+  },
+  {
+   "name": "Adneroth",
+   "meaning": "\"The northern stronghold\"",
+   "compass": "North",
+   "description": "Ad- (intensifier) + D-N-R (north/harshness) + -oth (stronghold). Praemali heartland — the northern tribes speak almost nothing else."
+  },
+  {
+   "name": "Dwenrih",
+   "meaning": "\"The dry/harsh territory\"",
+   "compass": "Southeast",
+   "description": "Dw- onset (distinctly common register) + -rih (harsh territory). Split: Common Speech at borders, Praemali in the canyon interior with sacred-register lean."
+  },
+  {
+   "name": "Rumatia",
+   "meaning": "\"The flowing region\"",
+   "compass": "Northeast",
+   "description": "Softer, vowel-friendly name reflecting coastal character. -ia suffix. Praemali survives only in sailing terminology."
+  },
+  {
+   "name": "Wanilomnir",
+   "meaning": "\"Breathing Lone-Earth\"",
+   "compass": "Southern island",
+   "description": "W-N-D (wind/breath, imperfective wanid → wani-) + L-M-N (earth) + -ir (isolating suffix) = lomnir (island). Proto-divine coloring from Shamuun's influence. The name sounds like the island exhales. Praemali phrases here carry preserved /ʃ/ sounds and long vowels."
+  }
+ ],
+ "places": [
+  {
+   "name": "Praema",
+   "aliases": [],
+   "category": "Welt",
+   "place_type": "Welt / Urwelt",
+   "region": null,
+   "meaning": "\"The place of origin\"",
+   "location": "The ancient world/continent",
+   "etymology_notes": "P-R-M root + -a (world). The gods' original home. The language Praemali (\"of Praema\") is named for it."
+  },
+  {
+   "name": "Ilema",
+   "aliases": [],
+   "category": "Welt",
+   "place_type": "Welt",
+   "region": null,
+   "meaning": "(Series title — meaning TBD)",
+   "location": null,
+   "etymology_notes": "Sits between sacred and common registers. Open syllables, penultimate stress. Carries weight across the entire series."
+  },
+  {
+   "name": "Santal Porsiran",
+   "aliases": [
+    "Porsiran"
+   ],
+   "category": "Hauptstadt",
+   "place_type": "Hauptstadt (Insel)",
+   "region": null,
+   "meaning": "\"Sanctuary of the Star-Gate\"",
+   "location": null,
+   "etymology_notes": "S-N-T (balance) + place suffix = santal (sanctuary). P-R-T (gate) + S-R-N (star) = porsiran (star-gate). Where Valkorin entered the world. The name ties the city to the Santulan theology. Capital of the star culture. Praemali is the daily language here; Common Speech used only in government."
+  },
+  {
+   "name": "Turamgard",
+   "aliases": [],
+   "category": "Regionalhauptstadt",
+   "place_type": "Regionalhauptstadt · Festungsstadt (-gard)",
+   "region": "Adneroth",
+   "meaning": "\"Fortress of Endurance\"",
+   "location": null,
+   "etymology_notes": "T-R-M (endurance, abstract form turam) + -gard (fortress). Sacred-register abstract form reflects the people's spiritual stubbornness. Near the Agrinal border."
+  },
+  {
+   "name": "Lamrisal",
+   "aliases": [],
+   "category": "Regionalhauptstadt",
+   "place_type": "Regionalhauptstadt · Dorf / Herdstätte (-sal)",
+   "region": "Agrinal",
+   "meaning": "\"Farmer's Hearth\"",
+   "location": null,
+   "etymology_notes": "L-M-R (farming, adjective lamri) + -sal (hearth/village). A major city that still calls itself a hearth — that is Agrinal. Reflects the cozy, fertile character of the west."
+  },
+  {
+   "name": "Farimarn",
+   "aliases": [],
+   "category": "Regionalhauptstadt",
+   "place_type": "Regionalhauptstadt · Hafen (-marn)",
+   "region": "Rumatia",
+   "meaning": "\"Free Port\"",
+   "location": null,
+   "etymology_notes": "F-R-K (freedom, clipped fari-) + -marn (port). Clean, practical, exactly how sailors name things. The seafaring capital of the northeast."
+  },
+  {
+   "name": "Gals",
+   "aliases": [],
+   "category": "Regionalhauptstadt",
+   "place_type": "Regionalhauptstadt · ohne Suffix",
+   "region": "Dwenrih",
+   "meaning": "\"Ice\" (corrupted)",
+   "location": null,
+   "etymology_notes": "G-L-S (ice), vowel-shifted from gols to gals. One syllable. The word for ice doesn't belong in a warm canyon region — the people unconsciously bent it. The corruption tells the story: something cold lives here that shouldn't. Unsettling by design."
+  },
+  {
+   "name": "Karimarn",
+   "aliases": [],
+   "category": "Regionalhauptstadt",
+   "place_type": "Regionalhauptstadt · Hafen (-marn)",
+   "region": "Wanilomnir",
+   "meaning": "\"Port of Grace\"",
+   "location": null,
+   "etymology_notes": "K-R-M (mercy/compassion, imperfective karim-) + -marn (port). Sacred-register vowels give it warmth. Reflects the friendliness of the southern island."
+  },
+  {
+   "name": "Paramsal",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf / Herdstätte (-sal)",
+   "region": "Agrinal",
+   "meaning": "\"Origin's Hearth\"",
+   "location": null,
+   "etymology_notes": "P-R-M (origin) + -sal. The village of the prologue and first chapter — the story begins in a place named \"beginning.\"",
+   "ancient_form": null
+  },
+  {
+   "name": "Muurn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Agrinal",
+   "meaning": "\"Sea\" (island-accented)",
+   "location": null,
+   "etymology_notes": "morn (sea, M-R-N) wearing Wanilomnir vowels — the proto-divine long uu of Shamuun's layer. A southern harbor honoring the island ties; the name is an accent made permanent.",
+   "ancient_form": null
+  },
+  {
+   "name": "Molnal",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Agrinal",
+   "meaning": "\"Grain-Land\"",
+   "location": null,
+   "etymology_notes": "molna (grain, M-L-N) + -al.",
+   "ancient_form": null
+  },
+  {
+   "name": "Satrilam",
+   "aliases": [
+    "Satri Lamral"
+   ],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Agrinal",
+   "meaning": "\"Stormy Fields\"",
+   "location": null,
+   "etymology_notes": "satri (stormy) + lamral (fields, place template on farming) — contracted.",
+   "ancient_form": "Satri Lamral"
+  },
+  {
+   "name": "Lanholma",
+   "aliases": [
+    "Landi Holma"
+   ],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Agrinal",
+   "meaning": "\"Dream Grass\"",
+   "location": null,
+   "etymology_notes": "londa (dream, L-N-D) + holma (grass, H-L-M). The -nd- cluster simplified to -n-— textbook erosion, laziness fossilized.",
+   "ancient_form": "Landi Holma"
+  },
+  {
+   "name": "Garnisal",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf / Herdstätte (-sal)",
+   "region": "Agrinal",
+   "meaning": "\"Fertile Hearth\" / \"Green Hearth\"",
+   "location": null,
+   "etymology_notes": "garni carries both readings via the color system.",
+   "ancient_form": null
+  },
+  {
+   "name": "Taklapnal",
+   "aliases": [
+    "Takli Dapnal"
+   ],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Agrinal",
+   "meaning": "\"Working Plateau\"",
+   "location": null,
+   "etymology_notes": "takli (working, T-K-L) + dapnal (plateau, D-P-N) — the -id- swallowed in a lazy merge.",
+   "ancient_form": "Takli Dapnal"
+  },
+  {
+   "name": "Kaldamsal",
+   "aliases": [
+    "Kalmidamkasal"
+   ],
+   "category": "Dorf",
+   "place_type": "Dorf / Herdstätte (-sal)",
+   "region": "Agrinal",
+   "meaning": "\"Stony-Hands' Hearth\"",
+   "location": null,
+   "etymology_notes": "kalmi (stony) + damka (hands) + -sal. Stony hands are callused hands — the farmer's badge.",
+   "ancient_form": "Kalmidamkasal"
+  },
+  {
+   "name": "Koswatral",
+   "aliases": [
+    "Kosri Watral"
+   ],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Agrinal",
+   "meaning": "\"River's Break\"",
+   "location": null,
+   "etymology_notes": "kosri (break-of, construct of K-S-R) + watral (river, water-place).",
+   "ancient_form": "Kosri Watral"
+  },
+  {
+   "name": "Komgols",
+   "aliases": [
+    "Komti Gols"
+   ],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Agrinal",
+   "meaning": "\"Ice Embrace\"",
+   "location": null,
+   "etymology_notes": "komti (grip-of, K-M-T) + gols (ice). The name loosened its grip; the ice never did.",
+   "ancient_form": "Komti Gols"
+  },
+  {
+   "name": "Kalvarsal",
+   "aliases": [
+    "Kalmi Varsal"
+   ],
+   "category": "Dorf",
+   "place_type": "Dorf / Herdstätte (-sal)",
+   "region": "Agrinal",
+   "meaning": "\"Mountain View\"",
+   "location": null,
+   "etymology_notes": "kalmi (mountain-) + varsal (lookout, seeing-place on V-R-S).",
+   "ancient_form": "Kalmi Varsal"
+  },
+  {
+   "name": "Portimork",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Adneroth",
+   "meaning": "\"Door-of-Death\"",
+   "location": null,
+   "etymology_notes": "port (door, P-R-T) in construct state + mork (death, M-R-K). Bigger village at the edge of Golsiravokh — its people live at death's threshold. Carries no settlement suffix; the name is warning enough."
+  },
+  {
+   "name": "Kovnakalm",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Bergsiedlung (-kalm)",
+   "region": "Adneroth",
+   "meaning": "\"Hollow Peak\"",
+   "location": null,
+   "etymology_notes": "K-V-N (emptiness, kovna) + -kalm."
+  },
+  {
+   "name": "Golsolmarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Hafen (-marn)",
+   "region": "Adneroth",
+   "meaning": "\"Frostwarmth Port\"",
+   "location": null,
+   "etymology_notes": "gols (frost) + soln (warmth), both clipped Adneroth-style, + -marn. A harbor where the hearth meets the ice — three concepts crushed into three syllables."
+  },
+  {
+   "name": "Nortikorv",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Adneroth",
+   "meaning": "\"Shadow of the Claw\"",
+   "location": null,
+   "etymology_notes": "norti (shadow-of, construct) + korv (claw, K-R-V). Village at a forest's edge; something in that forest left its mark on the name."
+  },
+  {
+   "name": "Dornakalm",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Bergsiedlung (-kalm)",
+   "region": "Adneroth",
+   "meaning": "\"Spike Peak\"",
+   "location": null,
+   "etymology_notes": "dorn (D-R-N, blade/thorn/spike) + linking vowel + -kalm. German readers hear \"Dorn\" (thorn) instantly. Locals clip it to \"Dornkalm\" in speech."
+  },
+  {
+   "name": "Raknakalm",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Bergsiedlung (-kalm)",
+   "region": "Adneroth",
+   "meaning": "\"Still Peak\"",
+   "location": null,
+   "etymology_notes": "rakna (R-K-N, rest/stillness) + -kalm. Quiet, not suppressed — stillness chosen over calm-as-absence-of-anger."
+  },
+  {
+   "name": "Horkamarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Hafen (-marn)",
+   "region": "Adneroth",
+   "meaning": "\"Expanse Port\"",
+   "location": null,
+   "etymology_notes": "horka (space/expanse, H-R-K) + -marn. Deliberate counterpart to Rumatia's Farimarn: both regions name a port after freedom — sailors through release (F-R-K), northerners through expanse (H-R-K). Same longing, opposite temperaments."
+  },
+  {
+   "name": "Kesramarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Hafen (-marn)",
+   "region": "Rumatia",
+   "meaning": "\"Scar Port\"",
+   "location": null,
+   "etymology_notes": "kosra (ruin/break, K-S-R) softened o→e — the Rumatian signature corruption: where Dwenrih bends words toward wrongness (gols→gals), Rumatia wears them smooth (kosra→kesra)."
+  },
+  {
+   "name": "Walnakolf",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Rumatia",
+   "meaning": "\"Wave Cliff\"",
+   "location": null,
+   "etymology_notes": "walna (wave, W-L-N) + kolf (cliff, K-L-F). The cliff root's final f echoes the fa ending-morpheme — a cliff is where the stone ends, the same construction logic as Lukafir."
+  },
+  {
+   "name": "Somramarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Hafen (-marn)",
+   "region": "Rumatia",
+   "meaning": "\"Sand Shores\"",
+   "location": null,
+   "etymology_notes": "somra (sand, S-M-R) + -marn in its older literal sense: \"sea-place,\" not \"port.\" A fishing village on sandy flats; the suffix predates its specialization."
+  },
+  {
+   "name": "Shovla Fawatri",
+   "aliases": [
+    "Shovlasal"
+   ],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Rumatia",
+   "meaning": "\"The Waterless Whisper\" / \"Whisper Hearth\"",
+   "location": null,
+   "etymology_notes": "Formal + everyday two-layer name (like Santal Porsiran). shovla (whisper, SH-V-L — proto-divine sh-: nature whispers in the old sounds) + fawatri (waterless, fa + watri \"not-wet\")."
+  },
+  {
+   "name": "Turaakmarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Hafen (-marn)",
+   "region": "Rumatia",
+   "meaning": "\"Forest-Seat Port\"",
+   "location": null,
+   "etymology_notes": "turaak (sacred abstract of T-R-K) — not \"trees\" but the forest as entity holding court. The preserved long aa is textbook Rumatian pronunciation."
+  },
+  {
+   "name": "Wanikalm",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Bergsiedlung (-kalm)",
+   "region": "Rumatia",
+   "meaning": "\"Breathing Peak\"",
+   "location": null,
+   "etymology_notes": "Same wani- as Wanilomnir — both places breathe, whether by Shamuun's reach or the wind is left ambiguous."
+  },
+  {
+   "name": "Fanortmarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Hafen (-marn)",
+   "region": "Rumatia",
+   "meaning": "\"Shadow's-End Port\"",
+   "location": null,
+   "etymology_notes": "fa+ nort— the village where travelers exit the Kornikolm tunnel into daylight."
+  },
+  {
+   "name": "Voltinuvaak",
+   "aliases": [],
+   "category": "Besonderer Ort",
+   "place_type": "Meditationsplattform (Heiliger Ort)",
+   "region": "Rumatia",
+   "meaning": "\"Call of Devotion\"",
+   "location": null,
+   "etymology_notes": "volti (call-of, construct of V-L-T) + nuvaak (devotion, sacred abstract of N-V-K). Meditation platform on one of the highest peaks — the journey through harsh cold to reach it is the call of devotion. The sacred long vowel takes longer to say: a small act of devotion in every utterance."
+  },
+  {
+   "name": "Kornikolm",
+   "aliases": [],
+   "category": "Besonderer Ort",
+   "place_type": "Tunnel",
+   "region": "Rumatia",
+   "meaning": "\"Mountain's Heart\"",
+   "location": null,
+   "etymology_notes": "korni (heart-of, construct of K-R-N) + kolm (mountain). The tunnel through the mountains ending at Fanortmarn. Historically carved with the help of the strong people of Kovnakalm — the folk of Hollow Peak hollowed the mountain's heart; the name-echo between the two places is historical evidence, not coincidence."
+  },
+  {
+   "name": "Fadavna",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Dwenrih",
+   "meaning": "\"The Shallow\"",
+   "location": null,
+   "etymology_notes": "fa+ dovna (depth, D-V-N). The one safe crossing — a bare, suffix-less name like Gals."
+  },
+  {
+   "name": "Vankons",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Dwenrih",
+   "meaning": "\"Trader's Nest\"",
+   "location": null,
+   "etymology_notes": "vank (trade, V-N-K) + kons (nest, K-N-S), merged on the shared k. Border-Dwenrih clipping at its most pragmatic."
+  },
+  {
+   "name": "Fankolmus",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Dwenrih",
+   "meaning": "\"Kolmus's Absence\"",
+   "location": null,
+   "etymology_notes": "The negation morpheme applied to a god's name — near-blasphemous, very Dwenrih. First named place using the fan-rule (fa→fan before velars). Where the stone god's domain ceases."
+  },
+  {
+   "name": "Shamnimarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Hafen (-marn)",
+   "region": "Dwenrih",
+   "meaning": "\"Sky-colored Port\"",
+   "location": null,
+   "etymology_notes": "shamni (blue/sky-colored) + -marn. A blue harbor named with a heaven-word, carrying the proto-divine sh-."
+  },
+  {
+   "name": "Davnidarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Schluchtsiedlung (-darn)",
+   "region": "Dwenrih",
+   "meaning": "\"Deep Cut\"",
+   "location": null,
+   "etymology_notes": "davni (deep, D-V-N) + -darn."
+  },
+  {
+   "name": "Kavnidarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Schluchtsiedlung (-darn)",
+   "region": "Dwenrih",
+   "meaning": "\"Dull Cut\"",
+   "location": null,
+   "etymology_notes": "kavni (empty-colored, K-V-N) + -darn. Dullness as absence of color."
+  },
+  {
+   "name": "Nartidarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Schluchtsiedlung (-darn)",
+   "region": "Dwenrih",
+   "meaning": "\"Black Cut\"",
+   "location": null,
+   "etymology_notes": "narti (shadow-colored) + -darn. Sits in the same region as Norta Markal — plausibly named for its proximity to the black scar."
+  },
+  {
+   "name": "Garnidarn",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Schluchtsiedlung (-darn)",
+   "region": "Dwenrih",
+   "meaning": "\"Green Cut\"",
+   "location": null,
+   "etymology_notes": "garni (green/west-colored) + -darn. The rare green place in dry Dwenrih, named with the west-word."
+  },
+  {
+   "name": "Wondimuun",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Wanilomnir",
+   "meaning": "\"Breath of Shamuun\" (Nature's Breath)",
+   "location": null,
+   "etymology_notes": "wondi (breath-of, construct of W-N-D) + -muun, the final syllable of Shamuun's name. On the island there is no abstract word for nature — Shamuun's name is the word for nature. Stress follows proto-divine rules: won-di-MUUN, on the long vowel, exactly like sha-MUUN."
+  },
+  {
+   "name": "Porvasal",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf / Herdstätte (-sal)",
+   "region": "Wanilomnir",
+   "meaning": "\"Trial's Hearth\"",
+   "location": null,
+   "etymology_notes": "porva (trial, P-R-V) + -sal."
+  },
+  {
+   "name": "Fonli Turaak",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Wanilomnir",
+   "meaning": "\"End of the Forest\"",
+   "location": null,
+   "etymology_notes": "fonli (end-of, F-N-L) + turaak (the forest-as-entity, preserved long vowel). Where the standing court of trees ceases."
+  },
+  {
+   "name": "Soknamuun",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Wanilomnir",
+   "meaning": "\"Friend-of-muun\" (Shamuun's Friends)",
+   "location": null,
+   "etymology_notes": "sokna (friend, S-K-N) +-muun. A village declaring its people kin to the neutral-born god by wearing a piece of the god's own name. Slightly irreverent, deeply affectionate, very island."
+  },
+  {
+   "name": "Sarkal",
+   "aliases": [],
+   "category": "Dorf",
+   "place_type": "Dorf",
+   "region": "Wanilomnir",
+   "meaning": "\"Healing-Place\"",
+   "location": null,
+   "etymology_notes": "The place template on S-R-K (healing), used bare as a name like Gals and Fadavna. People go there to be made whole; the name needs no decoration."
+  },
+  {
+   "name": "Tarkal Savla",
+   "aliases": [],
+   "category": "Heiliger / verfluchter Ort",
+   "place_type": "Heiliger Garten",
+   "region": null,
+   "meaning": "\"Garden of Purity\"",
+   "location": null,
+   "etymology_notes": "T-R-K (tree/growth) + place suffix = tarkal (garden/growing-place). S-V-L (purity) = savla. Two-word construct name."
+  },
+  {
+   "name": "Norta Markal",
+   "aliases": [],
+   "category": "Heiliger / verfluchter Ort",
+   "place_type": "Schluchtfestung (verflucht)",
+   "region": "Dwenrih",
+   "meaning": "\"Shadow's Death-Ground\"",
+   "location": "Dwenrih — Mortius's canyon fortress",
+   "etymology_notes": "N-R-T (shadow, construct form norta— vowel-shifted like gals, as if the land bends the language). M-R-K (death) + place suffix = markal (death-ground). A scar in the earth, named for what inhabits it."
+  },
+  {
+   "name": "Golsiravokh",
+   "aliases": [],
+   "category": "Heiliger / verfluchter Ort",
+   "place_type": "Reich (Spiegelreich)",
+   "region": null,
+   "meaning": "\"Mirror-Ice of Souls\"",
+   "location": "The Mirrored Realm (Golsorus's domain)",
+   "etymology_notes": "G-L-S (ice, extended adjective golsira= mirror-ice/reflecting-ice). V-K-H (soul) = vokh. The realm where ice reflects not light but souls. Connected to Golsorus's mountains."
+  }
+ ],
+ "chapter_titles": [
+  {
+   "book": 1,
+   "number": 1,
+   "title_de": "Sturmflut",
+   "title_en": "Storm Surge",
+   "title_praemali": "Walnasotr",
+   "etymology": "walna (wave, W-L-N) + sotr (storm, S-T-R), epenthetic vowel per sacred compound rules. Opens the book on the same W-root family as wind, water, and Wanilomnir."
+  },
+  {
+   "book": 1,
+   "number": 2,
+   "title_de": "Sternkarten",
+   "title_en": "Star Charts",
+   "title_praemali": "Rosmisiran",
+   "etymology": "rosmi (chart-of, construct of R-S-M) + siran (stars, plural of S-R-N)."
+  },
+  {
+   "book": 1,
+   "number": 3,
+   "title_de": "Gesetzeshüter",
+   "title_en": "Guardians of the Law",
+   "title_praemali": "Gardisont",
+   "etymology": "gardi- (guardian, G-R-D wall/defense) + sont (balance, S-N-T). Law in Ilema is not a separate concept but the mortal shadow of divine order."
+  },
+  {
+   "book": 1,
+   "number": 4,
+   "title_de": "Spaßvogel",
+   "title_en": "Jester / Fun-bird",
+   "title_praemali": "Bamniforp",
+   "etymology": "bamni (foolish, B-M-N — the Bambam root) + forp (bird, F-R-P). Mirrors the German compound exactly. For a chapter introducing a disguised god, naming him with the crudest consonant in the language and an animal-class word is a quiet joke."
+  },
+  {
+   "book": 1,
+   "number": 5,
+   "title_de": "Kampfbereit",
+   "title_en": "Battle-Ready",
+   "title_praemali": "Tornistom",
+   "etymology": "torni- (battle-, T-R-N) + stom (stance, S-T-M). Readiness as posture, not mood."
+  },
+  {
+   "book": 1,
+   "number": 6,
+   "title_de": "Kampfnarben",
+   "title_en": "Battle Scars",
+   "title_praemali": "Kisaritorn",
+   "etymology": "kisari- (scars/breaks, plural of K-S-R) + torn (battle)."
+  }
+ ]
+}

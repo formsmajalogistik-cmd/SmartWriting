@@ -1,0 +1,274 @@
+{
+ "version": 1,
+ "source": "The Pantheon of Gods",
+ "gods": [
+  {
+   "name": "Varlea",
+   "group": "Primordialgottheit",
+   "domain": "Life",
+   "presents_as": "weiblich",
+   "root": "V-R-L (life)",
+   "meaning": "\"The divine one of life\"",
+   "suffix": "-ea",
+   "pair_partner": null,
+   "notes": "Status: Left the world first.",
+   "aliases": []
+  },
+  {
+   "name": "Mierkus",
+   "group": "Primordialgottheit",
+   "domain": "Death",
+   "presents_as": "männlich",
+   "root": "M-R-K (death)",
+   "meaning": "\"The divine one of death\"",
+   "suffix": "-us",
+   "pair_partner": null,
+   "notes": "Status: Imprisoned before humans existed. Mierkus's root M-R-K shares the M-R stem with Mortius's root M-R-T (evil).",
+   "aliases": []
+  },
+  {
+   "name": "Horkus",
+   "group": "Schöpfergott",
+   "domain": "Space",
+   "presents_as": "männlich",
+   "root": "H-R-K (space/expanse)",
+   "meaning": "\"The divine one of space\"",
+   "suffix": "-us",
+   "pair_partner": "Kerilea",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Kerilea",
+   "group": "Schöpfergott",
+   "domain": "Time",
+   "presents_as": "weiblich",
+   "root": "K-R-L (time/flow)",
+   "meaning": "\"The divine one of time\"",
+   "suffix": "-ea",
+   "pair_partner": "Horkus",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Kolmus",
+   "group": "Schöpfergott",
+   "domain": "Stone",
+   "presents_as": "männlich",
+   "root": "K-L-M (stone/mountain)",
+   "meaning": "\"The divine one of stone\"",
+   "suffix": "-us",
+   "pair_partner": "Kordea",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Kordea",
+   "group": "Schöpfergott",
+   "domain": "Metal",
+   "presents_as": "weiblich",
+   "root": "K-R-D (metal)",
+   "meaning": "\"The divine one of metal\"",
+   "suffix": "-ea",
+   "pair_partner": "Kolmus",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Wondrus",
+   "group": "Schöpfergott",
+   "domain": "Air",
+   "presents_as": "männlich",
+   "root": "W-N-D (wind/air)",
+   "meaning": "\"The divine one of air\"",
+   "suffix": "-rus",
+   "pair_partner": "Samkea",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Samkea",
+   "group": "Schöpfergott",
+   "domain": "Sound",
+   "presents_as": "weiblich",
+   "root": "S-M-K (sound/resonance)",
+   "meaning": "\"The divine one of sound\"",
+   "suffix": "-ea",
+   "pair_partner": "Wondrus",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Golsorus",
+   "group": "Schöpfergott",
+   "domain": "Ice",
+   "presents_as": "männlich",
+   "root": "G-L-S (ice)",
+   "meaning": "\"The divine one of ice\"",
+   "suffix": "-rus",
+   "pair_partner": "Wotrea",
+   "notes": "Golsorus's icy mountains hold the Mirrored Realm. His name is deliberately longer than other gods — his domain sprawls.",
+   "aliases": []
+  },
+  {
+   "name": "Wotrea",
+   "group": "Schöpfergott",
+   "domain": "Water",
+   "presents_as": "weiblich",
+   "root": "W-T-R (water)",
+   "meaning": "\"The divine one of water\"",
+   "suffix": "-ea",
+   "pair_partner": "Golsorus",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Lomneus",
+   "group": "Schöpfergott",
+   "domain": "Earth",
+   "presents_as": "männlich",
+   "root": "L-M-N (earth/ground)",
+   "meaning": "\"The divine one of earth\"",
+   "suffix": "-eus",
+   "pair_partner": "Torkea",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Torkea",
+   "group": "Schöpfergott",
+   "domain": "Wood",
+   "presents_as": "weiblich",
+   "root": "T-R-K (tree/wood)",
+   "meaning": "\"The divine one of wood\"",
+   "suffix": "-ea",
+   "pair_partner": "Lomneus",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Nargea",
+   "group": "Schöpfergott",
+   "domain": "Fire",
+   "presents_as": "weiblich",
+   "root": "N-R-G (fire)",
+   "meaning": "\"The divine one of fire\"",
+   "suffix": "-ea",
+   "pair_partner": "Naritus",
+   "notes": "Nargea and Naritus share the N-R stem — fire and shadow are siblings at the root level, not just the mythological one.",
+   "aliases": []
+  },
+  {
+   "name": "Naritus",
+   "group": "Schöpfergott",
+   "domain": "Shadow",
+   "presents_as": "männlich",
+   "root": "N-R-T (shadow)",
+   "meaning": "\"The divine one of shadow\"",
+   "suffix": "-us",
+   "pair_partner": "Nargea",
+   "notes": "",
+   "aliases": []
+  },
+  {
+   "name": "Valkorin",
+   "group": "Santulan",
+   "domain": "Balance, worth, sovereignty",
+   "presents_as": "männlich",
+   "root": "V-L-K (worth/strength)",
+   "meaning": null,
+   "suffix": "-orin",
+   "pair_partner": null,
+   "notes": "Has no sibling, no counterpart; -orin (sovereign) because the naming convention requires a pair and he stands alone. Status: Remained in the world disguised as \"Bambam\" (from B-M-N, fool — a reduplication insult Amrex gave him).",
+   "aliases": [
+    "Bambam"
+   ]
+  },
+  {
+   "name": "Nektus",
+   "group": "Santulan",
+   "domain": "Light, guidance, connection",
+   "presents_as": "männlich",
+   "root": "N-K-T (light/illumination)",
+   "meaning": null,
+   "suffix": "-us",
+   "pair_partner": "Mortius",
+   "notes": "Brothers — matching suffix for a matched pair.",
+   "aliases": []
+  },
+  {
+   "name": "Mortius",
+   "group": "Santulan",
+   "domain": "Evil, corruption, darkness",
+   "presents_as": "männlich",
+   "root": "M-R-T (evil/malice)",
+   "meaning": null,
+   "suffix": "-ius",
+   "pair_partner": "Nektus",
+   "notes": "Brothers — matching suffix for a matched pair. Mortius's root M-R-T (evil) shares the M-R stem with Mierkus's root M-R-K (death).",
+   "aliases": []
+  },
+  {
+   "name": "Shamuun",
+   "group": "Santulan",
+   "domain": "Nature, sky, the born divine",
+   "presents_as": "neutral",
+   "root": "SH-M-N (sky/nature)",
+   "meaning": null,
+   "suffix": "-uun",
+   "pair_partner": null,
+   "notes": "Born from two gods, not created. Neither male nor female; actively shifts nature based on perception. The -uun ending exists nowhere else in divine naming. Status: The offspring of Nektus and another god. Shamuun's acceptance by the world — while Mortius's unborn child was murdered — is the double standard that drives the brothers' conflict.",
+   "aliases": []
+  }
+ ],
+ "relationships": [
+  {
+   "from": "Horkus",
+   "to": "Kerilea",
+   "type": "Geschwister",
+   "note": "Schöpfer-Geschwisterpaar (komplementäre Domänen)"
+  },
+  {
+   "from": "Kolmus",
+   "to": "Kordea",
+   "type": "Geschwister",
+   "note": "Schöpfer-Geschwisterpaar (komplementäre Domänen)"
+  },
+  {
+   "from": "Samkea",
+   "to": "Wondrus",
+   "type": "Geschwister",
+   "note": "Schöpfer-Geschwisterpaar (komplementäre Domänen)"
+  },
+  {
+   "from": "Golsorus",
+   "to": "Wotrea",
+   "type": "Geschwister",
+   "note": "Schöpfer-Geschwisterpaar (komplementäre Domänen)"
+  },
+  {
+   "from": "Lomneus",
+   "to": "Torkea",
+   "type": "Geschwister",
+   "note": "Schöpfer-Geschwisterpaar (komplementäre Domänen)"
+  },
+  {
+   "from": "Nargea",
+   "to": "Naritus",
+   "type": "Geschwister",
+   "note": "Schöpfer-Geschwisterpaar (komplementäre Domänen)"
+  },
+  {
+   "from": "Mortius",
+   "to": "Nektus",
+   "type": "Geschwister",
+   "note": "Brüder"
+  },
+  {
+   "from": "Nektus",
+   "to": "Shamuun",
+   "type": "Elternteil",
+   "note": "Shamuun ist Kind von Nektus und einer weiteren, nicht benannten Gottheit."
+  }
+ ]
+}

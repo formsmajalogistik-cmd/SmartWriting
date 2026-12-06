@@ -1,0 +1,72 @@
+[
+ {
+  "slug": "praemali-phase-1-phonologie",
+  "title": "Praemali · Phase 1: Phonologie",
+  "category": "Sprache",
+  "file": "bibliothek/praemali-phase-1-phonologie.md",
+  "words": 2636
+ },
+ {
+  "slug": "praemali-phase-2-morphologie",
+  "title": "Praemali · Phase 2: Morphologie & Grammatik",
+  "category": "Sprache",
+  "file": "bibliothek/praemali-phase-2-morphologie.md",
+  "words": 4461
+ },
+ {
+  "slug": "praemali-phase-3-vokabular",
+  "title": "Praemali · Phase 3: Vokabular (Erläuterungen)",
+  "category": "Sprache",
+  "file": "bibliothek/praemali-phase-3-vokabular.md",
+  "words": 605
+ },
+ {
+  "slug": "praemali-phase-4-soziolinguistik",
+  "title": "Praemali · Phase 4: Soziolinguistik",
+  "category": "Sprache",
+  "file": "bibliothek/praemali-phase-4-soziolinguistik.md",
+  "words": 2165
+ },
+ {
+  "slug": "praemali-phase-5-funktionswoerter",
+  "title": "Praemali · Phase 5: Funktionswörter & Syntax",
+  "category": "Sprache",
+  "file": "bibliothek/praemali-phase-5-funktionswoerter.md",
+  "words": 2718
+ },
+ {
+  "slug": "praemali-woerterbuch-grundlagen",
+  "title": "Praemali · Wörterbuch: Grundlagen",
+  "category": "Sprache",
+  "file": "bibliothek/praemali-woerterbuch-grundlagen.md",
+  "words": 638
+ },
+ {
+  "slug": "orte-namensbaukasten",
+  "title": "Ortsnamen & Titel: Baukasten",
+  "category": "Welt",
+  "file": "bibliothek/orte-namensbaukasten.md",
+  "words": 602
+ },
+ {
+  "slug": "pantheon-namen-kosmologie",
+  "title": "Pantheon: Namenskonvention & Kosmologie",
+  "category": "Welt",
+  "file": "bibliothek/pantheon-namen-kosmologie.md",
+  "words": 345
+ },
+ {
+  "slug": "nachthimmel",
+  "title": "Der Nachthimmel von Ilema",
+  "category": "Welt",
+  "file": "bibliothek/nachthimmel.md",
+  "words": 1689
+ },
+ {
+  "slug": "maksaarin-spielregeln",
+  "title": "Maksaarin · Spielregeln",
+  "category": "Kultur",
+  "file": "bibliothek/maksaarin-spielregeln.md",
+  "words": 1923
+ }
+]

@@ -1,0 +1,6989 @@
+{
+ "version": 1,
+ "note": "Praemali-Lexikon aus Phase 3 (40 Kernwurzeln), Wörterbuch v2.8 (138 Wurzeln gesamt), Phase 5 (Funktionswörter) und dem Orts- & Titelregister. Bedeutungen sind englisch wie in den Quellen.",
+ "counts": {
+  "root": 138,
+  "compound": 2,
+  "term": 14,
+  "function": 64,
+  "phrase": 6,
+  "forms": 886
+ },
+ "entries": [
+  {
+   "id": "n-k-t",
+   "kind": "root",
+   "root": "N-K-T",
+   "headword": "nokt",
+   "gloss": "light, illumination, guidance",
+   "domain": "Light, Stars & the Divine",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "nokt",
+     "meaning": "light"
+    },
+    {
+     "template": "Agent",
+     "form": "naktun",
+     "meaning": "one who illuminates / guide"
+    },
+    {
+     "template": "Abstract",
+     "form": "nukaat",
+     "meaning": "illumination, enlightenment",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "nukat",
+     "meaning": "illumination, enlightenment",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "naktal",
+     "meaning": "place of light / beacon"
+    },
+    {
+     "template": "Adjective",
+     "form": "nakti",
+     "meaning": "bright, illuminated"
+    },
+    {
+     "template": "Perfective",
+     "form": "nakat",
+     "meaning": "shone, illuminated (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "nakit",
+     "meaning": "shines, is shining"
+    },
+    {
+     "template": "Causative",
+     "form": "tanakat",
+     "meaning": "to illuminate, to enlighten"
+    },
+    {
+     "template": "Intensive",
+     "form": "nakkat",
+     "meaning": "to blaze, to burn with light"
+    },
+    {
+     "template": "Plural",
+     "form": "nikat",
+     "meaning": "lights"
+    }
+   ],
+   "notes": "**Name connection**: Nektus — the divine one of light (frozen name-form with -us suffix)",
+   "name_links": [
+    "Nektus"
+   ],
+   "anchor_name": "Nektus"
+  },
+  {
+   "id": "s-r-n",
+   "kind": "root",
+   "root": "S-R-N",
+   "headword": "sorn",
+   "gloss": "star, celestial body, soul-vessel",
+   "domain": "Light, Stars & the Divine",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "sorn",
+     "meaning": "star"
+    },
+    {
+     "template": "Agent",
+     "form": "sarnun",
+     "meaning": "star-keeper / astronomer / priest of stars"
+    },
+    {
+     "template": "Abstract",
+     "form": "suraan",
+     "meaning": "the celestial, the starry realm",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "suran",
+     "meaning": "the celestial, the starry realm",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "sarnal",
+     "meaning": "observatory / star-watching place"
+    },
+    {
+     "template": "Adjective",
+     "form": "sarni",
+     "meaning": "starry, celestial"
+    },
+    {
+     "template": "Perfective",
+     "form": "saran",
+     "meaning": "became a star (of a soul ascending)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "sarin",
+     "meaning": "is becoming a star / is stellar"
+    },
+    {
+     "template": "Causative",
+     "form": "tasaran",
+     "meaning": "to send a soul to the stars (star-singing)"
+    },
+    {
+     "template": "Intensive",
+     "form": "sarran",
+     "meaning": "to blaze like a star"
+    },
+    {
+     "template": "Plural",
+     "form": "siran",
+     "meaning": "stars"
+    }
+   ],
+   "notes": "**Name connection**: _sarin_ (imperfective) appears in construct phrases like _nokt sarin_ — \"light of the star\"",
+   "name_links": [
+    "Santal Porsiran"
+   ]
+  },
+  {
+   "id": "v-l-k",
+   "kind": "root",
+   "root": "V-L-K",
+   "headword": "volk",
+   "gloss": "worth, strength, balance, sovereignty",
+   "domain": "Light, Stars & the Divine",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "volk",
+     "meaning": "worth, strength"
+    },
+    {
+     "template": "Agent",
+     "form": "valkun",
+     "meaning": "worthy one / sovereign"
+    },
+    {
+     "template": "Abstract",
+     "form": "vulaak",
+     "meaning": "sovereignty, worthiness",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "vulak",
+     "meaning": "sovereignty, worthiness",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "valkal",
+     "meaning": "throne room / seat of power"
+    },
+    {
+     "template": "Adjective",
+     "form": "valki",
+     "meaning": "strong, worthy, balanced"
+    },
+    {
+     "template": "Perfective",
+     "form": "valak",
+     "meaning": "proved worthy / balanced"
+    },
+    {
+     "template": "Imperfective",
+     "form": "valik",
+     "meaning": "is proving worthy / endures"
+    },
+    {
+     "template": "Causative",
+     "form": "tavalak",
+     "meaning": "to bestow worth / to crown"
+    },
+    {
+     "template": "Intensive",
+     "form": "vallak",
+     "meaning": "to overpower / dominate"
+    },
+    {
+     "template": "Plural",
+     "form": "vilak",
+     "meaning": "strengths, virtues"
+    }
+   ],
+   "notes": "**Name connection**: Valkorin — the divine sovereign of worth (frozen with -orin suffix)",
+   "name_links": [
+    "Valkorin"
+   ],
+   "anchor_name": "Valkorin"
+  },
+  {
+   "id": "s-n-t",
+   "kind": "root",
+   "root": "S-N-T",
+   "headword": "sont",
+   "gloss": "balance, wholeness, sacred unity",
+   "domain": "Light, Stars & the Divine",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "sont",
+     "meaning": "balance, wholeness"
+    },
+    {
+     "template": "Agent",
+     "form": "santun",
+     "meaning": "keeper of balance"
+    },
+    {
+     "template": "Abstract",
+     "form": "sunaat",
+     "meaning": "equilibrium, sacred order",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "sunat",
+     "meaning": "equilibrium, sacred order",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "santal",
+     "meaning": "sanctuary / place of balance"
+    },
+    {
+     "template": "Adjective",
+     "form": "santi",
+     "meaning": "balanced, whole, harmonious"
+    },
+    {
+     "template": "Perfective",
+     "form": "sanat",
+     "meaning": "became balanced / was restored"
+    },
+    {
+     "template": "Imperfective",
+     "form": "sanit",
+     "meaning": "is in balance / sustains"
+    },
+    {
+     "template": "Causative",
+     "form": "tasanat",
+     "meaning": "to restore balance"
+    },
+    {
+     "template": "Intensive",
+     "form": "sannat",
+     "meaning": "to forcibly balance / impose order"
+    },
+    {
+     "template": "Plural",
+     "form": "sinat",
+     "meaning": "balances, harmonies"
+    }
+   ],
+   "notes": "**Name connection**: Santulan — the sacred wholeness (frozen with -ulan suffix)",
+   "name_links": [
+    "Santal Porsiran",
+    "Santulan"
+   ],
+   "anchor_name": "Santulan"
+  },
+  {
+   "id": "l-k-f",
+   "kind": "root",
+   "root": "L-K-F",
+   "headword": "lokf",
+   "gloss": "light-bearing, carrying light, ending light",
+   "domain": "Light, Stars & the Divine",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "lokf",
+     "meaning": "bearing of light (original) / ending of light (corrupted)"
+    },
+    {
+     "template": "Agent",
+     "form": "lakfun",
+     "meaning": "light-bearer (original) / light-ender (corrupted)"
+    },
+    {
+     "template": "Abstract",
+     "form": "lukaaf",
+     "meaning": "the act of carrying light / the cessation of light",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "lukaf",
+     "meaning": "the act of carrying light / the cessation of light",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "lakfi",
+     "meaning": "luminous (original) / consuming (corrupted)"
+    },
+    {
+     "template": "Perfective",
+     "form": "lakaf",
+     "meaning": "bore light / extinguished light"
+    },
+    {
+     "template": "Imperfective",
+     "form": "lakif",
+     "meaning": "bears light / is extinguishing light"
+    },
+    {
+     "template": "Causative",
+     "form": "talakaf",
+     "meaning": "to make one carry light / to cause light to end"
+    }
+   ],
+   "notes": "The pivotal root of the Lukafir name. The _f_ radical connects to the negation morpheme _fa_.\n\n**Name derivation**: _Lukafir_ — sacred name-form from _lukaaf_ + name-suffix _-ir_\n\n- Original parsing: lu(light) + kafir(bearer) = \"light-bearer\"\n\n- Corrupted parsing: luk(burning) + a + fir(ending, from _fa_) = \"light's end\"",
+   "name_links": [],
+   "anchor_name": "Lukafir"
+  },
+  {
+   "id": "m-r-t",
+   "kind": "root",
+   "root": "M-R-T",
+   "headword": "mort",
+   "gloss": "evil, malice, corruption",
+   "domain": "Evil, Death, Darkness & Ending",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "mort",
+     "meaning": "evil"
+    },
+    {
+     "template": "Agent",
+     "form": "martun",
+     "meaning": "the evil one / the malicious"
+    },
+    {
+     "template": "Abstract",
+     "form": "muraat",
+     "meaning": "malice, the state of evil",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "murat",
+     "meaning": "malice, the state of evil",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "martal",
+     "meaning": "cursed ground / evil-place"
+    },
+    {
+     "template": "Adjective",
+     "form": "marti",
+     "meaning": "evil, malicious"
+    },
+    {
+     "template": "Perfective",
+     "form": "marat",
+     "meaning": "committed evil"
+    },
+    {
+     "template": "Imperfective",
+     "form": "marit",
+     "meaning": "is acting with evil / acts maliciously"
+    },
+    {
+     "template": "Causative",
+     "form": "tamarat",
+     "meaning": "to corrupt (to cause evil)"
+    },
+    {
+     "template": "Intensive",
+     "form": "marrat",
+     "meaning": "to commit atrocity / pure evil"
+    },
+    {
+     "template": "Reciprocal",
+     "form": "miratan",
+     "meaning": "to corrupt each other / mutual destruction"
+    },
+    {
+     "template": "Plural",
+     "form": "mirat",
+     "meaning": "evils"
+    }
+   ],
+   "notes": "**Name connection**: Mortius — the divine one of evil (frozen with -ius suffix). Shares the M-R stem with M-R-K (death) — evil and death are linguistically siblings.",
+   "name_links": [
+    "Mortius"
+   ],
+   "anchor_name": "Mortius"
+  },
+  {
+   "id": "m-r-k",
+   "kind": "root",
+   "root": "M-R-K",
+   "headword": "mork",
+   "gloss": "death, dying, cessation of life",
+   "domain": "Evil, Death, Darkness & Ending",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "mork",
+     "meaning": "death"
+    },
+    {
+     "template": "Agent",
+     "form": "markun",
+     "meaning": "the dying one / mortal"
+    },
+    {
+     "template": "Abstract",
+     "form": "mukaak",
+     "meaning": "mortality",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "murak",
+     "meaning": "mortality",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "markal",
+     "meaning": "death-ground / graveyard / battlefield"
+    },
+    {
+     "template": "Adjective",
+     "form": "marki",
+     "meaning": "dead, deathly"
+    },
+    {
+     "template": "Perfective",
+     "form": "marak",
+     "meaning": "died"
+    },
+    {
+     "template": "Imperfective",
+     "form": "marik",
+     "meaning": "is dying / dies (habitually)"
+    },
+    {
+     "template": "Causative",
+     "form": "tamarak",
+     "meaning": "to kill"
+    },
+    {
+     "template": "Intensive",
+     "form": "marrak",
+     "meaning": "to slaughter / die violently"
+    },
+    {
+     "template": "Reciprocal",
+     "form": "mirakan",
+     "meaning": "to kill each other / mutual death"
+    },
+    {
+     "template": "Plural",
+     "form": "mirak",
+     "meaning": "deaths"
+    }
+   ],
+   "notes": "**Name connection**: Mierkus — the primordial Death (frozen in sacred name-form with -us suffix). Shares the M-R stem with M-R-T (evil) — death and evil grew from the same linguistic root, just as Mierkus's imprisonment and Mortius's corruption mirror each other.",
+   "name_links": [
+    "Mierkus",
+    "Norta Markal",
+    "Portimork"
+   ],
+   "anchor_name": "Mierkus"
+  },
+  {
+   "id": "n-r-t",
+   "kind": "root",
+   "root": "N-R-T",
+   "headword": "nort",
+   "gloss": "shadow, darkness, concealment",
+   "domain": "Evil, Death, Darkness & Ending",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "nort",
+     "meaning": "shadow, darkness"
+    },
+    {
+     "template": "Agent",
+     "form": "nartun",
+     "meaning": "shadow-dweller / hidden one"
+    },
+    {
+     "template": "Abstract",
+     "form": "nuraat",
+     "meaning": "obscurity, concealment",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "nurat",
+     "meaning": "obscurity, concealment",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "nartal",
+     "meaning": "shadowed place / hidden chamber"
+    },
+    {
+     "template": "Adjective",
+     "form": "narti",
+     "meaning": "dark, shadowed, hidden"
+    },
+    {
+     "template": "Perfective",
+     "form": "narat",
+     "meaning": "darkened / was concealed"
+    },
+    {
+     "template": "Imperfective",
+     "form": "narit",
+     "meaning": "is darkening / lurks"
+    },
+    {
+     "template": "Causative",
+     "form": "tanarat",
+     "meaning": "to darken / to conceal"
+    },
+    {
+     "template": "Intensive",
+     "form": "narrat",
+     "meaning": "to engulf in darkness"
+    },
+    {
+     "template": "Plural",
+     "form": "nirat",
+     "meaning": "shadows, darknesses"
+    }
+   ],
+   "notes": "**Name connection**: Naritus — creator god of Shadow, sibling of Fire (frozen with -us masculine suffix).",
+   "name_links": [
+    "Naritus",
+    "Norta Markal"
+   ],
+   "anchor_name": "Naritus"
+  },
+  {
+   "id": "f-n-l",
+   "kind": "root",
+   "root": "F-N-L",
+   "headword": "fonl",
+   "gloss": "ending, cessation, finality (connected to fa negation)",
+   "domain": "Evil, Death, Darkness & Ending",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "fonl",
+     "meaning": "end, finish"
+    },
+    {
+     "template": "Agent",
+     "form": "fanlun",
+     "meaning": "the one who ends / finisher"
+    },
+    {
+     "template": "Abstract",
+     "form": "funaal",
+     "meaning": "finality",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "funal",
+     "meaning": "finality",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "fanlal",
+     "meaning": "end-place / boundary"
+    },
+    {
+     "template": "Adjective",
+     "form": "fanli",
+     "meaning": "final, terminal"
+    },
+    {
+     "template": "Perfective",
+     "form": "fanal",
+     "meaning": "ended"
+    },
+    {
+     "template": "Imperfective",
+     "form": "fanil",
+     "meaning": "is ending"
+    },
+    {
+     "template": "Causative",
+     "form": "tafanal",
+     "meaning": "to bring to an end"
+    },
+    {
+     "template": "Plural",
+     "form": "final",
+     "meaning": "endings"
+    }
+   ],
+   "notes": "**Note**: The _f_ initial ties this root to the _fa_ negation morpheme, reinforcing the connection between negation and ending throughout the language.",
+   "name_links": [
+    "Fonli Turaak"
+   ]
+  },
+  {
+   "id": "v-k-h",
+   "kind": "root",
+   "root": "V-K-H",
+   "headword": "vokh",
+   "gloss": "soul, spirit, inner essence",
+   "domain": "Soul, Spirit & Inner Life",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "vokh",
+     "meaning": "soul"
+    },
+    {
+     "template": "Agent",
+     "form": "vakhun",
+     "meaning": "ensouled being / spirit-walker"
+    },
+    {
+     "template": "Abstract",
+     "form": "vukaah",
+     "meaning": "soulfulness, inner life",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "vukah",
+     "meaning": "soulfulness, inner life",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "vakhal",
+     "meaning": "soul-resting place / afterlife"
+    },
+    {
+     "template": "Adjective",
+     "form": "vakhi",
+     "meaning": "soulful, spirited"
+    },
+    {
+     "template": "Perfective",
+     "form": "vakah",
+     "meaning": "was ensouled / the soul departed"
+    },
+    {
+     "template": "Imperfective",
+     "form": "vakih",
+     "meaning": "is alive (in soul) / endures spiritually"
+    },
+    {
+     "template": "Causative",
+     "form": "tavakah",
+     "meaning": "to ensoul / to awaken spiritually"
+    },
+    {
+     "template": "Plural",
+     "form": "vikah",
+     "meaning": "souls"
+    }
+   ],
+   "notes": "**Note**: In sacred register, _vokh_ is pronounced with the velar fricative /x/. In common speech, this may surface as _voks_ (the x-shift), though the sacred pronunciation is usually preserved for this word given its spiritual weight.",
+   "name_links": [
+    "Golsiravokh"
+   ]
+  },
+  {
+   "id": "t-r-m",
+   "kind": "root",
+   "root": "T-R-M",
+   "headword": "torm",
+   "gloss": "endurance, persistence, holding fast",
+   "domain": "Soul, Spirit & Inner Life",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "torm",
+     "meaning": "endurance, persistence"
+    },
+    {
+     "template": "Agent",
+     "form": "tarmun",
+     "meaning": "the enduring one / the one who holds fast"
+    },
+    {
+     "template": "Abstract",
+     "form": "turaam",
+     "meaning": "steadfastness",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "turam",
+     "meaning": "steadfastness",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "tarmi",
+     "meaning": "enduring, persistent"
+    },
+    {
+     "template": "Perfective",
+     "form": "taram",
+     "meaning": "endured (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "tarim",
+     "meaning": "endures, is holding fast"
+    },
+    {
+     "template": "Causative",
+     "form": "tataram",
+     "meaning": "to give someone the strength to endure"
+    },
+    {
+     "template": "Negated noun",
+     "form": "fatorm",
+     "meaning": "surrender / giving up"
+    },
+    {
+     "template": "Plural",
+     "form": "tiram",
+     "meaning": "endurances"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Turamgard"
+   ]
+  },
+  {
+   "id": "g-r-v",
+   "kind": "root",
+   "root": "G-R-V",
+   "headword": "gorv",
+   "gloss": "fear, dread, awe",
+   "domain": "Soul, Spirit & Inner Life",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "gorv",
+     "meaning": "fear"
+    },
+    {
+     "template": "Agent",
+     "form": "garvun",
+     "meaning": "fearful one / coward (common) / the awed one (sacred)"
+    },
+    {
+     "template": "Abstract",
+     "form": "guraav",
+     "meaning": "dread, terror",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "gurav",
+     "meaning": "dread, terror",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "garvi",
+     "meaning": "fearful, terrible"
+    },
+    {
+     "template": "Perfective",
+     "form": "garav",
+     "meaning": "feared (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "gariv",
+     "meaning": "fears, is fearing"
+    },
+    {
+     "template": "Causative",
+     "form": "tagarav",
+     "meaning": "to frighten / to inspire awe"
+    },
+    {
+     "template": "Intensive",
+     "form": "garrav",
+     "meaning": "to be consumed by terror"
+    },
+    {
+     "template": "Negated adj.",
+     "form": "fangarvi",
+     "meaning": "fearless"
+    },
+    {
+     "template": "Plural",
+     "form": "girav",
+     "meaning": "fears"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "s-r-v",
+   "kind": "root",
+   "root": "S-R-V",
+   "headword": "sorv",
+   "gloss": "perception, seeing, reality-shaping",
+   "domain": "Perception, Knowledge & Magic",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "sorv",
+     "meaning": "perception, sight"
+    },
+    {
+     "template": "Agent",
+     "form": "sarvun",
+     "meaning": "perceiver / seer / mage"
+    },
+    {
+     "template": "Abstract",
+     "form": "suraav",
+     "meaning": "the nature of perception / reality",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "surav",
+     "meaning": "the nature of perception / reality",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "sarval",
+     "meaning": "place of seeing / vision-ground"
+    },
+    {
+     "template": "Adjective",
+     "form": "sarvi",
+     "meaning": "perceptive, aware, real"
+    },
+    {
+     "template": "Perfective",
+     "form": "sarav",
+     "meaning": "perceived / saw (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "sariv",
+     "meaning": "perceives / is seeing"
+    },
+    {
+     "template": "Causative",
+     "form": "tasarav",
+     "meaning": "to make someone see / to reshape"
+    },
+    {
+     "template": "Intensive",
+     "form": "sarrav",
+     "meaning": "to see deeply / true sight"
+    },
+    {
+     "template": "Negated noun",
+     "form": "fasorv",
+     "meaning": "blindness / unreality"
+    },
+    {
+     "template": "Plural",
+     "form": "sirav",
+     "meaning": "perceptions, visions"
+    }
+   ],
+   "notes": "This root is thematically central — in a world where perception shapes reality, this root carries immense weight.",
+   "name_links": []
+  },
+  {
+   "id": "k-n-l",
+   "kind": "root",
+   "root": "K-N-L",
+   "headword": "konl",
+   "gloss": "knowledge, learning, truth",
+   "domain": "Perception, Knowledge & Magic",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "konl",
+     "meaning": "knowledge"
+    },
+    {
+     "template": "Agent",
+     "form": "kanlun",
+     "meaning": "scholar / knower"
+    },
+    {
+     "template": "Abstract",
+     "form": "kunaal",
+     "meaning": "wisdom, learning",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "kunal",
+     "meaning": "wisdom, learning",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "kanlal",
+     "meaning": "school / archive / library"
+    },
+    {
+     "template": "Adjective",
+     "form": "kanli",
+     "meaning": "knowledgeable, wise"
+    },
+    {
+     "template": "Perfective",
+     "form": "kanal",
+     "meaning": "learned / knew"
+    },
+    {
+     "template": "Imperfective",
+     "form": "kanil",
+     "meaning": "learns / knows"
+    },
+    {
+     "template": "Causative",
+     "form": "takanal",
+     "meaning": "to teach"
+    },
+    {
+     "template": "Negated noun",
+     "form": "fankonl",
+     "meaning": "ignorance"
+    },
+    {
+     "template": "Plural",
+     "form": "kinal",
+     "meaning": "knowledges, truths"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "t-r-n",
+   "kind": "root",
+   "root": "T-R-N",
+   "headword": "torn",
+   "gloss": "warrior, battle, conflict",
+   "domain": "War, Power & Rule",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "torn",
+     "meaning": "battle, conflict"
+    },
+    {
+     "template": "Agent",
+     "form": "tarnun",
+     "meaning": "warrior"
+    },
+    {
+     "template": "Abstract",
+     "form": "turaan",
+     "meaning": "warfare, the martial",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "turan",
+     "meaning": "warfare, the martial",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "tarnal",
+     "meaning": "battlefield"
+    },
+    {
+     "template": "Adjective",
+     "form": "tarni",
+     "meaning": "warlike, fierce"
+    },
+    {
+     "template": "Perfective",
+     "form": "taran",
+     "meaning": "fought (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "tarin",
+     "meaning": "fights, is fighting"
+    },
+    {
+     "template": "Causative",
+     "form": "tataran",
+     "meaning": "to cause war / to provoke"
+    },
+    {
+     "template": "Intensive",
+     "form": "tarran",
+     "meaning": "to wage total war"
+    },
+    {
+     "template": "Reciprocal",
+     "form": "tiranan",
+     "meaning": "to war against each other"
+    },
+    {
+     "template": "Plural",
+     "form": "tiran",
+     "meaning": "battles"
+    }
+   ],
+   "notes": "**Name connection**: _toran_ (a common-register form) used as \"warrior\" in example sentences",
+   "name_links": []
+  },
+  {
+   "id": "r-m-l",
+   "kind": "root",
+   "root": "R-M-L",
+   "headword": "roml",
+   "gloss": "king, rule, sovereignty",
+   "domain": "War, Power & Rule",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "roml",
+     "meaning": "rule, kingship"
+    },
+    {
+     "template": "Agent",
+     "form": "ramlun",
+     "meaning": "ruler / king"
+    },
+    {
+     "template": "Abstract",
+     "form": "rumaal",
+     "meaning": "sovereignty, the crown",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "rumal",
+     "meaning": "sovereignty, the crown",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "ramlal",
+     "meaning": "palace / seat of rule"
+    },
+    {
+     "template": "Adjective",
+     "form": "ramli",
+     "meaning": "royal, regal"
+    },
+    {
+     "template": "Perfective",
+     "form": "ramal",
+     "meaning": "ruled (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "ramil",
+     "meaning": "rules, is ruling"
+    },
+    {
+     "template": "Causative",
+     "form": "taramal",
+     "meaning": "to crown / to install as ruler"
+    },
+    {
+     "template": "Negated agent",
+     "form": "faramlun",
+     "meaning": "usurper / false king"
+    },
+    {
+     "template": "Plural",
+     "form": "rimal",
+     "meaning": "kings, rulers"
+    }
+   ],
+   "notes": "**Name connection**: _Rima_ — a shortened, intimate form of the royal root, used as a personal name. _rimal_ (plural) = kings.",
+   "name_links": [
+    "Rima"
+   ],
+   "anchor_name": "Rima"
+  },
+  {
+   "id": "d-r-n",
+   "kind": "root",
+   "root": "D-R-N",
+   "headword": "dorn",
+   "gloss": "blade, weapon, cutting",
+   "domain": "War, Power & Rule",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "dorn",
+     "meaning": "blade, weapon"
+    },
+    {
+     "template": "Agent",
+     "form": "darnun",
+     "meaning": "swordsman / armed one"
+    },
+    {
+     "template": "Place",
+     "form": "darnal",
+     "meaning": "armory / forge"
+    },
+    {
+     "template": "Adjective",
+     "form": "darni",
+     "meaning": "sharp, cutting"
+    },
+    {
+     "template": "Perfective",
+     "form": "daran",
+     "meaning": "struck / cut"
+    },
+    {
+     "template": "Imperfective",
+     "form": "darin",
+     "meaning": "strikes / is cutting"
+    },
+    {
+     "template": "Causative",
+     "form": "tadaran",
+     "meaning": "to arm someone"
+    },
+    {
+     "template": "Plural",
+     "form": "diran",
+     "meaning": "blades, weapons"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Dornakalm"
+   ]
+  },
+  {
+   "id": "w-n-d",
+   "kind": "root",
+   "root": "W-N-D",
+   "headword": "wond",
+   "gloss": "wind, breath, air",
+   "domain": "Nature (Proto-Divine Traces)",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "wond",
+     "meaning": "wind"
+    },
+    {
+     "template": "Abstract",
+     "form": "wunaat",
+     "meaning": "the breath of the world",
+     "register": "sacred",
+     "note": "preserved long vowel"
+    },
+    {
+     "template": "Adjective",
+     "form": "wandi",
+     "meaning": "windy, airy"
+    },
+    {
+     "template": "Imperfective",
+     "form": "wanid",
+     "meaning": "blows, is blowing"
+    },
+    {
+     "template": "Plural",
+     "form": "winad",
+     "meaning": "winds"
+    }
+   ],
+   "notes": "**Note**: The _w_ initial marks this as carrying proto-divine traces. German readers hear /v/, which gives it weight.",
+   "name_links": [
+    "Wondimuun",
+    "Wondrus"
+   ],
+   "anchor_name": "Windula (partial)"
+  },
+  {
+   "id": "l-m-n",
+   "kind": "root",
+   "root": "L-M-N",
+   "headword": "lomn",
+   "gloss": "earth, ground, foundation",
+   "domain": "Nature (Proto-Divine Traces)",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "lomn",
+     "meaning": "earth, ground"
+    },
+    {
+     "template": "Abstract",
+     "form": "lumaan",
+     "meaning": "the earth itself, the deep ground",
+     "register": "sacred"
+    },
+    {
+     "template": "Place",
+     "form": "lamnal",
+     "meaning": "homeland / native ground"
+    },
+    {
+     "template": "Adjective",
+     "form": "lamni",
+     "meaning": "earthen, grounded"
+    },
+    {
+     "template": "Imperfective",
+     "form": "lamin",
+     "meaning": "is grounding / settles"
+    },
+    {
+     "template": "Plural",
+     "form": "liman",
+     "meaning": "lands, grounds"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Lomneus"
+   ]
+  },
+  {
+   "id": "sh-m-n",
+   "kind": "root",
+   "root": "SH-M-N",
+   "headword": "shomn",
+   "gloss": "sky, heaven, above",
+   "domain": "Nature (Proto-Divine Traces)",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "shomn",
+     "meaning": "sky"
+    },
+    {
+     "template": "Abstract",
+     "form": "shumaan",
+     "meaning": "the heavens, the above",
+     "register": "sacred",
+     "note": "long vowel preserved"
+    },
+    {
+     "template": "Adjective",
+     "form": "shamni",
+     "meaning": "heavenly, of the sky"
+    },
+    {
+     "template": "Imperfective",
+     "form": "shamin",
+     "meaning": "is overhead / looms"
+    },
+    {
+     "template": "Plural",
+     "form": "shiman",
+     "meaning": "skies"
+    }
+   ],
+   "notes": "This root preserves the proto-divine /ʃ/ sound — the same marker that appears in Shamuun.\n\n**Name connection**: Shamuun shares the _sh-m_ onset — the sky-entity, born of the sky itself.",
+   "name_links": [
+    "Shamuun"
+   ],
+   "anchor_name": "Shamuun"
+  },
+  {
+   "id": "t-r-k",
+   "kind": "root",
+   "root": "T-R-K",
+   "headword": "tork",
+   "gloss": "tree, growth, standing",
+   "domain": "Nature (Proto-Divine Traces)",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "tork",
+     "meaning": "tree"
+    },
+    {
+     "template": "Abstract",
+     "form": "turaak",
+     "meaning": "the forest, the standing growth",
+     "register": "sacred"
+    },
+    {
+     "template": "Adjective",
+     "form": "tarki",
+     "meaning": "rooted, standing firm"
+    },
+    {
+     "template": "Imperfective",
+     "form": "tarik",
+     "meaning": "grows, is growing"
+    },
+    {
+     "template": "Plural",
+     "form": "tirak",
+     "meaning": "trees"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Tarkal Savla",
+    "Torkea",
+    "Turaakmarn"
+   ]
+  },
+  {
+   "id": "w-t-r",
+   "kind": "root",
+   "root": "W-T-R",
+   "headword": "wotr",
+   "gloss": "water, flow, life-stream",
+   "domain": "Nature (Proto-Divine Traces)",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "wotr",
+     "meaning": "water"
+    },
+    {
+     "template": "Abstract",
+     "form": "wutaar",
+     "meaning": "the great waters",
+     "register": "sacred"
+    },
+    {
+     "template": "Adjective",
+     "form": "watri",
+     "meaning": "flowing, wet"
+    },
+    {
+     "template": "Imperfective",
+     "form": "watir",
+     "meaning": "flows, is flowing"
+    },
+    {
+     "template": "Plural",
+     "form": "witar",
+     "meaning": "waters, streams"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Wotrea"
+   ]
+  },
+  {
+   "id": "n-r-g",
+   "kind": "root",
+   "root": "N-R-G",
+   "headword": "norg",
+   "gloss": "fire, burning, transformation",
+   "domain": "Nature (Proto-Divine Traces)",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "norg",
+     "meaning": "fire"
+    },
+    {
+     "template": "Agent",
+     "form": "nargun",
+     "meaning": "fire-keeper"
+    },
+    {
+     "template": "Adjective",
+     "form": "nargi",
+     "meaning": "burning, fiery"
+    },
+    {
+     "template": "Perfective",
+     "form": "narag",
+     "meaning": "burned (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "narig",
+     "meaning": "burns, is burning"
+    },
+    {
+     "template": "Causative",
+     "form": "tanarag",
+     "meaning": "to set ablaze"
+    },
+    {
+     "template": "Plural",
+     "form": "nirag",
+     "meaning": "fires"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Nargea"
+   ]
+  },
+  {
+   "id": "k-l-m",
+   "kind": "root",
+   "root": "K-L-M",
+   "headword": "kolm",
+   "gloss": "stone, mountain, endurance",
+   "domain": "Nature (Proto-Divine Traces)",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "kolm",
+     "meaning": "stone"
+    },
+    {
+     "template": "Abstract",
+     "form": "kulaam",
+     "meaning": "the mountains, the enduring",
+     "register": "sacred"
+    },
+    {
+     "template": "Place",
+     "form": "kalmal",
+     "meaning": "mountain fortress / stone-place"
+    },
+    {
+     "template": "Adjective",
+     "form": "kalmi",
+     "meaning": "stony, unyielding"
+    },
+    {
+     "template": "Plural",
+     "form": "kilam",
+     "meaning": "stones, mountains"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Kolmus"
+   ]
+  },
+  {
+   "id": "m-r-n",
+   "kind": "root",
+   "root": "M-R-N",
+   "headword": "morn",
+   "gloss": "sea, deep water, vastness",
+   "domain": "Nature (Proto-Divine Traces)",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "morn",
+     "meaning": "sea"
+    },
+    {
+     "template": "Abstract",
+     "form": "muraan",
+     "meaning": "the great deep",
+     "register": "sacred"
+    },
+    {
+     "template": "Adjective",
+     "form": "marni",
+     "meaning": "oceanic, vast"
+    },
+    {
+     "template": "Imperfective",
+     "form": "marin",
+     "meaning": "surges, is rolling"
+    },
+    {
+     "template": "Plural",
+     "form": "miran",
+     "meaning": "seas"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Muurn"
+   ]
+  },
+  {
+   "id": "k-f-r",
+   "kind": "root",
+   "root": "K-F-R",
+   "headword": "kofr",
+   "gloss": "carrying, bearing, responsibility",
+   "domain": "Family, Identity & Human Life",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "kofr",
+     "meaning": "burden, that which is carried"
+    },
+    {
+     "template": "Agent",
+     "form": "kafrun",
+     "meaning": "bearer, carrier"
+    },
+    {
+     "template": "Abstract",
+     "form": "kufaar",
+     "meaning": "duty, responsibility",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "kufar",
+     "meaning": "duty, responsibility",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "kafri",
+     "meaning": "burdened, dutiful"
+    },
+    {
+     "template": "Perfective",
+     "form": "kafar",
+     "meaning": "carried / bore"
+    },
+    {
+     "template": "Imperfective",
+     "form": "kafir",
+     "meaning": "carries / is bearing"
+    },
+    {
+     "template": "Causative",
+     "form": "takafar",
+     "meaning": "to burden someone"
+    },
+    {
+     "template": "Plural",
+     "form": "kifar",
+     "meaning": "burdens"
+    }
+   ],
+   "notes": "**Note**: This root appears inside the Lukafir name in the \"light-bearer\" reading: _kafir_ = \"carries/bears.\"",
+   "name_links": [],
+   "anchor_name": "Lukafir (partial)"
+  },
+  {
+   "id": "v-l-t",
+   "kind": "root",
+   "root": "V-L-T",
+   "headword": "volt",
+   "gloss": "song, voice, calling",
+   "domain": "Family, Identity & Human Life",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "volt",
+     "meaning": "song"
+    },
+    {
+     "template": "Agent",
+     "form": "valtun",
+     "meaning": "singer"
+    },
+    {
+     "template": "Abstract",
+     "form": "vulaat",
+     "meaning": "the art of singing / voice",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "vulat",
+     "meaning": "the art of singing / voice",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "valtal",
+     "meaning": "singing-hall / concert place"
+    },
+    {
+     "template": "Adjective",
+     "form": "valti",
+     "meaning": "melodious, vocal"
+    },
+    {
+     "template": "Perfective",
+     "form": "valat",
+     "meaning": "sang (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "valit",
+     "meaning": "sings, is singing"
+    },
+    {
+     "template": "Causative",
+     "form": "tavalat",
+     "meaning": "to make someone sing / to invoke through song"
+    },
+    {
+     "template": "Intensive",
+     "form": "vallat",
+     "meaning": "to sing with full power / to invoke"
+    },
+    {
+     "template": "Plural",
+     "form": "vilat",
+     "meaning": "songs"
+    }
+   ],
+   "notes": "**Construct form for ritual**: _velt_ or _vel-_ (construct) — used in \"song of...\"",
+   "name_links": [
+    "Voltinuvaak"
+   ]
+  },
+  {
+   "id": "t-n-m",
+   "kind": "root",
+   "root": "T-N-M",
+   "headword": "tonm",
+   "gloss": "youth, becoming, growth into self",
+   "domain": "Family, Identity & Human Life",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "tonm",
+     "meaning": "youth, becoming"
+    },
+    {
+     "template": "Agent",
+     "form": "tanmun",
+     "meaning": "young one / child"
+    },
+    {
+     "template": "Abstract",
+     "form": "tunaam",
+     "meaning": "childhood, becoming",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "tunam",
+     "meaning": "childhood, becoming",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "tanmi",
+     "meaning": "young, growing"
+    },
+    {
+     "template": "Perfective",
+     "form": "tanam",
+     "meaning": "became / grew up"
+    },
+    {
+     "template": "Imperfective",
+     "form": "tanim",
+     "meaning": "is becoming / is growing"
+    },
+    {
+     "template": "Plural",
+     "form": "tinam",
+     "meaning": "young ones"
+    }
+   ],
+   "notes": "**Name connection**: Tanam (Veal) — the child companion. His name literally means \"became\" or \"the becoming one.\"",
+   "name_links": [
+    "Tanam",
+    "Veal"
+   ],
+   "anchor_name": "Tanam"
+  },
+  {
+   "id": "s-l-n",
+   "kind": "root",
+   "root": "S-L-N",
+   "headword": "soln",
+   "gloss": "warmth, hearth, home, belonging",
+   "domain": "Family, Identity & Human Life",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "soln",
+     "meaning": "warmth, home"
+    },
+    {
+     "template": "Agent",
+     "form": "salnun",
+     "meaning": "homebody / keeper of the hearth"
+    },
+    {
+     "template": "Abstract",
+     "form": "sulaan",
+     "meaning": "belonging, warmth of home",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "sulan",
+     "meaning": "belonging, warmth of home",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "salnal",
+     "meaning": "hearth / home-place"
+    },
+    {
+     "template": "Adjective",
+     "form": "salni",
+     "meaning": "warm, homely, belonging"
+    },
+    {
+     "template": "Perfective",
+     "form": "salan",
+     "meaning": "found home / was warmed"
+    },
+    {
+     "template": "Imperfective",
+     "form": "salin",
+     "meaning": "warms, feels at home"
+    },
+    {
+     "template": "Causative",
+     "form": "tasalan",
+     "meaning": "to welcome / to bring warmth"
+    },
+    {
+     "template": "Negated noun",
+     "form": "fasoln",
+     "meaning": "homelessness / coldness"
+    },
+    {
+     "template": "Plural",
+     "form": "silan",
+     "meaning": "hearths, homes"
+    }
+   ],
+   "notes": "**Name connection**: Solin — the warm one, the companion who embodies belonging.",
+   "name_links": [
+    "Solin"
+   ],
+   "anchor_name": "Solin"
+  },
+  {
+   "id": "p-l-k",
+   "kind": "root",
+   "root": "P-L-K",
+   "headword": "polk",
+   "gloss": "surface, mask, outer appearance",
+   "domain": "Family, Identity & Human Life",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "polk",
+     "meaning": "surface, mask, appearance"
+    },
+    {
+     "template": "Agent",
+     "form": "palkun",
+     "meaning": "the masked one / deceiver"
+    },
+    {
+     "template": "Abstract",
+     "form": "pulaak",
+     "meaning": "deception, surface-nature",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "pulak",
+     "meaning": "deception, surface-nature",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "palki",
+     "meaning": "false, surface-level, masked"
+    },
+    {
+     "template": "Perfective",
+     "form": "palak",
+     "meaning": "deceived / masked"
+    },
+    {
+     "template": "Imperfective",
+     "form": "palik",
+     "meaning": "deceives / is masking"
+    },
+    {
+     "template": "Causative",
+     "form": "tapalak",
+     "meaning": "to force a mask onto / to disguise"
+    },
+    {
+     "template": "Negated adj.",
+     "form": "fapalki",
+     "meaning": "unmasked, revealed"
+    },
+    {
+     "template": "Plural",
+     "form": "pilak",
+     "meaning": "masks, surfaces"
+    }
+   ],
+   "notes": "**Name connection**: Palia — the deceptive antagonist. Name carries the root for \"mask/surface.\"",
+   "name_links": [
+    "Palia"
+   ],
+   "anchor_name": "Palia"
+  },
+  {
+   "id": "v-k-t",
+   "kind": "root",
+   "root": "V-K-T",
+   "headword": "vokt",
+   "gloss": "walking, journeying, passage",
+   "domain": "Movement, Journey & Change",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "vokt",
+     "meaning": "journey, walk"
+    },
+    {
+     "template": "Agent",
+     "form": "vaktun",
+     "meaning": "traveler, walker"
+    },
+    {
+     "template": "Abstract",
+     "form": "vukaat",
+     "meaning": "the journey, passage",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "vukat",
+     "meaning": "the journey, passage",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "vaktal",
+     "meaning": "road, path"
+    },
+    {
+     "template": "Adjective",
+     "form": "vakti",
+     "meaning": "traveling, on the move"
+    },
+    {
+     "template": "Perfective",
+     "form": "vakat",
+     "meaning": "journeyed (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "vakit",
+     "meaning": "walks, is journeying"
+    },
+    {
+     "template": "Causative",
+     "form": "tavakat",
+     "meaning": "to send someone on a journey"
+    },
+    {
+     "template": "Plural",
+     "form": "vikat",
+     "meaning": "journeys"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "p-r-m",
+   "kind": "root",
+   "root": "P-R-M",
+   "headword": "porm",
+   "gloss": "origin, beginning, the primordial",
+   "domain": "Movement, Journey & Change",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "porm",
+     "meaning": "origin, beginning"
+    },
+    {
+     "template": "Agent",
+     "form": "parmun",
+     "meaning": "the first one / ancestor"
+    },
+    {
+     "template": "Abstract",
+     "form": "puraam",
+     "meaning": "primordial nature, the before-time",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "puram",
+     "meaning": "primordial nature, the before-time",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "parmal",
+     "meaning": "place of origin / ancestral ground"
+    },
+    {
+     "template": "Adjective",
+     "form": "parmi",
+     "meaning": "primordial, original, ancient"
+    },
+    {
+     "template": "Perfective",
+     "form": "param",
+     "meaning": "originated / began"
+    },
+    {
+     "template": "Imperfective",
+     "form": "parim",
+     "meaning": "begins, is originating"
+    },
+    {
+     "template": "Plural",
+     "form": "piram",
+     "meaning": "origins, beginnings"
+    }
+   ],
+   "notes": "**Name connection**: Praema — the ancient name of the world, the gods' original home. Frozen from _puraam_ + place-suffix _-a_.",
+   "name_links": [
+    "Paramsal",
+    "Praema"
+   ],
+   "anchor_name": "Praema"
+  },
+  {
+   "id": "b-n-d",
+   "kind": "root",
+   "root": "B-N-D",
+   "headword": "bond",
+   "gloss": "bond, tie, connection between beings",
+   "domain": "Connection, Unity & Relationship",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "bond",
+     "meaning": "bond, tie"
+    },
+    {
+     "template": "Agent",
+     "form": "bandun",
+     "meaning": "the bound one / ally"
+    },
+    {
+     "template": "Abstract",
+     "form": "bunaat",
+     "meaning": "kinship, alliance",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "bunat",
+     "meaning": "kinship, alliance",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "bandi",
+     "meaning": "bound, allied, connected"
+    },
+    {
+     "template": "Perfective",
+     "form": "banad",
+     "meaning": "was bound / allied"
+    },
+    {
+     "template": "Imperfective",
+     "form": "banid",
+     "meaning": "is bound / connects"
+    },
+    {
+     "template": "Causative",
+     "form": "tabanad",
+     "meaning": "to bind / to forge alliance"
+    },
+    {
+     "template": "Reciprocal",
+     "form": "binadan",
+     "meaning": "to be bound to each other / mutual bond"
+    },
+    {
+     "template": "Negated noun",
+     "form": "fabond",
+     "meaning": "severance, broken bond"
+    },
+    {
+     "template": "Plural",
+     "form": "binad",
+     "meaning": "bonds"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-r-m",
+   "kind": "root",
+   "root": "K-R-M",
+   "headword": "korm",
+   "gloss": "mercy, compassion, grace",
+   "domain": "Connection, Unity & Relationship",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "korm",
+     "meaning": "mercy"
+    },
+    {
+     "template": "Agent",
+     "form": "karmun",
+     "meaning": "the merciful one"
+    },
+    {
+     "template": "Abstract",
+     "form": "kuraam",
+     "meaning": "grace, compassion",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "kuram",
+     "meaning": "grace, compassion",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "karmi",
+     "meaning": "merciful, gracious"
+    },
+    {
+     "template": "Perfective",
+     "form": "karam",
+     "meaning": "showed mercy"
+    },
+    {
+     "template": "Imperfective",
+     "form": "karim",
+     "meaning": "is merciful / has compassion"
+    },
+    {
+     "template": "Causative",
+     "form": "takaram",
+     "meaning": "to invoke mercy"
+    },
+    {
+     "template": "Negated adj.",
+     "form": "fankarmi",
+     "meaning": "merciless"
+    },
+    {
+     "template": "Plural",
+     "form": "kiram",
+     "meaning": "mercies"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Karimarn"
+   ]
+  },
+  {
+   "id": "a-m-r",
+   "kind": "root",
+   "root": "A-M-R",
+   "headword": "omr",
+   "gloss": "people, folk, the common",
+   "domain": "The People & Collective",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "omr",
+     "meaning": "the people, folk"
+    },
+    {
+     "template": "Agent",
+     "form": "amrun",
+     "meaning": "a person, one of the people"
+    },
+    {
+     "template": "Abstract",
+     "form": "umaar",
+     "meaning": "humanity, the nature of people",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "umar",
+     "meaning": "humanity, the nature of people",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "amral",
+     "meaning": "settlement, village"
+    },
+    {
+     "template": "Adjective",
+     "form": "amri",
+     "meaning": "common, of the people"
+    },
+    {
+     "template": "Perfective",
+     "form": "amar",
+     "meaning": "gathered / became a people"
+    },
+    {
+     "template": "Imperfective",
+     "form": "amir",
+     "meaning": "gathers / lives as a people"
+    },
+    {
+     "template": "Plural",
+     "form": "imar",
+     "meaning": "peoples, nations"
+    }
+   ],
+   "notes": "**Name connection**: Amrex — \"one of the people\" + common suffix _-ex/-eks_. A common man's name. The protagonist is grammatically ordinary — he is of the people, not above them.\n\n**Post-trilogy**: A-M-R becomes the root for \"hope\" — a meaning inserted by the gods after Amrex's death. The word for hope is literally his name. (See \"The Absence of Hope\" in Domain 3.)",
+   "name_links": [
+    "Amrex"
+   ],
+   "anchor_name": "Amrex"
+  },
+  {
+   "id": "d-n-r",
+   "kind": "root",
+   "root": "D-N-R",
+   "headword": "donr",
+   "gloss": "north, harsh land, endurance",
+   "domain": "The People & Collective",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "donr",
+     "meaning": "the north, harshness"
+    },
+    {
+     "template": "Agent",
+     "form": "danrun",
+     "meaning": "northerner"
+    },
+    {
+     "template": "Abstract",
+     "form": "dunaar",
+     "meaning": "northern nature, harsh endurance",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "dunar",
+     "meaning": "northern nature, harsh endurance",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "danral",
+     "meaning": "northern settlement"
+    },
+    {
+     "template": "Adjective",
+     "form": "danri",
+     "meaning": "northern, harsh, enduring"
+    },
+    {
+     "template": "Plural",
+     "form": "dinar",
+     "meaning": "northern lands"
+    }
+   ],
+   "notes": "**Name connection**: Adneroth — \"Ad-\" (prefix, possibly intensifier) + D-N-R root + \"-oth\" (stronghold suffix). The northern stronghold.",
+   "name_links": [],
+   "anchor_name": "Adneroth"
+  },
+  {
+   "id": "g-r-n",
+   "kind": "root",
+   "root": "G-R-N",
+   "headword": "gorn",
+   "gloss": "west, fertile land, growth",
+   "domain": "The People & Collective",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "gorn",
+     "meaning": "the west, fertile ground"
+    },
+    {
+     "template": "Agent",
+     "form": "garnun",
+     "meaning": "westerner"
+    },
+    {
+     "template": "Place",
+     "form": "garnal",
+     "meaning": "western settlement"
+    },
+    {
+     "template": "Adjective",
+     "form": "garni",
+     "meaning": "western, fertile"
+    },
+    {
+     "template": "Plural",
+     "form": "giran",
+     "meaning": "western lands"
+    }
+   ],
+   "notes": "**Name connection**: Agrinal — \"Ag-\" + G-R-N root + \"-al\" (land suffix). The western land.",
+   "name_links": [],
+   "anchor_name": "Agrinal"
+  },
+  {
+   "id": "t-s-r",
+   "kind": "root",
+   "root": "T-S-R",
+   "headword": "tosr",
+   "gloss": "ritual, sacred act, ceremony",
+   "domain": "Ritual & Sacred Practice",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "tosr",
+     "meaning": "ritual, ceremony"
+    },
+    {
+     "template": "Agent",
+     "form": "tasrun",
+     "meaning": "ritualist, priest"
+    },
+    {
+     "template": "Abstract",
+     "form": "tusaar",
+     "meaning": "the sacred practice",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "tusar",
+     "meaning": "the sacred practice",
+     "register": "common"
+    },
+    {
+     "template": "Place",
+     "form": "tasral",
+     "meaning": "temple, ritual space"
+    },
+    {
+     "template": "Adjective",
+     "form": "tasri",
+     "meaning": "ritual, ceremonial"
+    },
+    {
+     "template": "Perfective",
+     "form": "tasar",
+     "meaning": "performed the ritual"
+    },
+    {
+     "template": "Imperfective",
+     "form": "tasir",
+     "meaning": "performs / is performing the ritual"
+    },
+    {
+     "template": "Plural",
+     "form": "tisar",
+     "meaning": "rituals, ceremonies"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "n-v-k",
+   "kind": "root",
+   "root": "N-V-K",
+   "headword": "novk",
+   "gloss": "prayer, invocation, calling upon",
+   "domain": "Ritual & Sacred Practice",
+   "source": "Phase 3 (Vokabular v1.0)",
+   "forms": [
+    {
+     "template": "Simple noun",
+     "form": "novk",
+     "meaning": "prayer, invocation"
+    },
+    {
+     "template": "Agent",
+     "form": "navkun",
+     "meaning": "one who prays / invoker"
+    },
+    {
+     "template": "Abstract",
+     "form": "nuvaak",
+     "meaning": "devotion, prayerfulness",
+     "register": "sacred"
+    },
+    {
+     "template": "Abstract",
+     "form": "nuvak",
+     "meaning": "devotion, prayerfulness",
+     "register": "common"
+    },
+    {
+     "template": "Adjective",
+     "form": "navki",
+     "meaning": "prayerful, devout"
+    },
+    {
+     "template": "Perfective",
+     "form": "navak",
+     "meaning": "prayed / invoked (completed)"
+    },
+    {
+     "template": "Imperfective",
+     "form": "navik",
+     "meaning": "prays, is invoking"
+    },
+    {
+     "template": "Causative",
+     "form": "tanavak",
+     "meaning": "to compel prayer"
+    },
+    {
+     "template": "Intensive",
+     "form": "navvak",
+     "meaning": "to cry out in desperate prayer"
+    },
+    {
+     "template": "Plural",
+     "form": "nivak",
+     "meaning": "prayers"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Voltinuvaak"
+   ]
+  },
+  {
+   "id": "b-m-n",
+   "kind": "root",
+   "root": "B-M-N",
+   "headword": "bomn",
+   "gloss": "fool, emptiness of mind, idiocy",
+   "domain": "Insults, Low Speech & the Bambam Root",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "bomn",
+     "meaning": "fool, idiot"
+    },
+    {
+     "form": "bamnun",
+     "meaning": "a foolish person"
+    },
+    {
+     "form": "bamni",
+     "meaning": "foolish, stupid"
+    },
+    {
+     "form": "baman",
+     "meaning": "acted foolishly"
+    },
+    {
+     "form": "bamin",
+     "meaning": "is acting foolishly"
+    },
+    {
+     "form": "tabaman",
+     "meaning": "to make a fool of someone"
+    },
+    {
+     "form": "bimah",
+     "meaning": "fools (plural)"
+    }
+   ],
+   "notes": "**Bambam**: A colloquial **reduplication** of the first syllable — _bam-bam_. Reduplication in Praemali's common register signals contempt, mockery, or childishness. It's the linguistic equivalent of saying \"fool-fool\" — the kind of insult a frustrated person spits out without thinking. Not a form any scholar would recognize as proper Praemali.\n\n**Why Amrex uses it as a name**: When Amrex encounters the disguised Valkorin — a seemingly goofy, annoying non-human who won't stop following him — he reaches for the most dismissive word he knows and doubles it. \"Bambam\" isn't meant as a name; it's an insult that stuck. The irony is that Amrex has named the god of balance with a word built from a consonant the gods barely used — a sound beneath divine dignity. Valkorin, who chose this disguise precisely to be underestimated, probably finds it perfect.\n\n**Register note**: B-M-N is firmly common register. The word _bomn_ would never appear in sacred speech or ritual. This is gutter Praemali — which is exactly where Amrex lives linguistically.",
+   "name_links": []
+  },
+  {
+   "id": "fatakil",
+   "kind": "compound",
+   "root": null,
+   "headword": "fatakil",
+   "gloss": "good-for-nothing\" (compound insult)",
+   "domain": "Insults, Low Speech & the Bambam Root",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "fatakil",
+     "meaning": "good-for-nothing, do-nothing (direct address or noun)"
+    },
+    {
+     "form": "fatakilun",
+     "meaning": "a do-nothing person (agent form, more formal)"
+    },
+    {
+     "form": "fitakil",
+     "meaning": "good-for-nothings (plural)"
+    }
+   ],
+   "notes": "Not a root but a **fixed compound**, built from existing pieces: _fa_ (not) + _takil_ (does, T-K-L).\n\n**Note**: The German _Tunichtgut_ says \"does not good\"; _fatakil_ says \"does not do.\" The insult is not that the target is wicked but that they are **inert** — a serious charge in a culture built on endurance and labor. Two hard stops make it easy to bark; it ends on a consonant, unlike most Praemali nouns, which adds to its bluntness.\n\nA longer, more literal variant exists — _fatakilat_ (fa + takil + lat, \"does-not-good\") — but it is bookish and rarely spoken. The agent form _falotkun_ (\"a no-good one,\" from _lotk_ goodness) appears in written lists of insults alongside _bomn_ and _golk_.",
+   "name_links": []
+  },
+  {
+   "id": "g-l-k",
+   "kind": "root",
+   "root": "G-L-K",
+   "headword": "golk",
+   "gloss": "coward, weakness, shrinking",
+   "domain": "Insults, Low Speech & the Bambam Root",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "golk",
+     "meaning": "coward, weakling"
+    },
+    {
+     "form": "galkun",
+     "meaning": "cowardly person"
+    },
+    {
+     "form": "galki",
+     "meaning": "cowardly"
+    },
+    {
+     "form": "galak",
+     "meaning": "acted as a coward"
+    },
+    {
+     "form": "galik",
+     "meaning": "is being cowardly"
+    },
+    {
+     "form": "gilak",
+     "meaning": "cowards (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "b-r-t",
+   "kind": "root",
+   "root": "B-R-T",
+   "headword": "bort",
+   "gloss": "traitor, betrayal, breaking faith",
+   "domain": "Insults, Low Speech & the Bambam Root",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "bort",
+     "meaning": "traitor, betrayal"
+    },
+    {
+     "form": "bartun",
+     "meaning": "the betrayer"
+    },
+    {
+     "form": "barti",
+     "meaning": "treacherous"
+    },
+    {
+     "form": "barat",
+     "meaning": "betrayed"
+    },
+    {
+     "form": "barit",
+     "meaning": "is betraying"
+    },
+    {
+     "form": "fabort",
+     "meaning": "loyalty (negated betrayal — loyalty is defined by what it isn't)"
+    },
+    {
+     "form": "birat",
+     "meaning": "traitors (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "d-g-r",
+   "kind": "root",
+   "root": "D-G-R",
+   "headword": "dogr",
+   "gloss": "filth, degradation, the low",
+   "domain": "Insults, Low Speech & the Bambam Root",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "dogr",
+     "meaning": "filth, degradation"
+    },
+    {
+     "form": "dagrun",
+     "meaning": "filthy person"
+    },
+    {
+     "form": "dagri",
+     "meaning": "filthy, degraded"
+    },
+    {
+     "form": "dagar",
+     "meaning": "was degraded"
+    },
+    {
+     "form": "dagir",
+     "meaning": "degrades / is degrading"
+    },
+    {
+     "form": "digar",
+     "meaning": "filths (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "l-v-n",
+   "kind": "root",
+   "root": "L-V-N",
+   "headword": "lavna",
+   "gloss": "love, deep affection, devotion",
+   "domain": "Emotions & Inner States",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "lavna",
+     "meaning": "love (base form — open ending, breathing, soft)"
+    },
+    {
+     "form": "lavnun",
+     "meaning": "lover, beloved"
+    },
+    {
+     "form": "lavni",
+     "meaning": "loving, devoted"
+    },
+    {
+     "form": "lavan",
+     "meaning": "loved (completed)"
+    },
+    {
+     "form": "lavin",
+     "meaning": "loves, is loving"
+    },
+    {
+     "form": "talavan",
+     "meaning": "to make someone love / to inspire love"
+    },
+    {
+     "form": "falavna",
+     "meaning": "lovelessness, emotional emptiness"
+    },
+    {
+     "form": "livana",
+     "meaning": "loves (plural, as in \"the loves of one's life\")"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "r-g-n",
+   "kind": "root",
+   "root": "R-G-N",
+   "headword": "rogn",
+   "gloss": "anger, wrath, burning fury",
+   "domain": "Emotions & Inner States",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "rogn",
+     "meaning": "anger, wrath"
+    },
+    {
+     "form": "ragnun",
+     "meaning": "the wrathful one"
+    },
+    {
+     "form": "ragni",
+     "meaning": "angry, wrathful"
+    },
+    {
+     "form": "ragan",
+     "meaning": "raged (completed)"
+    },
+    {
+     "form": "ragin",
+     "meaning": "rages, is angry"
+    },
+    {
+     "form": "raggan",
+     "meaning": "to be consumed by fury (intensive)"
+    },
+    {
+     "form": "farognl",
+     "meaning": "calm, absence of anger"
+    },
+    {
+     "form": "rigan",
+     "meaning": "angers, rages (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "s-k-r",
+   "kind": "root",
+   "root": "S-K-R",
+   "headword": "sakra",
+   "gloss": "sorrow, grief, mourning",
+   "domain": "Emotions & Inner States",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sakra",
+     "meaning": "sorrow, grief (open ending — grief is not blunt, it lingers)"
+    },
+    {
+     "form": "sakrun",
+     "meaning": "the grieving one / mourner"
+    },
+    {
+     "form": "sakri",
+     "meaning": "sorrowful, grieving"
+    },
+    {
+     "form": "sakar",
+     "meaning": "grieved (completed)"
+    },
+    {
+     "form": "sakir",
+     "meaning": "grieves, is mourning"
+    },
+    {
+     "form": "sakkar",
+     "meaning": "to be broken by grief (intensive)"
+    },
+    {
+     "form": "fasakra",
+     "meaning": "solace, relief from grief"
+    },
+    {
+     "form": "sikar",
+     "meaning": "sorrows (plural)"
+    }
+   ],
+   "notes": "**Note**: This root is critical for Amrex and Mortius — both carry _sakra_. The language has a word for grief but not for hope. The world could name its suffering but not its aspiration.",
+   "name_links": []
+  },
+  {
+   "id": "v-r-n",
+   "kind": "root",
+   "root": "V-R-N",
+   "headword": "varna",
+   "gloss": "joy, gladness, celebration",
+   "domain": "Emotions & Inner States",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "varna",
+     "meaning": "joy (open ending — joy expands, it doesn't clip)"
+    },
+    {
+     "form": "varnun",
+     "meaning": "joyful one"
+    },
+    {
+     "form": "varni",
+     "meaning": "joyful"
+    },
+    {
+     "form": "varan",
+     "meaning": "rejoiced"
+    },
+    {
+     "form": "varin",
+     "meaning": "rejoices, is joyful"
+    },
+    {
+     "form": "tavaran",
+     "meaning": "to bring joy"
+    },
+    {
+     "form": "favarna",
+     "meaning": "joylessness"
+    },
+    {
+     "form": "viran",
+     "meaning": "joys (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "sh-m-k",
+   "kind": "root",
+   "root": "SH-M-K",
+   "headword": "shomk",
+   "gloss": "shame, dishonor",
+   "domain": "Emotions & Inner States",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "shomk",
+     "meaning": "shame"
+    },
+    {
+     "form": "shamkun",
+     "meaning": "the shamed one"
+    },
+    {
+     "form": "shamki",
+     "meaning": "shameful"
+    },
+    {
+     "form": "shamak",
+     "meaning": "was shamed"
+    },
+    {
+     "form": "shamik",
+     "meaning": "is being shamed"
+    },
+    {
+     "form": "fashamki",
+     "meaning": "shameless (used both as insult and compliment depending on context)"
+    },
+    {
+     "form": "shimak",
+     "meaning": "shames (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-b-r",
+   "kind": "root",
+   "root": "K-B-R",
+   "headword": "kobr",
+   "gloss": "pride, self-worth, standing tall",
+   "domain": "Emotions & Inner States",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "kobr",
+     "meaning": "pride"
+    },
+    {
+     "form": "kabrun",
+     "meaning": "the proud one"
+    },
+    {
+     "form": "kabri",
+     "meaning": "proud"
+    },
+    {
+     "form": "kabar",
+     "meaning": "took pride / stood proud"
+    },
+    {
+     "form": "kabir",
+     "meaning": "is proud"
+    },
+    {
+     "form": "fankobr",
+     "meaning": "humility / self-abasement"
+    },
+    {
+     "form": "kibar",
+     "meaning": "prides (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-r-n",
+   "kind": "root",
+   "root": "K-R-N",
+   "headword": "korna",
+   "gloss": "heart, center, core",
+   "domain": "The Body",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "korna",
+     "meaning": "heart (both physical and metaphorical)"
+    },
+    {
+     "form": "karni",
+     "meaning": "heartfelt, from the core"
+    },
+    {
+     "form": "kirana",
+     "meaning": "hearts (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Kornikolm"
+   ]
+  },
+  {
+   "id": "d-m-k",
+   "kind": "root",
+   "root": "D-M-K",
+   "headword": "damka",
+   "gloss": "hand, grip, action",
+   "domain": "The Body",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "damka",
+     "meaning": "hand (open ending — hands are active, not inert)"
+    },
+    {
+     "form": "damkun",
+     "meaning": "one who works with hands / craftsman"
+    },
+    {
+     "form": "damki",
+     "meaning": "handy, skilled"
+    },
+    {
+     "form": "dimaka",
+     "meaning": "hands (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "v-r-s",
+   "kind": "root",
+   "root": "V-R-S",
+   "headword": "varsa",
+   "gloss": "eye, sight, watchfulness",
+   "domain": "The Body",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "varsa",
+     "meaning": "eye (open — eyes receive, they don't close off)"
+    },
+    {
+     "form": "varsun",
+     "meaning": "watcher"
+    },
+    {
+     "form": "varsi",
+     "meaning": "watchful"
+    },
+    {
+     "form": "virasa",
+     "meaning": "eyes (plural)"
+    },
+    {
+     "template": "Perfective",
+     "form": "varas",
+     "meaning": "saw (completed)",
+     "note": "aus Querverweis im Wörterbuch v2.8"
+    },
+    {
+     "template": "Imperfective",
+     "form": "varis",
+     "meaning": "sees, is looking (physical sight)",
+     "note": "aus Querverweis im Wörterbuch v2.8"
+    }
+   ],
+   "notes": "**Note**: Distinct from S-R-V (perception/seeing). _Varsa_ is the physical organ; _sorv_ is the act of perceiving. You see with your _varsa_, but you perceive with your _sorv_.",
+   "name_links": [
+    "Kalvarsal"
+   ]
+  },
+  {
+   "id": "s-n-g",
+   "kind": "root",
+   "root": "S-N-G",
+   "headword": "sanga",
+   "gloss": "blood, lineage, life-force",
+   "domain": "The Body",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sanga",
+     "meaning": "blood (open ending — blood is life-force, not a blunt object)"
+    },
+    {
+     "form": "sangur",
+     "meaning": "bloodline, lineage"
+    },
+    {
+     "form": "sangi",
+     "meaning": "bloody"
+    },
+    {
+     "form": "sanag",
+     "meaning": "bled (completed)"
+    },
+    {
+     "form": "sanig",
+     "meaning": "bleeds, is bleeding"
+    },
+    {
+     "form": "sinaga",
+     "meaning": "bloods / bloodlines (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-r-p",
+   "kind": "root",
+   "root": "K-R-P",
+   "headword": "korp",
+   "gloss": "bone, structure, framework",
+   "domain": "The Body",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "korp",
+     "meaning": "bone"
+    },
+    {
+     "form": "karpi",
+     "meaning": "bony, skeletal, structural"
+    },
+    {
+     "form": "kirap",
+     "meaning": "bones (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "p-n-k",
+   "kind": "root",
+   "root": "P-N-K",
+   "headword": "panka",
+   "gloss": "face, countenance, identity",
+   "domain": "The Body",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "panka",
+     "meaning": "face"
+    },
+    {
+     "form": "panki",
+     "meaning": "face-to-face, open, honest"
+    },
+    {
+     "form": "fapanki",
+     "meaning": "faceless, hidden (description of wraiths, or someone who has"
+    },
+    {
+     "form": "pinak",
+     "meaning": "faces (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-l-t",
+   "kind": "root",
+   "root": "K-L-T",
+   "headword": "kalat",
+   "gloss": "speaking, saying, telling",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "kalat",
+     "meaning": "speech, words (extended form — speech takes time, it unfolds)"
+    },
+    {
+     "form": "kaltun",
+     "meaning": "speaker"
+    },
+    {
+     "form": "kalti",
+     "meaning": "spoken, verbal"
+    },
+    {
+     "form": "kalat",
+     "meaning": "spoke (completed)"
+    },
+    {
+     "form": "kalit",
+     "meaning": "speaks, is speaking"
+    },
+    {
+     "form": "takalat",
+     "meaning": "to make someone speak / to compel testimony"
+    },
+    {
+     "form": "fankalat",
+     "meaning": "silence (negated speech)"
+    },
+    {
+     "form": "kilata",
+     "meaning": "speeches, words (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "d-n-t",
+   "kind": "root",
+   "root": "D-N-T",
+   "headword": "dont",
+   "gloss": "giving, offering, generosity",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "dont",
+     "meaning": "gift, offering"
+    },
+    {
+     "form": "dantun",
+     "meaning": "giver"
+    },
+    {
+     "form": "danti",
+     "meaning": "generous"
+    },
+    {
+     "form": "danat",
+     "meaning": "gave"
+    },
+    {
+     "form": "danit",
+     "meaning": "gives, is giving"
+    },
+    {
+     "form": "fadanti",
+     "meaning": "stingy, withholding"
+    },
+    {
+     "form": "dinat",
+     "meaning": "gifts (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-p-s",
+   "kind": "root",
+   "root": "K-P-S",
+   "headword": "kops",
+   "gloss": "taking, claiming, seizing",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "kops",
+     "meaning": "claim, seizure"
+    },
+    {
+     "form": "kapsun",
+     "meaning": "taker, claimant"
+    },
+    {
+     "form": "kapas",
+     "meaning": "took, seized"
+    },
+    {
+     "form": "kapis",
+     "meaning": "takes, is seizing"
+    },
+    {
+     "form": "kipas",
+     "meaning": "seizures, claims (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "b-n-k",
+   "kind": "root",
+   "root": "B-N-K",
+   "headword": "bonk",
+   "gloss": "building, making, crafting",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "bonk",
+     "meaning": "building, structure"
+    },
+    {
+     "form": "bankun",
+     "meaning": "builder, maker"
+    },
+    {
+     "form": "banki",
+     "meaning": "built, crafted"
+    },
+    {
+     "form": "banak",
+     "meaning": "built (completed)"
+    },
+    {
+     "form": "banik",
+     "meaning": "builds, is building"
+    },
+    {
+     "form": "binak",
+     "meaning": "buildings (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "s-k-l",
+   "kind": "root",
+   "root": "S-K-L",
+   "headword": "sakla",
+   "gloss": "eating, consuming, sustenance",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sakla",
+     "meaning": "food, meal (open ending)"
+    },
+    {
+     "form": "saklun",
+     "meaning": "eater; host (one who provides food)"
+    },
+    {
+     "form": "sakal",
+     "meaning": "ate (completed)"
+    },
+    {
+     "form": "sakil",
+     "meaning": "eats, is eating"
+    },
+    {
+     "form": "sikala",
+     "meaning": "meals (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "r-k-n",
+   "kind": "root",
+   "root": "R-K-N",
+   "headword": "rakna",
+   "gloss": "sleeping, rest, stillness",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "rakna",
+     "meaning": "sleep, rest (open ending — sleep settles softly)"
+    },
+    {
+     "form": "raknun",
+     "meaning": "sleeper"
+    },
+    {
+     "form": "rakni",
+     "meaning": "restful, sleeping"
+    },
+    {
+     "form": "rakan",
+     "meaning": "slept"
+    },
+    {
+     "form": "rakin",
+     "meaning": "sleeps, is sleeping"
+    },
+    {
+     "form": "farakna",
+     "meaning": "sleeplessness, insomnia"
+    },
+    {
+     "form": "rikana",
+     "meaning": "rests (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Raknakalm"
+   ]
+  },
+  {
+   "id": "t-k-r",
+   "kind": "root",
+   "root": "T-K-R",
+   "headword": "tokr",
+   "gloss": "finding, discovering, uncovering",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "tokr",
+     "meaning": "discovery, find"
+    },
+    {
+     "form": "takrun",
+     "meaning": "discoverer, finder"
+    },
+    {
+     "form": "takar",
+     "meaning": "found, discovered"
+    },
+    {
+     "form": "takir",
+     "meaning": "finds, is discovering"
+    },
+    {
+     "form": "tikar",
+     "meaning": "discoveries (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "f-r-s",
+   "kind": "root",
+   "root": "F-R-S",
+   "headword": "farsa",
+   "gloss": "losing, being lost, absence",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "farsa",
+     "meaning": "loss (open ending — loss echoes, it doesn't snap shut)"
+    },
+    {
+     "form": "farsun",
+     "meaning": "the lost one"
+    },
+    {
+     "form": "farsi",
+     "meaning": "lost"
+    },
+    {
+     "form": "faras",
+     "meaning": "lost (completed)"
+    },
+    {
+     "form": "faris",
+     "meaning": "is losing / is lost"
+    },
+    {
+     "form": "firas",
+     "meaning": "losses (plural)"
+    }
+   ],
+   "notes": "**Note**: The _f_ initial connects to the negation morpheme _fa_, reinforcing that loss is a form of absence.",
+   "name_links": []
+  },
+  {
+   "id": "r-v-n",
+   "kind": "root",
+   "root": "R-V-N",
+   "headword": "rovn",
+   "gloss": "rising, ascending, lifting",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "rovn",
+     "meaning": "rising, ascent"
+    },
+    {
+     "form": "ravnun",
+     "meaning": "the risen one"
+    },
+    {
+     "form": "ravni",
+     "meaning": "risen, elevated"
+    },
+    {
+     "form": "ravan",
+     "meaning": "rose (completed)"
+    },
+    {
+     "form": "ravin",
+     "meaning": "rises, is ascending"
+    },
+    {
+     "form": "taravan",
+     "meaning": "to raise, to lift"
+    },
+    {
+     "form": "rivan",
+     "meaning": "risings (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "f-l-k",
+   "kind": "root",
+   "root": "F-L-K",
+   "headword": "folk",
+   "gloss": "falling, descending, collapse",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "folk",
+     "meaning": "fall, collapse"
+    },
+    {
+     "form": "falkun",
+     "meaning": "the fallen one"
+    },
+    {
+     "form": "falki",
+     "meaning": "fallen"
+    },
+    {
+     "form": "falak",
+     "meaning": "fell (completed)"
+    },
+    {
+     "form": "falik",
+     "meaning": "falls, is falling"
+    },
+    {
+     "form": "filak",
+     "meaning": "falls (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "t-v-r",
+   "kind": "root",
+   "root": "T-V-R",
+   "headword": "tovr",
+   "gloss": "turning, changing, transforming",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "tovr",
+     "meaning": "turn, change"
+    },
+    {
+     "form": "tavrun",
+     "meaning": "the changed one"
+    },
+    {
+     "form": "tavri",
+     "meaning": "changed, transformed"
+    },
+    {
+     "form": "tavar",
+     "meaning": "turned (completed)"
+    },
+    {
+     "form": "tavir",
+     "meaning": "turns, is changing"
+    },
+    {
+     "form": "tatavar",
+     "meaning": "to transform, to cause change"
+    },
+    {
+     "form": "tivar",
+     "meaning": "changes (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-s-r",
+   "kind": "root",
+   "root": "K-S-R",
+   "headword": "kosr",
+   "gloss": "breaking, shattering, destroying",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "kosr",
+     "meaning": "break, ruin"
+    },
+    {
+     "form": "kasrun",
+     "meaning": "destroyer"
+    },
+    {
+     "form": "kasri",
+     "meaning": "broken, shattered"
+    },
+    {
+     "form": "kasar",
+     "meaning": "broke (completed)"
+    },
+    {
+     "form": "kasir",
+     "meaning": "breaks, is breaking"
+    },
+    {
+     "form": "kassar",
+     "meaning": "to shatter utterly (intensive)"
+    },
+    {
+     "form": "kisar",
+     "meaning": "ruins, breaks (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Kesramarn",
+    "Koswatral"
+   ]
+  },
+  {
+   "id": "s-r-k",
+   "kind": "root",
+   "root": "S-R-K",
+   "headword": "sarka",
+   "gloss": "healing, mending, restoration",
+   "domain": "Basic Verbs (Additional)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sarka",
+     "meaning": "healing (open ending — healing is a process, not a moment)"
+    },
+    {
+     "form": "sarkun",
+     "meaning": "healer"
+    },
+    {
+     "form": "sarki",
+     "meaning": "healed, whole"
+    },
+    {
+     "form": "sarak",
+     "meaning": "healed (completed)"
+    },
+    {
+     "form": "sarik",
+     "meaning": "heals, is healing"
+    },
+    {
+     "form": "tasarak",
+     "meaning": "to heal someone (causative)"
+    },
+    {
+     "form": "fasarka",
+     "meaning": "wound, injury (negated healing)"
+    },
+    {
+     "form": "sirak",
+     "meaning": "healings (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Sarkal"
+   ]
+  },
+  {
+   "id": "d-n-s",
+   "kind": "root",
+   "root": "D-N-S",
+   "headword": "dons",
+   "gloss": "day, daylight, waking",
+   "domain": "Time & Cycles",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "dons",
+     "meaning": "day"
+    },
+    {
+     "form": "dansi",
+     "meaning": "daily, of the day"
+    },
+    {
+     "form": "dins",
+     "meaning": "days (plural)"
+    }
+   ],
+   "notes": "**Note**: The temporal marker _prendan_ (yesterday) uses _dan_, a shortened common-register form of _dons_.",
+   "name_links": []
+  },
+  {
+   "id": "n-l-k",
+   "kind": "root",
+   "root": "N-L-K",
+   "headword": "nolk",
+   "gloss": "night, darkness of sky, rest-time",
+   "domain": "Time & Cycles",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "nolk",
+     "meaning": "night"
+    },
+    {
+     "form": "nalki",
+     "meaning": "nightly, nocturnal"
+    },
+    {
+     "form": "nilak",
+     "meaning": "nights (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "v-r-k",
+   "kind": "root",
+   "root": "V-R-K",
+   "headword": "vork",
+   "gloss": "season, cycle, turning of time",
+   "domain": "Time & Cycles",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "vork",
+     "meaning": "season, cycle"
+    },
+    {
+     "form": "varki",
+     "meaning": "seasonal, cyclical"
+    },
+    {
+     "form": "virak",
+     "meaning": "seasons (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "t-m-n",
+   "kind": "root",
+   "root": "T-M-N",
+   "headword": "tomn",
+   "gloss": "year, full cycle, completion of seasons",
+   "domain": "Time & Cycles",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "tomn",
+     "meaning": "year"
+    },
+    {
+     "form": "tamni",
+     "meaning": "yearly, annual"
+    },
+    {
+     "form": "timan",
+     "meaning": "years (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "l-n-k",
+   "kind": "root",
+   "root": "L-N-K",
+   "headword": "lonk",
+   "gloss": "moon, month, tidal pull",
+   "domain": "Time & Cycles",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "lonk",
+     "meaning": "moon / month"
+    },
+    {
+     "form": "lanki",
+     "meaning": "monthly, lunar"
+    },
+    {
+     "form": "linak",
+     "meaning": "moons / months (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "g-r-t",
+   "kind": "root",
+   "root": "G-R-T",
+   "headword": "garti",
+   "gloss": "large, great, vast",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "garti",
+     "meaning": "large, great"
+    },
+    {
+     "pos": "noun",
+     "form": "gort",
+     "meaning": "greatness, vastness"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "p-r-k",
+   "kind": "root",
+   "root": "P-R-K",
+   "headword": "parki",
+   "gloss": "small, little, slight",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "parki",
+     "meaning": "small, little"
+    },
+    {
+     "pos": "noun",
+     "form": "pork",
+     "meaning": "smallness"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "d-r-m",
+   "kind": "root",
+   "root": "D-R-M",
+   "headword": "darmi",
+   "gloss": "old, ancient, weathered",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "darmi",
+     "meaning": "old, ancient"
+    },
+    {
+     "pos": "noun",
+     "form": "dorm",
+     "meaning": "age, antiquity"
+    },
+    {
+     "pos": "noun",
+     "form": "fadorm",
+     "meaning": "newness, youth"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "n-v-r",
+   "kind": "root",
+   "root": "N-V-R",
+   "headword": "navri",
+   "gloss": "new, fresh, recent",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "navri",
+     "meaning": "new, fresh"
+    },
+    {
+     "pos": "noun",
+     "form": "novr",
+     "meaning": "newness"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "r-k-s",
+   "kind": "root",
+   "root": "R-K-S",
+   "headword": "raksi",
+   "gloss": "fast, swift, urgent",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "raksi",
+     "meaning": "fast, swift"
+    },
+    {
+     "pos": "noun",
+     "form": "roks",
+     "meaning": "speed, urgency"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "t-l-k",
+   "kind": "root",
+   "root": "T-L-K",
+   "headword": "talki",
+   "gloss": "slow, deliberate, patient",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "talki",
+     "meaning": "slow, deliberate"
+    },
+    {
+     "pos": "noun",
+     "form": "tolk",
+     "meaning": "patience, deliberation"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "g-v-r",
+   "kind": "root",
+   "root": "G-V-R",
+   "headword": "gavri",
+   "gloss": "heavy, weighty, burdened",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "gavri",
+     "meaning": "heavy, weighty"
+    },
+    {
+     "pos": "noun",
+     "form": "govr",
+     "meaning": "weight, burden"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "l-t-k",
+   "kind": "root",
+   "root": "L-T-K",
+   "headword": "latki",
+   "gloss": "good, right, proper",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "latki",
+     "meaning": "good, right"
+    },
+    {
+     "pos": "noun",
+     "form": "lotk",
+     "meaning": "goodness, rightness"
+    },
+    {
+     "pos": "noun",
+     "form": "falotk",
+     "meaning": "evil, wrongness"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "m-v-r",
+   "kind": "root",
+   "root": "M-V-R",
+   "headword": "mavri",
+   "gloss": "bad, wrong, harmful",
+   "domain": "Descriptors & Qualities",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "pos": "adjective",
+     "form": "mavri",
+     "meaning": "bad, wrong"
+    },
+    {
+     "pos": "noun",
+     "form": "movr",
+     "meaning": "wrongdoing, harm"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-v-l",
+   "kind": "root",
+   "root": "K-V-L",
+   "headword": "kovl",
+   "gloss": "horse, mount, riding beast",
+   "domain": "Animals & Creatures",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "kovl",
+     "meaning": "horse"
+    },
+    {
+     "form": "kavlun",
+     "meaning": "rider"
+    },
+    {
+     "form": "kavli",
+     "meaning": "mounted, equine"
+    },
+    {
+     "form": "kival",
+     "meaning": "horses (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "v-r-g",
+   "kind": "root",
+   "root": "V-R-G",
+   "headword": "vorg",
+   "gloss": "wolf, predator, the wild hunt",
+   "domain": "Animals & Creatures",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "vorg",
+     "meaning": "wolf"
+    },
+    {
+     "form": "vargi",
+     "meaning": "wolfish, predatory"
+    },
+    {
+     "form": "virag",
+     "meaning": "wolves (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "f-r-p",
+   "kind": "root",
+   "root": "F-R-P",
+   "headword": "forp",
+   "gloss": "bird, flight, the air-creature",
+   "domain": "Animals & Creatures",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "forp",
+     "meaning": "bird (general)"
+    },
+    {
+     "form": "farpi",
+     "meaning": "bird-like, avian"
+    },
+    {
+     "form": "firap",
+     "meaning": "birds (plural)"
+    }
+   ],
+   "notes": "**Note**: Furpas (the specific bird-like creatures) likely derives from this root with a common-register suffix: _forp_ → _furpas_.",
+   "name_links": []
+  },
+  {
+   "id": "s-r-p",
+   "kind": "root",
+   "root": "S-R-P",
+   "headword": "sorp",
+   "gloss": "serpent, crawler, the ground-creature",
+   "domain": "Animals & Creatures",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sorp",
+     "meaning": "serpent, snake"
+    },
+    {
+     "form": "sarpi",
+     "meaning": "serpentine"
+    },
+    {
+     "form": "sirap",
+     "meaning": "serpents (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-r-d",
+   "kind": "root",
+   "root": "K-R-D",
+   "headword": "korda",
+   "gloss": "iron, metal, hardness",
+   "domain": "Materials, Objects & Built World",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "korda",
+     "meaning": "iron, metal"
+    },
+    {
+     "form": "kardi",
+     "meaning": "iron, metallic, hard"
+    },
+    {
+     "form": "kardun",
+     "meaning": "smith"
+    },
+    {
+     "form": "kardal",
+     "meaning": "forge, smithy"
+    },
+    {
+     "form": "kirada",
+     "meaning": "metals (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Kordea"
+   ]
+  },
+  {
+   "id": "s-v-r",
+   "kind": "root",
+   "root": "S-V-R",
+   "headword": "sovr",
+   "gloss": "gold, treasure, value",
+   "domain": "Materials, Objects & Built World",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sovr",
+     "meaning": "gold"
+    },
+    {
+     "form": "savri",
+     "meaning": "golden, valuable"
+    },
+    {
+     "form": "sivar",
+     "meaning": "golds, treasures (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "t-r-s",
+   "kind": "root",
+   "root": "T-R-S",
+   "headword": "tors",
+   "gloss": "cloth, weaving, covering",
+   "domain": "Materials, Objects & Built World",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "tors",
+     "meaning": "cloth, fabric"
+    },
+    {
+     "form": "tarsun",
+     "meaning": "weaver"
+    },
+    {
+     "form": "tarsi",
+     "meaning": "woven, covered"
+    },
+    {
+     "form": "tiras",
+     "meaning": "cloths (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "p-r-t",
+   "kind": "root",
+   "root": "P-R-T",
+   "headword": "port",
+   "gloss": "door, gate, passage-point",
+   "domain": "Materials, Objects & Built World",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "port",
+     "meaning": "door, gate"
+    },
+    {
+     "form": "parti",
+     "meaning": "open (as in a gate that is open)"
+    },
+    {
+     "form": "faporti",
+     "meaning": "closed, shut"
+    },
+    {
+     "form": "pirat",
+     "meaning": "doors, gates (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Portimork",
+    "Santal Porsiran"
+   ]
+  },
+  {
+   "id": "g-r-d",
+   "kind": "root",
+   "root": "G-R-D",
+   "headword": "gord",
+   "gloss": "wall, barrier, defense",
+   "domain": "Materials, Objects & Built World",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "gord",
+     "meaning": "wall, barrier"
+    },
+    {
+     "form": "gardun",
+     "meaning": "defender, guardian"
+    },
+    {
+     "form": "gardi",
+     "meaning": "defended, walled"
+    },
+    {
+     "form": "garad",
+     "meaning": "defended (completed)"
+    },
+    {
+     "form": "garid",
+     "meaning": "defends, is defending"
+    },
+    {
+     "form": "girad",
+     "meaning": "walls (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "r-n-k",
+   "kind": "root",
+   "root": "R-N-K",
+   "headword": "ronk",
+   "gloss": "rain, falling water, weeping sky",
+   "domain": "Weather (Beyond Wind)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "ronk",
+     "meaning": "rain"
+    },
+    {
+     "form": "ranki",
+     "meaning": "rainy"
+    },
+    {
+     "form": "ranak",
+     "meaning": "rained"
+    },
+    {
+     "form": "ranik",
+     "meaning": "rains, is raining"
+    },
+    {
+     "form": "rinak",
+     "meaning": "rains (plural)"
+    }
+   ],
+   "notes": "**Proto-divine trace**: In the southern island, _ronk_ preserves a longer vowel: _roonk_.",
+   "name_links": []
+  },
+  {
+   "id": "s-t-r",
+   "kind": "root",
+   "root": "S-T-R",
+   "headword": "sotr",
+   "gloss": "storm, violent weather, chaos",
+   "domain": "Weather (Beyond Wind)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sotr",
+     "meaning": "storm"
+    },
+    {
+     "form": "satri",
+     "meaning": "stormy"
+    },
+    {
+     "form": "sitar",
+     "meaning": "storms (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "g-l-s",
+   "kind": "root",
+   "root": "G-L-S",
+   "headword": "gols",
+   "gloss": "ice, cold, freezing",
+   "domain": "Weather (Beyond Wind)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "gols",
+     "meaning": "ice, frost"
+    },
+    {
+     "form": "galsi",
+     "meaning": "icy, freezing"
+    },
+    {
+     "form": "gilas",
+     "meaning": "ices (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Gals",
+    "Golsiravokh",
+    "Golsorus"
+   ]
+  },
+  {
+   "id": "s-n-v",
+   "kind": "root",
+   "root": "S-N-V",
+   "headword": "sonv",
+   "gloss": "snow, white fall, silence",
+   "domain": "Weather (Beyond Wind)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sonv",
+     "meaning": "snow"
+    },
+    {
+     "form": "sanvi",
+     "meaning": "snowy"
+    },
+    {
+     "form": "sinav",
+     "meaning": "snows (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "v-n-k",
+   "kind": "root",
+   "root": "V-N-K",
+   "headword": "vonk",
+   "gloss": "trade, exchange, commerce",
+   "domain": "Social Roles (Beyond King/Warrior)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "vonk",
+     "meaning": "trade, exchange"
+    },
+    {
+     "form": "vankun",
+     "meaning": "trader, merchant"
+    },
+    {
+     "form": "vanki",
+     "meaning": "commercial, of trade"
+    },
+    {
+     "form": "vanak",
+     "meaning": "traded"
+    },
+    {
+     "form": "vanik",
+     "meaning": "trades, is trading"
+    },
+    {
+     "form": "vinak",
+     "meaning": "trades (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Vankons"
+   ]
+  },
+  {
+   "id": "l-m-r",
+   "kind": "root",
+   "root": "L-M-R",
+   "headword": "lomr",
+   "gloss": "farming, cultivation, growing from earth",
+   "domain": "Social Roles (Beyond King/Warrior)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "lomr",
+     "meaning": "cultivation, farming"
+    },
+    {
+     "form": "lamrun",
+     "meaning": "farmer"
+    },
+    {
+     "form": "lamri",
+     "meaning": "cultivated"
+    },
+    {
+     "form": "lamar",
+     "meaning": "cultivated (completed)"
+    },
+    {
+     "form": "lamir",
+     "meaning": "farms, is cultivating"
+    },
+    {
+     "form": "limar",
+     "meaning": "farms (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Lamrisal"
+   ]
+  },
+  {
+   "id": "n-m-r",
+   "kind": "root",
+   "root": "N-M-R",
+   "headword": "namra",
+   "gloss": "name, identity, true calling",
+   "domain": "Speech, Truth & Lies",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "namra",
+     "meaning": "name, identity, true calling"
+    },
+    {
+     "form": "namrun",
+     "meaning": "the named one / one with a name"
+    },
+    {
+     "form": "namri",
+     "meaning": "named, known"
+    },
+    {
+     "form": "namar",
+     "meaning": "was named"
+    },
+    {
+     "form": "namir",
+     "meaning": "is called / bears the name"
+    },
+    {
+     "form": "fanamra",
+     "meaning": "nameless, unknown"
+    },
+    {
+     "form": "nimara",
+     "meaning": "names (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "v-r-t",
+   "kind": "root",
+   "root": "V-R-T",
+   "headword": "varta",
+   "gloss": "truth, that which is real, the proven",
+   "domain": "Speech, Truth & Lies",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "varta",
+     "meaning": "truth, that which is real (open ending)"
+    },
+    {
+     "form": "vartun",
+     "meaning": "truth-teller"
+    },
+    {
+     "form": "varti",
+     "meaning": "true, real"
+    },
+    {
+     "form": "varat",
+     "meaning": "proved true"
+    },
+    {
+     "form": "varit",
+     "meaning": "is true"
+    },
+    {
+     "form": "favarta",
+     "meaning": "lie, falsehood (from truth's negation)"
+    },
+    {
+     "form": "favartun",
+     "meaning": "liar (one who negates truth)"
+    },
+    {
+     "form": "virata",
+     "meaning": "truths (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "l-g-n",
+   "kind": "root",
+   "root": "L-G-N",
+   "headword": "logn",
+   "gloss": "lie, falsehood, deception (distinct from P-L-K mask/surface)",
+   "domain": "Speech, Truth & Lies",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "logn",
+     "meaning": "lie, falsehood"
+    },
+    {
+     "form": "lagnun",
+     "meaning": "liar (more vulgar than favartun)"
+    },
+    {
+     "form": "lagni",
+     "meaning": "false, lying"
+    },
+    {
+     "form": "lagan",
+     "meaning": "lied"
+    },
+    {
+     "form": "lagin",
+     "meaning": "lies, is lying"
+    },
+    {
+     "form": "ligan",
+     "meaning": "lies (plural)"
+    }
+   ],
+   "notes": "**Note**: P-L-K (mask/surface) is about concealment and appearance. L-G-N is about active deception — saying what is not true. A masked person ( _palkun_) hides; a liar ( _lagnun_) fabricates.",
+   "name_links": []
+  },
+  {
+   "id": "v-r-l",
+   "kind": "root",
+   "root": "V-R-L",
+   "headword": "varla",
+   "gloss": "life, living, being alive",
+   "domain": "Life, Birth & Living",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "varla",
+     "meaning": "life (open ending — life breathes)"
+    },
+    {
+     "form": "varlun",
+     "meaning": "the living one"
+    },
+    {
+     "form": "varli",
+     "meaning": "alive, living"
+    },
+    {
+     "form": "varal",
+     "meaning": "lived (completed — a life fully lived)"
+    },
+    {
+     "form": "varil",
+     "meaning": "lives, is living"
+    },
+    {
+     "form": "favarla",
+     "meaning": "death (as opposite of life — distinct from mork which is death as event/force)"
+    },
+    {
+     "form": "virala",
+     "meaning": "lives (plural)"
+    }
+   ],
+   "notes": "**Note**: _Mork_ (M-R-K) is death as force, event, ending. _Favarla_ is death as absence of life. The distinction matters: _mork_ comes _to_ you; _favarla_ is what you become.",
+   "name_links": [
+    "Varlea"
+   ]
+  },
+  {
+   "id": "b-r-n",
+   "kind": "root",
+   "root": "B-R-N",
+   "headword": "barna",
+   "gloss": "birth, beginning of a life, emergence",
+   "domain": "Life, Birth & Living",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "barna",
+     "meaning": "birth (open ending — birth breathes, it opens)"
+    },
+    {
+     "form": "barnun",
+     "meaning": "the newborn / the one who has come forth"
+    },
+    {
+     "form": "barni",
+     "meaning": "newborn, freshly emerged"
+    },
+    {
+     "form": "baran",
+     "meaning": "was born"
+    },
+    {
+     "form": "barin",
+     "meaning": "is being born"
+    },
+    {
+     "form": "tabaran",
+     "meaning": "to deliver, to bring into the world"
+    },
+    {
+     "form": "birana",
+     "meaning": "births (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "d-r-v",
+   "kind": "root",
+   "root": "D-R-V",
+   "headword": "darva",
+   "gloss": "fate, destiny, the woven path",
+   "domain": "Concepts & Abstracts",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "darva",
+     "meaning": "fate, destiny (open ending — fate unfolds, it doesn't snap)"
+    },
+    {
+     "form": "darvi",
+     "meaning": "fated, destined"
+    },
+    {
+     "form": "fadarvi",
+     "meaning": "unfated, free (to be without fate is to be free)"
+    },
+    {
+     "form": "dirava",
+     "meaning": "fates (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "f-r-k",
+   "kind": "root",
+   "root": "F-R-K",
+   "headword": "faraka",
+   "gloss": "freedom, release, unbound",
+   "domain": "Concepts & Abstracts",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "faraka",
+     "meaning": "freedom (extended form — freedom is expansive)"
+    },
+    {
+     "form": "farkun",
+     "meaning": "the free one"
+    },
+    {
+     "form": "farki",
+     "meaning": "free, unbound"
+    },
+    {
+     "form": "farak",
+     "meaning": "was freed"
+    },
+    {
+     "form": "farik",
+     "meaning": "is free"
+    },
+    {
+     "form": "tafarak",
+     "meaning": "to free someone"
+    },
+    {
+     "form": "fafaraka",
+     "meaning": "imprisonment, bondage"
+    },
+    {
+     "form": "firaka",
+     "meaning": "freedoms (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Farimarn",
+    "Horkamarn"
+   ]
+  },
+  {
+   "id": "v-n-r",
+   "kind": "root",
+   "root": "V-N-R",
+   "headword": "vanra",
+   "gloss": "honor, reputation, standing among others",
+   "domain": "Concepts & Abstracts",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "vanra",
+     "meaning": "honor (open ending — honor carries weight but breathes)"
+    },
+    {
+     "form": "vanrun",
+     "meaning": "the honored one"
+    },
+    {
+     "form": "vanri",
+     "meaning": "honorable"
+    },
+    {
+     "form": "vanar",
+     "meaning": "was honored"
+    },
+    {
+     "form": "vanir",
+     "meaning": "is honored"
+    },
+    {
+     "form": "favanra",
+     "meaning": "dishonor"
+    },
+    {
+     "form": "vinara",
+     "meaning": "honors (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "h-r-k",
+   "kind": "root",
+   "root": "H-R-K",
+   "headword": "horka",
+   "gloss": "space, expanse, vastness, the between",
+   "domain": "Divine Concepts (New Roots for Creator Gods)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "horka",
+     "meaning": "space, expanse (open ending — space extends)"
+    },
+    {
+     "form": "harkun",
+     "meaning": "the one who spans / keeper of distances"
+    },
+    {
+     "form": "harki",
+     "meaning": "vast, expansive, spatial"
+    },
+    {
+     "form": "harak",
+     "meaning": "expanded (completed)"
+    },
+    {
+     "form": "harik",
+     "meaning": "expands, is stretching"
+    },
+    {
+     "form": "taharik",
+     "meaning": "to open space / to create distance"
+    },
+    {
+     "form": "fahorka",
+     "meaning": "confinement, claustrophobia"
+    },
+    {
+     "form": "hiraka",
+     "meaning": "spaces, expanses (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Horkus — creator god of Space (frozen with -us masculine suffix)",
+   "name_links": [
+    "Horkamarn",
+    "Horkus"
+   ]
+  },
+  {
+   "id": "k-r-l",
+   "kind": "root",
+   "root": "K-R-L",
+   "headword": "karla",
+   "gloss": "time, flow, the passing, duration",
+   "domain": "Divine Concepts (New Roots for Creator Gods)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "karla",
+     "meaning": "time (open ending — time flows, it doesn't stop)"
+    },
+    {
+     "form": "karlun",
+     "meaning": "keeper of time / the ancient one"
+    },
+    {
+     "form": "karli",
+     "meaning": "temporal, time-bound"
+    },
+    {
+     "form": "karal",
+     "meaning": "passed (of time, completed)"
+    },
+    {
+     "form": "karil",
+     "meaning": "passes, is flowing (of time)"
+    },
+    {
+     "form": "takaral",
+     "meaning": "to age / to cause time to pass"
+    },
+    {
+     "form": "fankarla",
+     "meaning": "timelessness, eternity"
+    },
+    {
+     "form": "kirala",
+     "meaning": "times, ages (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Kerilea — creator goddess of Time (frozen with -ea feminine suffix). The longer name suits her — she stretches.",
+   "name_links": [
+    "Kerilea"
+   ]
+  },
+  {
+   "id": "s-m-k",
+   "kind": "root",
+   "root": "S-M-K",
+   "headword": "samka",
+   "gloss": "sound, resonance, vibration, the heard",
+   "domain": "Divine Concepts (New Roots for Creator Gods)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "samka",
+     "meaning": "sound, resonance (open ending — sound reverberates)"
+    },
+    {
+     "form": "samkun",
+     "meaning": "the listener / one attuned to sound"
+    },
+    {
+     "form": "samki",
+     "meaning": "resonant, sonorous"
+    },
+    {
+     "form": "samak",
+     "meaning": "sounded (completed)"
+    },
+    {
+     "form": "samik",
+     "meaning": "sounds, is resonating"
+    },
+    {
+     "form": "tasamak",
+     "meaning": "to cause sound / to make heard"
+    },
+    {
+     "form": "fasamka",
+     "meaning": "silence (from the sound root — a different silence than fankalat, which is absence of speech; fasamka is absence of all sound)"
+    },
+    {
+     "form": "simaka",
+     "meaning": "sounds (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Samkea — creator goddess of Sound (frozen with -ea feminine suffix)\n\n**Note on two words for silence**: _Fankalat_ (from K-L-T, speech) = the silence of not speaking — a person choosing not to talk. _Fasamka_ (from S-M-K, sound) = the silence of nothing being heard — absolute quiet. The distinction matters: a room can be full of _fankalat_ (no one speaking) but not _fasamka_ (you still hear the wind, the fire, the breathing).",
+   "name_links": [
+    "Samkea"
+   ]
+  },
+  {
+   "id": "famaknun",
+   "kind": "compound",
+   "root": null,
+   "headword": "famaknun",
+   "gloss": "wraith\" (the forgotten one)",
+   "domain": "Divine Concepts (New Roots for Creator Gods)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "famaknun",
+     "meaning": "wraith, the forgotten one"
+    },
+    {
+     "form": "fimaknun",
+     "meaning": "wraiths (plural)"
+    },
+    {
+     "form": "famakni",
+     "meaning": "wraith-like, fading, half-forgotten (adjective)"
+    }
+   ],
+   "notes": "Not a root but a **fixed compound** built on M-K-N: _fa_ (not) + _makn_ (memory) + _-un_ (agent suffix). Literally \"the forgotten one.\"\n\n**Note**: The name is mechanically true — wraiths fade when everyone forgets them. The word quietly indicts the world: a wraith exists because people stopped remembering. In a culture whose deepest ritual is remembering the departed, calling something _famaknun_ is both a description and an accusation.\n\n**Related but distinct**: _fanikat_ (\"fading-lights\") is the **Maksaarin card game's** term for the twelve wraith cards, one per constellation. The game names them by how they look; the language names them by what happened to them.\n\n_Fapanki_ (\"faceless,\" from P-N-K) is used descriptively of wraiths but is not the noun.",
+   "name_links": []
+  },
+  {
+   "id": "m-k-n",
+   "kind": "root",
+   "root": "M-K-N",
+   "headword": "makna",
+   "gloss": "memory, remembrance, holding the past",
+   "domain": "Divine Concepts (New Roots for Creator Gods)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "makna",
+     "meaning": "memory, remembrance (open ending — memories linger)"
+    },
+    {
+     "form": "maknun",
+     "meaning": "the one who remembers / keeper of memory"
+    },
+    {
+     "form": "makni",
+     "meaning": "remembered, memorable"
+    },
+    {
+     "form": "makan",
+     "meaning": "remembered (completed)"
+    },
+    {
+     "form": "makin",
+     "meaning": "remembers, is remembering"
+    },
+    {
+     "form": "tamakan",
+     "meaning": "to remind / to cause remembering"
+    },
+    {
+     "form": "famakna",
+     "meaning": "forgetting, oblivion"
+    },
+    {
+     "form": "mikana",
+     "meaning": "memories (plural)"
+    }
+   ],
+   "notes": "**Cultural connection**: The card game **Maksaarin** derives from this root — _mak-_ (common-register clipping of _makna_) + _-saarin_ (sacred long-vowel form of S-R-N, stars/the departed). \"Memories of the departed.\" A mundane game carrying a sacred echo.",
+   "name_links": []
+  },
+  {
+   "id": "n-g-l",
+   "kind": "root",
+   "root": "N-G-L",
+   "headword": "nogl",
+   "gloss": "going, departing, purposeful movement",
+   "domain": "Everyday Verbs II (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "nogl",
+     "meaning": "departure"
+    },
+    {
+     "form": "naglun",
+     "meaning": "the one who departs"
+    },
+    {
+     "form": "nagal",
+     "meaning": "went (completed)"
+    },
+    {
+     "form": "nagil",
+     "meaning": "goes, departs"
+    },
+    {
+     "form": "tanagal",
+     "meaning": "to send away"
+    },
+    {
+     "form": "nigal",
+     "meaning": "departures (plural)"
+    }
+   ],
+   "notes": "**Note**: Purposeful going, distinct from V-K-T (walking as activity). _Nagil_ is heading somewhere; _vakit_ is being on the road.",
+   "name_links": []
+  },
+  {
+   "id": "sh-r-v",
+   "kind": "root",
+   "root": "SH-R-V",
+   "headword": "shorv",
+   "gloss": "hearing, listening",
+   "domain": "Everyday Verbs II (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "shorv",
+     "meaning": "hearing"
+    },
+    {
+     "form": "sharvun",
+     "meaning": "listener"
+    },
+    {
+     "form": "sharvi",
+     "meaning": "attentive"
+    },
+    {
+     "form": "sharav",
+     "meaning": "heard (completed)"
+    },
+    {
+     "form": "shariv",
+     "meaning": "hears, is listening"
+    },
+    {
+     "form": "fashorv",
+     "meaning": "deafness"
+    },
+    {
+     "form": "shirav",
+     "meaning": "hearings (plural)"
+    }
+   ],
+   "notes": "**Note**: Deliberately the proto-divine sibling of S-R-V (perception), marked by the older _sh-_ onset — the same design pattern as Naritus/Nargea (N-R-T/N-R-G). Enables constructions like _Ta shariv, ma ta fasariv_ — \"I hear, but I do not perceive.\"",
+   "name_links": []
+  },
+  {
+   "id": "t-n-k",
+   "kind": "root",
+   "root": "T-N-K",
+   "headword": "tonk",
+   "gloss": "thinking, pondering (COMMON REGISTER ONLY)",
+   "domain": "Everyday Verbs II (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "tonk",
+     "meaning": "thought"
+    },
+    {
+     "form": "tankun",
+     "meaning": "thinker"
+    },
+    {
+     "form": "tanak",
+     "meaning": "thought (completed)"
+    },
+    {
+     "form": "tanik",
+     "meaning": "thinks, is thinking"
+    },
+    {
+     "form": "tinak",
+     "meaning": "thoughts (plural)"
+    }
+   ],
+   "notes": "**Register restriction**: Gods do not think — they _know_ (K-N-V). Thinking is a mortal process of uncertainty. This root never appears in sacred or proto-divine speech.",
+   "name_links": []
+  },
+  {
+   "id": "t-b-n",
+   "kind": "root",
+   "root": "T-B-N",
+   "headword": "tobn",
+   "gloss": "believing, trusting (COMMON REGISTER ONLY)",
+   "domain": "Everyday Verbs II (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "tobn",
+     "meaning": "belief"
+    },
+    {
+     "form": "tabnun",
+     "meaning": "believer"
+    },
+    {
+     "form": "taban",
+     "meaning": "believed (completed)"
+    },
+    {
+     "form": "tabin",
+     "meaning": "believes, trusts"
+    },
+    {
+     "form": "fatobn",
+     "meaning": "doubt"
+    },
+    {
+     "form": "tiban",
+     "meaning": "beliefs (plural)"
+    }
+   ],
+   "notes": "**Register restriction**: For the gods there is only _is_ and _will be_ — belief implies uncertainty. Never appears in divine registers.",
+   "name_links": []
+  },
+  {
+   "id": "s-b-r",
+   "kind": "root",
+   "root": "S-B-R",
+   "headword": "sobr",
+   "gloss": "waiting, patience",
+   "domain": "Everyday Verbs II (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sobr",
+     "meaning": "wait, waiting"
+    },
+    {
+     "form": "sabrun",
+     "meaning": "the waiting one"
+    },
+    {
+     "form": "sabar",
+     "meaning": "waited (completed)"
+    },
+    {
+     "form": "sabir",
+     "meaning": "waits, is waiting"
+    },
+    {
+     "form": "sibar",
+     "meaning": "waits (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-m-t",
+   "kind": "root",
+   "root": "K-M-T",
+   "headword": "komt",
+   "gloss": "holding, grasping",
+   "domain": "Everyday Verbs II (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "komt",
+     "meaning": "grip"
+    },
+    {
+     "form": "kamtun",
+     "meaning": "holder"
+    },
+    {
+     "form": "kamat",
+     "meaning": "held (completed)"
+    },
+    {
+     "form": "kamit",
+     "meaning": "holds, is holding"
+    },
+    {
+     "form": "takamat",
+     "meaning": "to hand over"
+    },
+    {
+     "form": "kimat",
+     "meaning": "grips (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Komgols"
+   ]
+  },
+  {
+   "id": "s-t-m",
+   "kind": "root",
+   "root": "S-T-M",
+   "headword": "stom",
+   "gloss": "standing, upright position",
+   "domain": "Everyday Verbs II (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "stom",
+     "meaning": "stance"
+    },
+    {
+     "form": "satmun",
+     "meaning": "the standing one"
+    },
+    {
+     "form": "satam",
+     "meaning": "stood (completed)"
+    },
+    {
+     "form": "satim",
+     "meaning": "stands, is standing"
+    },
+    {
+     "form": "tasatam",
+     "meaning": "to erect, to set upright"
+    },
+    {
+     "form": "sitam",
+     "meaning": "stances (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "n-d-r",
+   "kind": "root",
+   "root": "N-D-R",
+   "headword": "nodr",
+   "gloss": "helping, aiding",
+   "domain": "Everyday Verbs II (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "nodr",
+     "meaning": "help, aid"
+    },
+    {
+     "form": "nadrun",
+     "meaning": "helper"
+    },
+    {
+     "form": "nadri",
+     "meaning": "helpful"
+    },
+    {
+     "form": "nadar",
+     "meaning": "helped (completed)"
+    },
+    {
+     "form": "nadir",
+     "meaning": "helps, is helping"
+    },
+    {
+     "form": "fanodr",
+     "meaning": "abandonment"
+    },
+    {
+     "form": "nidar",
+     "meaning": "helps (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "r-s-k",
+   "kind": "root",
+   "root": "R-S-K",
+   "headword": "rosk",
+   "gloss": "wanting, desire, longing",
+   "domain": "Core Gap-Fillers (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "rosk",
+     "meaning": "desire"
+    },
+    {
+     "form": "raskun",
+     "meaning": "the desiring one"
+    },
+    {
+     "form": "raski",
+     "meaning": "desirous"
+    },
+    {
+     "form": "rasak",
+     "meaning": "wanted (completed)"
+    },
+    {
+     "form": "rasik",
+     "meaning": "wants, desires"
+    },
+    {
+     "form": "farosk",
+     "meaning": "reluctance"
+    },
+    {
+     "form": "risak",
+     "meaning": "desires (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "k-n-v",
+   "kind": "root",
+   "root": "K-N-V",
+   "headword": "konv",
+   "gloss": "knowing, familiarity, recognition",
+   "domain": "Core Gap-Fillers (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "konv",
+     "meaning": "knowing, acquaintance"
+    },
+    {
+     "form": "kanvun",
+     "meaning": "the knowing one"
+    },
+    {
+     "form": "kanvi",
+     "meaning": "familiar, known"
+    },
+    {
+     "form": "kanav",
+     "meaning": "knew (completed)"
+    },
+    {
+     "form": "kaniv",
+     "meaning": "knows, recognizes"
+    },
+    {
+     "form": "fankonv",
+     "meaning": "stranger, the unknown"
+    },
+    {
+     "form": "kinav",
+     "meaning": "acquaintances (plural)"
+    }
+   ],
+   "notes": "**Note**: Distinct from K-N-L (learning/facts). _Kanil_ is learning knowledge; _kaniv_ is knowing a person or recognizing a thing. Gods _kaniv_ — they know without learning.",
+   "name_links": []
+  },
+  {
+   "id": "v-n-t",
+   "kind": "root",
+   "root": "V-N-T",
+   "headword": "vont",
+   "gloss": "coming, arriving, approach",
+   "domain": "Core Gap-Fillers (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "vont",
+     "meaning": "arrival"
+    },
+    {
+     "form": "vantun",
+     "meaning": "the arriving one"
+    },
+    {
+     "form": "vanti",
+     "meaning": "arriving"
+    },
+    {
+     "form": "vanat",
+     "meaning": "came (completed)"
+    },
+    {
+     "form": "vanit",
+     "meaning": "comes, arrives"
+    },
+    {
+     "form": "tavanat",
+     "meaning": "to summon"
+    },
+    {
+     "form": "vinat",
+     "meaning": "arrivals (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "t-k-l",
+   "kind": "root",
+   "root": "T-K-L",
+   "headword": "tokl",
+   "gloss": "doing, making, acting",
+   "domain": "Core Gap-Fillers (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "tokl",
+     "meaning": "deed, action"
+    },
+    {
+     "form": "taklun",
+     "meaning": "doer, maker"
+    },
+    {
+     "form": "takli",
+     "meaning": "active, done"
+    },
+    {
+     "form": "takal",
+     "meaning": "did, made (completed)"
+    },
+    {
+     "form": "takil",
+     "meaning": "does, makes"
+    },
+    {
+     "form": "tatakal",
+     "meaning": "to compel action"
+    },
+    {
+     "form": "tikal",
+     "meaning": "deeds (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": [
+    "Taklapnal"
+   ]
+  },
+  {
+   "id": "s-k-n",
+   "kind": "root",
+   "root": "S-K-N",
+   "headword": "sokna",
+   "gloss": "friend, companion, fellowship",
+   "domain": "Core Gap-Fillers (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "sokna",
+     "meaning": "friend (open ending — friendship breathes)"
+    },
+    {
+     "form": "saknun",
+     "meaning": "companion"
+    },
+    {
+     "form": "sakni",
+     "meaning": "friendly"
+    },
+    {
+     "form": "sakan",
+     "meaning": "befriended (completed)"
+    },
+    {
+     "form": "sakin",
+     "meaning": "befriends"
+    },
+    {
+     "form": "sikanan",
+     "meaning": "friendship (reciprocal — mutual by nature)"
+    },
+    {
+     "form": "fasokna",
+     "meaning": "enemy / loneliness"
+    },
+    {
+     "form": "sikana",
+     "meaning": "friends (plural)"
+    }
+   ],
+   "notes": "**Note**: _Fasokna_ means both \"enemy\" and \"loneliness\" — the negation of a friend is either an opponent or an absence. Context decides; the ambiguity is intentional.",
+   "name_links": [
+    "Soknamuun"
+   ]
+  },
+  {
+   "id": "g-r-s",
+   "kind": "root",
+   "root": "G-R-S",
+   "headword": "gors",
+   "gloss": "house, dwelling, shelter",
+   "domain": "Core Gap-Fillers (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "gors",
+     "meaning": "house, dwelling"
+    },
+    {
+     "form": "garsun",
+     "meaning": "householder"
+    },
+    {
+     "form": "garsi",
+     "meaning": "sheltered"
+    },
+    {
+     "form": "giras",
+     "meaning": "houses (plural)"
+    }
+   ],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "s-v-l",
+   "kind": "root",
+   "root": "S-V-L",
+   "headword": "savla",
+   "gloss": "purity, cleanliness, the unspoiled",
+   "domain": "Core Gap-Fillers (Translator Expansion)",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "savla",
+     "meaning": "purity (open ending)"
+    },
+    {
+     "form": "savli",
+     "meaning": "pure, clean"
+    },
+    {
+     "form": "fasavla",
+     "meaning": "impurity, taint"
+    }
+   ],
+   "notes": "**Name connection**: Tarkal Savla — the Garden of Purity.",
+   "name_links": [
+    "Tarkal Savla"
+   ]
+  },
+  {
+   "id": "k-v-n",
+   "kind": "root",
+   "root": "K-V-N",
+   "headword": "kovna",
+   "gloss": "emptiness, hollowness, the void within",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "kovna",
+     "meaning": "emptiness (open ending — emptiness lingers)"
+    },
+    {
+     "form": "kavni",
+     "meaning": "hollow, empty"
+    },
+    {
+     "form": "kavan",
+     "meaning": "was emptied (completed)"
+    },
+    {
+     "form": "kavin",
+     "meaning": "empties, is hollowing"
+    },
+    {
+     "form": "fankovna",
+     "meaning": "fullness"
+    },
+    {
+     "form": "kivana",
+     "meaning": "emptinesses (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Kovnakalm (\"Hollow Peak\"), Adneroth village.",
+   "name_links": [
+    "Kavnidarn",
+    "Kovnakalm"
+   ]
+  },
+  {
+   "id": "k-r-v",
+   "kind": "root",
+   "root": "K-R-V",
+   "headword": "korv",
+   "gloss": "claw, talon, the mark of beasts",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "korv",
+     "meaning": "claw, talon"
+    },
+    {
+     "form": "karvi",
+     "meaning": "clawed, taloned"
+    },
+    {
+     "form": "karav",
+     "meaning": "clawed, raked (completed)"
+    },
+    {
+     "form": "kariv",
+     "meaning": "claws, is raking"
+    },
+    {
+     "form": "kirav",
+     "meaning": "claws (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Nortikorv (\"Shadow of the Claw\"), Adneroth village. Sits in the K-R body-family alongside K-R-N (heart) and K-R-P (bone).",
+   "name_links": [
+    "Nortikorv"
+   ]
+  },
+  {
+   "id": "w-l-n",
+   "kind": "root",
+   "root": "W-L-N",
+   "headword": "walna",
+   "gloss": "wave, swell, the moving sea",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "walna",
+     "meaning": "wave (open ending — waves roll)"
+    },
+    {
+     "form": "walni",
+     "meaning": "wavy, swelling"
+    },
+    {
+     "form": "walan",
+     "meaning": "surged (completed)"
+    },
+    {
+     "form": "walin",
+     "meaning": "swells, is rolling"
+    },
+    {
+     "form": "wilana",
+     "meaning": "waves (plural)"
+    }
+   ],
+   "notes": "**Note**: Joins the proto-divine _w-_ water family (W-N-D wind, W-T-R water). **Name connection**: Walnakolf (\"Wave Cliff\"), Rumatia.",
+   "name_links": [
+    "Walnakolf"
+   ]
+  },
+  {
+   "id": "k-l-f",
+   "kind": "root",
+   "root": "K-L-F",
+   "headword": "kolf",
+   "gloss": "cliff, edge of stone",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "kolf",
+     "meaning": "cliff"
+    },
+    {
+     "form": "kalfi",
+     "meaning": "sheer, cliff-like"
+    },
+    {
+     "form": "kilaf",
+     "meaning": "cliffs (plural)"
+    }
+   ],
+   "notes": "**Note**: The final _f_ radical echoes the _fa_ ending-morpheme — a cliff is where the stone _ends_, the same construction logic as Lukafir. **Name connection**: Walnakolf, Rumatia.",
+   "name_links": [
+    "Walnakolf"
+   ]
+  },
+  {
+   "id": "s-m-r",
+   "kind": "root",
+   "root": "S-M-R",
+   "headword": "somra",
+   "gloss": "sand, the ground of shores",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "somra",
+     "meaning": "sand (open ending)"
+    },
+    {
+     "form": "samri",
+     "meaning": "sandy"
+    },
+    {
+     "form": "simara",
+     "meaning": "sands (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Somramarn (\"Sand Shores\"), Rumatia.",
+   "name_links": [
+    "Somramarn"
+   ]
+  },
+  {
+   "id": "sh-v-l",
+   "kind": "root",
+   "root": "SH-V-L",
+   "headword": "shovla",
+   "gloss": "whisper, the quiet voice",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "shovla",
+     "meaning": "whisper (open ending — whispers linger)"
+    },
+    {
+     "form": "shavli",
+     "meaning": "whispering, hushed"
+    },
+    {
+     "form": "shaval",
+     "meaning": "whispered (completed)"
+    },
+    {
+     "form": "shavil",
+     "meaning": "whispers, is murmuring"
+    },
+    {
+     "form": "shivala",
+     "meaning": "whispers (plural)"
+    }
+   ],
+   "notes": "**Note**: The proto-divine _sh-_ onset — nature whispers in the old sounds. Distinct from _savla_ (purity) by the sh/s split. **Name connection**: Shovla Fawatri / Shovlasal, Rumatia.",
+   "name_links": [
+    "Shovla Fawatri",
+    "Shovlasal"
+   ]
+  },
+  {
+   "id": "d-v-n",
+   "kind": "root",
+   "root": "D-V-N",
+   "headword": "dovna",
+   "gloss": "depth, the deep",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "dovna",
+     "meaning": "depth (open ending)"
+    },
+    {
+     "form": "davni",
+     "meaning": "deep"
+    },
+    {
+     "form": "fadavni",
+     "meaning": "shallow (fa + deep; no fan-rule — d is not velar)"
+    },
+    {
+     "form": "divana",
+     "meaning": "depths (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Davnidarn (\"Deep Cut\"), Fadavna (\"The Shallow\"), Dwenrih.",
+   "name_links": [
+    "Davnidarn",
+    "Fadavna"
+   ]
+  },
+  {
+   "id": "k-n-s",
+   "kind": "root",
+   "root": "K-N-S",
+   "headword": "kons",
+   "gloss": "nest, den, refuge",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "kons",
+     "meaning": "nest, den"
+    },
+    {
+     "form": "kansi",
+     "meaning": "nested, sheltered"
+    },
+    {
+     "form": "kinas",
+     "meaning": "nests (plural)"
+    }
+   ],
+   "notes": "**Note**: Bird-nests specifically can be _farpal_ (\"bird-place,\" place template on F-R-P). **Name connection**: Vankons (\"Trader's Nest\"), Dwenrih.",
+   "name_links": [
+    "Vankons"
+   ]
+  },
+  {
+   "id": "p-r-v",
+   "kind": "root",
+   "root": "P-R-V",
+   "headword": "porva",
+   "gloss": "trial, test, proving",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "porva",
+     "meaning": "trial, test (open ending)"
+    },
+    {
+     "form": "parvun",
+     "meaning": "the tested one / candidate"
+    },
+    {
+     "form": "parvi",
+     "meaning": "tested, proven"
+    },
+    {
+     "form": "parav",
+     "meaning": "was tried (completed)"
+    },
+    {
+     "form": "pariv",
+     "meaning": "tries, is testing"
+    },
+    {
+     "form": "taparav",
+     "meaning": "to put to the test"
+    },
+    {
+     "form": "faporva",
+     "meaning": "exemption, the untested"
+    },
+    {
+     "form": "pirava",
+     "meaning": "trials (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Porvasal (\"Trial's Hearth\"), Wanilomnir.",
+   "name_links": [
+    "Porvasal"
+   ]
+  },
+  {
+   "id": "m-l-n",
+   "kind": "root",
+   "root": "M-L-N",
+   "headword": "molna",
+   "gloss": "grain, milling, harvest-stuff",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "molna",
+     "meaning": "grain (open ending)"
+    },
+    {
+     "form": "malni",
+     "meaning": "grainy, of grain"
+    },
+    {
+     "form": "malan",
+     "meaning": "ground, milled (completed)"
+    },
+    {
+     "form": "malin",
+     "meaning": "grinds, mills"
+    },
+    {
+     "form": "malnal",
+     "meaning": "mill (place template)"
+    },
+    {
+     "form": "milana",
+     "meaning": "grains (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Molnal (\"Grain-Land\"), Agrinal.",
+   "name_links": [
+    "Molnal"
+   ]
+  },
+  {
+   "id": "l-n-d",
+   "kind": "root",
+   "root": "L-N-D",
+   "headword": "londa",
+   "gloss": "dream, the night-vision",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "londa",
+     "meaning": "dream (open ending — dreams linger)"
+    },
+    {
+     "form": "landun",
+     "meaning": "dreamer"
+    },
+    {
+     "form": "landi",
+     "meaning": "dreamlike, dreaming"
+    },
+    {
+     "form": "lanad",
+     "meaning": "dreamed (completed)"
+    },
+    {
+     "form": "lanid",
+     "meaning": "dreams, is dreaming"
+    },
+    {
+     "form": "falonda",
+     "meaning": "dreamlessness"
+    },
+    {
+     "form": "linada",
+     "meaning": "dreams (plural)"
+    }
+   ],
+   "notes": "**Note**: Shares its L-N opening with L-N-K (moon) — dream and moon as night-siblings, the same design pattern as fire/shadow (N-R-G/N-R-T). **Name connection**: Lanholma (\"Dream Grass\"), Agrinal.",
+   "name_links": [
+    "Lanholma"
+   ]
+  },
+  {
+   "id": "h-l-m",
+   "kind": "root",
+   "root": "H-L-M",
+   "headword": "holma",
+   "gloss": "grass, the growing blade",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "holma",
+     "meaning": "grass (open ending)"
+    },
+    {
+     "form": "halmi",
+     "meaning": "grassy"
+    },
+    {
+     "form": "hilama",
+     "meaning": "grasses (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Lanholma, Agrinal. German readers hear _Halm_ for free.",
+   "name_links": [
+    "Lanholma"
+   ]
+  },
+  {
+   "id": "d-p-n",
+   "kind": "root",
+   "root": "D-P-N",
+   "headword": "dopn",
+   "gloss": "flat, level ground",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "dopn",
+     "meaning": "flatness, level ground"
+    },
+    {
+     "form": "dapni",
+     "meaning": "flat, level"
+    },
+    {
+     "form": "dapnal",
+     "meaning": "plateau (place template)"
+    },
+    {
+     "form": "dipan",
+     "meaning": "plains (plural)"
+    }
+   ],
+   "notes": "**Name connection**: Taklapnal (\"Working Plateau\"), Agrinal.",
+   "name_links": [
+    "Taklapnal"
+   ]
+  },
+  {
+   "id": "r-s-m",
+   "kind": "root",
+   "root": "R-S-M",
+   "headword": "rosma",
+   "gloss": "mark, inscribe, chart, write",
+   "domain": "Village-Naming Additions",
+   "source": "Wörterbuch v2.8",
+   "forms": [
+    {
+     "form": "rosma",
+     "meaning": "mark, chart, inscription (open ending)"
+    },
+    {
+     "form": "rasmun",
+     "meaning": "scribe, chart-maker"
+    },
+    {
+     "form": "rasmi",
+     "meaning": "marked, inscribed"
+    },
+    {
+     "form": "rasam",
+     "meaning": "wrote, inscribed (completed)"
+    },
+    {
+     "form": "rasim",
+     "meaning": "writes, is charting"
+    },
+    {
+     "form": "rasmal",
+     "meaning": "scriptorium, chart-house (place template)"
+    },
+    {
+     "form": "tarasam",
+     "meaning": "to have something recorded"
+    },
+    {
+     "form": "farosma",
+     "meaning": "the unrecorded, the unwritten"
+    },
+    {
+     "form": "risama",
+     "meaning": "charts, writings (plural)"
+    }
+   ],
+   "notes": "**Note**: Closes a real gap — a world with the Aninokt and star charts had no word for writing. Deliberately placed in the R-S family rather than S-K, which already carries _sakil_ (eats), _sakir_ (grieves), and _sakin_ (befriends); a fourth near-identical verb would have been unreadable.\n\n**Name connection**: Rosmisiran (\"Star Charts\"), Book 1 chapter title.",
+   "name_links": [
+    "Rosmisiran"
+   ]
+  },
+  {
+   "id": "term:shamni",
+   "kind": "term",
+   "root": "SH-M-N",
+   "headword": "shamni",
+   "gloss": "blue (wörtlich: sky-colored)",
+   "domain": "Farben",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Quelle: SH-M-N (sky)",
+   "name_links": []
+  },
+  {
+   "id": "term:garni",
+   "kind": "term",
+   "root": "G-R-N",
+   "headword": "garni",
+   "gloss": "green (wörtlich: fertile / west-colored)",
+   "domain": "Farben",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Quelle: G-R-N (west/fertility) — Agrinal lends its word",
+   "name_links": []
+  },
+  {
+   "id": "term:narti",
+   "kind": "term",
+   "root": "N-R-T",
+   "headword": "narti",
+   "gloss": "black (wörtlich: shadow-colored)",
+   "domain": "Farben",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Quelle: N-R-T (shadow)",
+   "name_links": []
+  },
+  {
+   "id": "term:kavni",
+   "kind": "term",
+   "root": "K-V-N",
+   "headword": "kavni",
+   "gloss": "dull / colorless (wörtlich: empty-colored)",
+   "domain": "Farben",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Quelle: K-V-N (emptiness)",
+   "name_links": []
+  },
+  {
+   "id": "term:sangi",
+   "kind": "term",
+   "root": "S-N-G",
+   "headword": "sangi",
+   "gloss": "red (wörtlich: blood-colored)",
+   "domain": "Farben",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Quelle: S-N-G (blood)",
+   "name_links": []
+  },
+  {
+   "id": "term:nargi",
+   "kind": "term",
+   "root": "N-R-G",
+   "headword": "nargi",
+   "gloss": "red-orange (wörtlich: fire-colored)",
+   "domain": "Farben",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Quelle: N-R-G (fire)",
+   "name_links": []
+  },
+  {
+   "id": "term:sanvi",
+   "kind": "term",
+   "root": "S-N-V",
+   "headword": "sanvi",
+   "gloss": "white (wörtlich: snow-colored)",
+   "domain": "Farben",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Quelle: S-N-V (snow)",
+   "name_links": []
+  },
+  {
+   "id": "term:savri",
+   "kind": "term",
+   "root": "S-V-R",
+   "headword": "savri",
+   "gloss": "gold / yellow (wörtlich: gold-colored)",
+   "domain": "Farben",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Quelle: S-V-R (gold)",
+   "name_links": []
+  },
+  {
+   "id": "term:mimara",
+   "kind": "term",
+   "root": null,
+   "headword": "Mimara",
+   "gloss": "mother",
+   "domain": "Verwandtschaft",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Herkunft: Mima (universal baby-word) + -ra. Suffix -ra (Verwandtschaft).",
+   "name_links": []
+  },
+  {
+   "id": "term:pipara",
+   "kind": "term",
+   "root": null,
+   "headword": "Pipara",
+   "gloss": "father",
+   "domain": "Verwandtschaft",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Herkunft: Pipa (universal baby-word) + -ra. Suffix -ra (Verwandtschaft).",
+   "name_links": []
+  },
+  {
+   "id": "term:sangira",
+   "kind": "term",
+   "root": "S-N-G",
+   "headword": "Sangira",
+   "gloss": "sibling",
+   "domain": "Verwandtschaft",
+   "source": "Wörterbuch v2.8",
+   "forms": [],
+   "notes": "Herkunft: S-N-G (blood) + -ra — \"one of the blood\". Suffix -ra (Verwandtschaft). Ungeschlechtlich: unterscheidet nicht Bruder/Schwester.",
+   "name_links": []
+  },
+  {
+   "id": "term:maksaarin",
+   "kind": "term",
+   "root": null,
+   "headword": "Maksaarin",
+   "gloss": "A card game; literally \"memories of the departed/stars\"",
+   "domain": "Kultur",
+   "source": "Orts- & Titelregister",
+   "forms": [],
+   "notes": "Herkunft: M-K-N (memory, common-register clipping mak-) + S-R-N (stars, sacred long-vowel form -saarin). A register blend — mundane game, sacred echo. People play it without thinking about what the name means.",
+   "name_links": []
+  },
+  {
+   "id": "term:tavvarlaa",
+   "kind": "term",
+   "root": null,
+   "headword": "Tavvarlaa",
+   "gloss": "A game; literally \"return of life\"",
+   "domain": "Kultur",
+   "source": "Orts- & Titelregister",
+   "forms": [],
+   "notes": "Herkunft: T-V-R (turning/returning, common clipping tav-) + V-R-L (life, varla with sacred long-vowel ending -aa). More reverent than Maksaarin — the sacred -aa suggests this game originated closer to ritual than the tavern.",
+   "name_links": []
+  },
+  {
+   "id": "term:aninokt",
+   "kind": "term",
+   "root": null,
+   "headword": "Aninokt",
+   "gloss": "The central religious book; literally \"First-Light\"",
+   "domain": "Kultur",
+   "source": "Orts- & Titelregister",
+   "forms": [],
+   "notes": "Herkunft: ani (first, ordinal of an\"one\") + nokt (light, N-K-T), fossilized into a single compound name like Maksaarin and Lukafir. Centuries of use wore the grammar into a proper name. Used in apposition in common speech: \"as it was told in Aninokt, our first light.\" Note the buried resonance: an (one) echoes the sentient class marker — the title carries a whisper of \"the First Being.\"",
+   "name_links": []
+  },
+  {
+   "id": "fn:ak",
+   "kind": "function",
+   "root": null,
+   "headword": "ak",
+   "gloss": "and",
+   "domain": "conjunction",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:al",
+   "kind": "function",
+   "root": null,
+   "headword": "al",
+   "gloss": "still, yet",
+   "domain": "particle",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:an",
+   "kind": "function",
+   "root": null,
+   "headword": "an",
+   "gloss": "one",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ar",
+   "kind": "function",
+   "root": null,
+   "headword": "ar",
+   "gloss": "question marker",
+   "domain": "particle",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:dak",
+   "kind": "function",
+   "root": null,
+   "headword": "dak",
+   "gloss": "from, out of",
+   "domain": "preposition (ACC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:den",
+   "kind": "function",
+   "root": null,
+   "headword": "den",
+   "gloss": "ten",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:dar",
+   "kind": "function",
+   "root": null,
+   "headword": "dar",
+   "gloss": "must (all registers)",
+   "domain": "modal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:dul",
+   "kind": "function",
+   "root": null,
+   "headword": "dul",
+   "gloss": "although",
+   "domain": "conjunction",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:dur",
+   "kind": "function",
+   "root": null,
+   "headword": "dur",
+   "gloss": "two",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:dural",
+   "kind": "function",
+   "root": null,
+   "headword": "dural",
+   "gloss": "soon",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:en",
+   "kind": "function",
+   "root": null,
+   "headword": "en",
+   "gloss": "in, inside",
+   "domain": "preposition (LOC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:enul",
+   "kind": "function",
+   "root": null,
+   "headword": "enul",
+   "gloss": "where?",
+   "domain": "interrogative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:fas",
+   "kind": "function",
+   "root": null,
+   "headword": "fas",
+   "gloss": "without",
+   "domain": "preposition (ACC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:faturak",
+   "kind": "function",
+   "root": null,
+   "headword": "faturak",
+   "gloss": "never",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ik",
+   "kind": "function",
+   "root": null,
+   "headword": "ik",
+   "gloss": "this",
+   "domain": "demonstrative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ikul",
+   "kind": "function",
+   "root": null,
+   "headword": "ikul",
+   "gloss": "here",
+   "domain": "demonstrative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:kal",
+   "kind": "function",
+   "root": null,
+   "headword": "kal",
+   "gloss": "who?",
+   "domain": "interrogative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:kas",
+   "kind": "function",
+   "root": null,
+   "headword": "kas",
+   "gloss": "four",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:kasor",
+   "kind": "function",
+   "root": null,
+   "headword": "kasor",
+   "gloss": "how many?",
+   "domain": "interrogative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ke",
+   "kind": "function",
+   "root": null,
+   "headword": "ke",
+   "gloss": "then, so",
+   "domain": "particle",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:kin",
+   "kind": "function",
+   "root": null,
+   "headword": "kin",
+   "gloss": "if, when",
+   "domain": "conjunction",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:kon",
+   "kind": "function",
+   "root": null,
+   "headword": "kon",
+   "gloss": "against",
+   "domain": "preposition (ACC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:lat",
+   "kind": "function",
+   "root": null,
+   "headword": "lat",
+   "gloss": "should (common only)",
+   "domain": "modal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ma",
+   "kind": "function",
+   "root": null,
+   "headword": "ma",
+   "gloss": "but",
+   "domain": "conjunction",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:maen",
+   "kind": "function",
+   "root": null,
+   "headword": "maen",
+   "gloss": "one thousand",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:mek",
+   "kind": "function",
+   "root": null,
+   "headword": "mek",
+   "gloss": "between, among",
+   "domain": "preposition (LOC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:moren",
+   "kind": "function",
+   "root": null,
+   "headword": "moren",
+   "gloss": "tomorrow, coming time",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:na",
+   "kind": "function",
+   "root": null,
+   "headword": "na",
+   "gloss": "indeed, truly",
+   "domain": "particle",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:nakir",
+   "kind": "function",
+   "root": null,
+   "headword": "nakir",
+   "gloss": "why?",
+   "domain": "interrogative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:nar",
+   "kind": "function",
+   "root": null,
+   "headword": "nar",
+   "gloss": "after",
+   "domain": "conjunction/temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:nim",
+   "kind": "function",
+   "root": null,
+   "headword": "nim",
+   "gloss": "five",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:nir",
+   "kind": "function",
+   "root": null,
+   "headword": "nir",
+   "gloss": "near, beside",
+   "domain": "preposition (LOC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:nis",
+   "kind": "function",
+   "root": null,
+   "headword": "nis",
+   "gloss": "now",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ov",
+   "kind": "function",
+   "root": null,
+   "headword": "ov",
+   "gloss": "above, over",
+   "domain": "preposition (LOC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:par",
+   "kind": "function",
+   "root": null,
+   "headword": "par",
+   "gloss": "because",
+   "domain": "conjunction",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:parik",
+   "kind": "function",
+   "root": null,
+   "headword": "parik",
+   "gloss": "when?",
+   "domain": "interrogative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:parmal",
+   "kind": "function",
+   "root": null,
+   "headword": "parmal",
+   "gloss": "long ago",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:pren",
+   "kind": "function",
+   "root": null,
+   "headword": "pren",
+   "gloss": "before",
+   "domain": "conjunction/temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:prendan",
+   "kind": "function",
+   "root": null,
+   "headword": "prendan",
+   "gloss": "yesterday",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ral",
+   "kind": "function",
+   "root": null,
+   "headword": "ral",
+   "gloss": "nine",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ren",
+   "kind": "function",
+   "root": null,
+   "headword": "ren",
+   "gloss": "then, at that time",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:sem",
+   "kind": "function",
+   "root": null,
+   "headword": "sem",
+   "gloss": "once, long ago",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:sev",
+   "kind": "function",
+   "root": null,
+   "headword": "sev",
+   "gloss": "while, during",
+   "domain": "conjunction",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:sin",
+   "kind": "function",
+   "root": null,
+   "headword": "sin",
+   "gloss": "relative clause marker (who/which/that)",
+   "domain": "particle",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:sol",
+   "kind": "function",
+   "root": null,
+   "headword": "sol",
+   "gloss": "six",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:sor",
+   "kind": "function",
+   "root": null,
+   "headword": "sor",
+   "gloss": "one hundred",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:sur",
+   "kind": "function",
+   "root": null,
+   "headword": "sur",
+   "gloss": "with, alongside",
+   "domain": "preposition (ACC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:tak",
+   "kind": "function",
+   "root": null,
+   "headword": "tak",
+   "gloss": "so that, in order to",
+   "domain": "conjunction",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:tel",
+   "kind": "function",
+   "root": null,
+   "headword": "tel",
+   "gloss": "three",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:tor",
+   "kind": "function",
+   "root": null,
+   "headword": "tor",
+   "gloss": "eight",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:tren",
+   "kind": "function",
+   "root": null,
+   "headword": "tren",
+   "gloss": "through, across",
+   "domain": "preposition (ACC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:trenul",
+   "kind": "function",
+   "root": null,
+   "headword": "trenul",
+   "gloss": "how?",
+   "domain": "interrogative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:tul",
+   "kind": "function",
+   "root": null,
+   "headword": "tul",
+   "gloss": "what?",
+   "domain": "interrogative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:turak",
+   "kind": "function",
+   "root": null,
+   "headword": "turak",
+   "gloss": "always, eternally",
+   "domain": "temporal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:uk",
+   "kind": "function",
+   "root": null,
+   "headword": "uk",
+   "gloss": "that",
+   "domain": "demonstrative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ukul",
+   "kind": "function",
+   "root": null,
+   "headword": "ukul",
+   "gloss": "there",
+   "domain": "demonstrative",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:und",
+   "kind": "function",
+   "root": null,
+   "headword": "und",
+   "gloss": "below, beneath",
+   "domain": "preposition (LOC)",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:vek",
+   "kind": "function",
+   "root": null,
+   "headword": "vek",
+   "gloss": "seven",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ves",
+   "kind": "function",
+   "root": null,
+   "headword": "ves",
+   "gloss": "or",
+   "domain": "conjunction",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:ven",
+   "kind": "function",
+   "root": null,
+   "headword": "ven",
+   "gloss": "zero",
+   "domain": "number",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:vol",
+   "kind": "function",
+   "root": null,
+   "headword": "vol",
+   "gloss": "can/may (common only)",
+   "domain": "modal",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:sa",
+   "kind": "function",
+   "root": null,
+   "headword": "sa",
+   "gloss": "is/am/are (common only; zero-copula in divine registers)",
+   "domain": "copula",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:gir",
+   "kind": "function",
+   "root": null,
+   "headword": "gir",
+   "gloss": "more (irregular comparative)",
+   "domain": "particle",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "fn:gior",
+   "kind": "function",
+   "root": null,
+   "headword": "gior",
+   "gloss": "most (irregular superlative)",
+   "domain": "particle",
+   "source": "Phase 5 (Funktionswörter v1.0)",
+   "forms": [],
+   "notes": "",
+   "name_links": []
+  },
+  {
+   "id": "phrase:1",
+   "kind": "phrase",
+   "root": null,
+   "headword": "Vel nokt taan",
+   "gloss": "Song of our light",
+   "domain": "Das Lied unseres Lichts\" — The Song of Our Light",
+   "source": "Phase 3 (Ritualphrasen)",
+   "forms": [],
+   "notes": "Glossierung: vel(song-CONSTRUCT) nokt(light-NOM, possessor) taan(our)",
+   "name_links": []
+  },
+  {
+   "id": "phrase:2",
+   "kind": "phrase",
+   "root": null,
+   "headword": "Naavalit vel nokt taan — naanakitan siran.",
+   "gloss": "May we sing the song of our light — may the stars shine.",
+   "domain": "Das Lied unseres Lichts\" — The Song of Our Light",
+   "source": "Phase 3 (Ritualphrasen)",
+   "forms": [],
+   "notes": "Glossierung: naa(OPT) + valit(sing-IMPF) vel(song-CONSTRUCT) nokt(light) taan(our) — naa(OPT) + nakit(shine-IMPF) + an(SEN) siran(stars-PL)",
+   "name_links": []
+  },
+  {
+   "id": "phrase:3",
+   "kind": "phrase",
+   "root": null,
+   "headword": "Tasaran vokhen — sarin naanakitan.",
+   "gloss": "The soul has been sent to the stars — may the star shine.",
+   "domain": "Star-singing: sending a soul to the stars",
+   "source": "Phase 3 (Ritualphrasen)",
+   "forms": [],
+   "notes": "Glossierung: tasaran(send-to-stars-PERF) vokh-en(soul-ACC) — sarin(star-NOM) naa(OPT) + nakit(shine-IMPF) + an(SEN)",
+   "name_links": []
+  },
+  {
+   "id": "phrase:4",
+   "kind": "phrase",
+   "root": null,
+   "headword": "Nokt naanakital va vaktal.",
+   "gloss": "May light shine on your path.",
+   "domain": "A blessing",
+   "source": "Phase 3 (Ritualphrasen)",
+   "forms": [],
+   "notes": "Glossierung: nokt(light-NOM) naa(OPT) + nakit(shine-IMPF) + al(OBJ) va(your) vaktal(path-NOM)",
+   "name_links": []
+  },
+  {
+   "id": "phrase:5",
+   "kind": "phrase",
+   "root": null,
+   "headword": "Naafanakital nokt va vaktal.",
+   "gloss": "May light not shine on your path.",
+   "domain": "A curse (using fa-negation + optative)",
+   "source": "Phase 3 (Ritualphrasen)",
+   "forms": [],
+   "notes": "Glossierung: naa(OPT) + fa(NEG) + nakit(shine-IMPF) + al(OBJ) nokt(light-NOM) va(your) vaktal(path-NOM)",
+   "name_links": []
+  },
+  {
+   "id": "phrase:6",
+   "kind": "phrase",
+   "root": null,
+   "headword": "Kataran! Kadaran diren!",
+   "gloss": "Fight! Draw weapons!",
+   "domain": "Military command (imperative)",
+   "source": "Phase 3 (Ritualphrasen)",
+   "forms": [],
+   "notes": "Glossierung: ka(IMP) + taran(fight-PERF)! ka(IMP) + daran(strike-PERF) dir-en(blade-ACC-PL)!",
+   "name_links": []
+  }
+ ]
+}
