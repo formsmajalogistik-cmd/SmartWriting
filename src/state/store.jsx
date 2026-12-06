@@ -72,6 +72,9 @@ export function StoreProvider({ children }) {
   const [relationships, setRelationships] = useState([])
   const [timelineEntries, setTimelineEntries] = useState([])
   const [customLexicon, setCustomLexicon] = useState([])
+  // The per-project Praemali-Wörterbuch (lexicon table) and the seed-import log.
+  const [lexicon, setLexicon] = useState([])
+  const [seedImports, setSeedImports] = useState([])
   const [savedPhrases, setSavedPhrases] = useState([])
   // Versions of the currently open chapter (PROSE only; metadata stays on the chapter).
   const [chapterVersions, setChapterVersions] = useState([])
@@ -158,6 +161,12 @@ export function StoreProvider({ children }) {
   const refreshSavedPhrases = useCallback(async (pid) => {
     setSavedPhrases(pid ? await repo.listSavedPhrases(pid) : [])
   }, [])
+  const refreshLexicon = useCallback(async (pid) => {
+    setLexicon(pid ? await repo.listLexicon(pid) : [])
+  }, [])
+  const refreshSeedImports = useCallback(async (pid) => {
+    setSeedImports(pid ? await repo.listSeedImports(pid) : [])
+  }, [])
   const refreshChapterVersions = useCallback(async (pid, chapterId) => {
     setChapterVersions(pid && chapterId ? await repo.listChapterVersions(pid, { chapterId }) : [])
   }, [])
@@ -208,13 +217,15 @@ export function StoreProvider({ children }) {
           refreshTimelineEntries(activeProjectId),
           refreshCustomLexicon(activeProjectId),
           refreshSavedPhrases(activeProjectId),
+          refreshLexicon(activeProjectId),
+          refreshSeedImports(activeProjectId),
         ])
         setActiveChapterId((cur) => (chs.some((c) => c.id === cur) ? cur : null))
       } catch {
         /* error already surfaced via the guarded repo */
       }
     })()
-  }, [activeProjectId, refreshChapters, refreshCharacters, refreshPlaces, refreshLocations, refreshEvents, refreshRegions, refreshRoutes, refreshIdeas, refreshGeoFeatures, refreshNamePool, refreshRelationships, refreshTimelineEntries, refreshCustomLexicon, refreshSavedPhrases])
+  }, [activeProjectId, refreshChapters, refreshCharacters, refreshPlaces, refreshLocations, refreshEvents, refreshRegions, refreshRoutes, refreshIdeas, refreshGeoFeatures, refreshNamePool, refreshRelationships, refreshTimelineEntries, refreshCustomLexicon, refreshSavedPhrases, refreshLexicon, refreshSeedImports])
 
   // Persist the active chapter so a reload reopens it.
   useEffect(() => {
@@ -246,6 +257,8 @@ export function StoreProvider({ children }) {
         if (t.has('characters')) await refreshRelationships(activeProjectId)
         if (t.has('custom_lexicon_entries')) await refreshCustomLexicon(activeProjectId)
         if (t.has('saved_phrases')) await refreshSavedPhrases(activeProjectId)
+        if (t.has('lexicon')) await refreshLexicon(activeProjectId)
+        if (t.has('seed_imports')) await refreshSeedImports(activeProjectId)
         if (t.has('chapter_versions') && activeChapterId) {
           await refreshChapterVersions(activeProjectId, activeChapterId)
         }
@@ -271,6 +284,8 @@ export function StoreProvider({ children }) {
     refreshTimelineEntries,
     refreshCustomLexicon,
     refreshSavedPhrases,
+    refreshLexicon,
+    refreshSeedImports,
     refreshChapterVersions,
   ])
 
@@ -528,6 +543,49 @@ export function StoreProvider({ children }) {
       await refreshRoutes(activeProjectId)
     },
     [activeProjectId, refreshRoutes],
+  )
+
+  // --- Praemali-Wörterbuch (lexicon) -------------------------------------
+  const createLexiconEntry = useCallback(
+    async (fields) => {
+      const e = await repo.createLexiconEntry(activeProjectId, fields || {})
+      await refreshLexicon(activeProjectId)
+      return e
+    },
+    [activeProjectId, refreshLexicon],
+  )
+  // Every edit made in the app stamps app_edited_at ("in der App geändert");
+  // the seed re-import compares content hashes, so this is the visible marker.
+  const updateLexiconEntry = useCallback(
+    async (id, patch) => {
+      const updated = await repo.updateLexiconEntry(id, { ...patch, app_edited_at: new Date().toISOString() })
+      setLexicon((prev) => prev.map((e) => (e.id === id ? updated : e)))
+      return updated
+    },
+    [],
+  )
+  const deleteLexiconEntry = useCallback(
+    async (id) => {
+      await repo.deleteLexiconEntry(id)
+      setLexicon((prev) => prev.filter((e) => e.id !== id))
+    },
+    [],
+  )
+  // Seed import: apply the CONFIRMED writes, then log the import.
+  const applySeedImport = useCallback(
+    async ({ table, file, version, writes, counts }) => {
+      await repo.applySeedWrites(table, activeProjectId, writes)
+      const log = await repo.createSeedImport(activeProjectId, {
+        target: table,
+        seed_file: file,
+        seed_version: version,
+        counts,
+      })
+      if (table === 'lexicon') await refreshLexicon(activeProjectId)
+      await refreshSeedImports(activeProjectId)
+      return log
+    },
+    [activeProjectId, refreshLexicon, refreshSeedImports],
   )
 
   // --- Praemali actions (custom lexicon + saved phrases) ----------------
@@ -1009,9 +1067,9 @@ export function StoreProvider({ children }) {
 
   // --- export ----------------------------------------------------------
   // Gather a complete, current snapshot of the active project for export
-  // (lexicon is fetched fresh since it has no live UI state).
+  // (the lexicon is read fresh, so a just-finished import is included).
   const exportSnapshot = useCallback(async () => {
-    const lexicon = await repo.listLexicon(activeProjectId).catch(() => [])
+    const lexiconRows = await repo.listLexicon(activeProjectId).catch(() => lexicon)
     return {
       project: activeProject,
       chapters,
@@ -1025,9 +1083,10 @@ export function StoreProvider({ children }) {
       namePool,
       relationships,
       timelineEntries,
-      lexicon,
+      lexicon: lexiconRows,
+      seedImports,
     }
-  }, [activeProjectId, activeProject, chapters, characters, places, events, locations, regions, routes, geoFeatures, namePool, relationships, timelineEntries])
+  }, [activeProjectId, activeProject, chapters, characters, places, events, locations, regions, routes, geoFeatures, namePool, relationships, timelineEntries, lexicon, seedImports])
 
   // --- Drive backup linkage (read/write; Drive logic lives in DriveProvider) -
   const getDriveLink = useCallback(() => repo.getDriveLink(), [])
@@ -1048,6 +1107,14 @@ export function StoreProvider({ children }) {
     setView('map')
   }, [])
   const consumeMapFocus = useCallback(() => setMapFocus(null), [])
+
+  // Open the Praemali workspace on a Wörterbuch entry (global Suche).
+  const [lexiconFocus, setLexiconFocus] = useState(null) // entry id | null
+  const openLexiconEntry = useCallback((id) => {
+    setLexiconFocus(id)
+    setView('praemali')
+  }, [])
+  const consumeLexiconFocus = useCallback(() => setLexiconFocus(null), [])
 
   // Open a chapter in the writing view and (optionally) jump the editor to a
   // character range — used by manuscript search to land on the match.
@@ -1185,6 +1252,8 @@ export function StoreProvider({ children }) {
     ideas,
     geoFeatures,
     customLexicon,
+    lexicon,
+    seedImports,
     savedPhrases,
     chapterVersions,
     activeChapter,
@@ -1202,6 +1271,9 @@ export function StoreProvider({ children }) {
     setEditorSpellcheck,
     focusCard,
     openCard,
+    lexiconFocus,
+    openLexiconEntry,
+    consumeLexiconFocus,
     consumeFocusCard,
     focusMatch,
     openChapterAt,
@@ -1233,6 +1305,10 @@ export function StoreProvider({ children }) {
     createRoute,
     updateRoute,
     deleteRoute,
+    createLexiconEntry,
+    updateLexiconEntry,
+    deleteLexiconEntry,
+    applySeedImport,
     createCustomLexicon,
     updateCustomLexicon,
     deleteCustomLexicon,

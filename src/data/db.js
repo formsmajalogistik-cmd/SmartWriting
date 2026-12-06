@@ -4,7 +4,7 @@
 import { openDB } from 'idb'
 
 const DB_NAME = 'smartwriting'
-const DB_VERSION = 16
+const DB_VERSION = 17
 
 export const STORES = {
   projects: 'projects',
@@ -32,6 +32,9 @@ export const STORES = {
   // global) and the saved-phrase library. Soft-deleted via deleted_at.
   custom_lexicon_entries: 'custom_lexicon_entries',
   saved_phrases: 'saved_phrases',
+  // The per-project Praemali-Wörterbuch (lexicon table) and the seed-import log.
+  lexicon: 'lexicon',
+  seed_imports: 'seed_imports',
   // Per-version chapter prose (the chapter row mirrors its active version's body).
   chapter_versions: 'chapter_versions',
   // Per-project 3D terrain (Phase 3, Stage A). One row per project.
@@ -67,6 +70,8 @@ export const SYNCED_STORES = new Set([
   STORES.terrains,
   STORES.custom_lexicon_entries,
   STORES.saved_phrases,
+  STORES.lexicon,
+  STORES.seed_imports,
 ])
 
 // --- reference-field sanitisation -------------------------------------------
@@ -214,6 +219,14 @@ export function getDb() {
         }
         if (!db.objectStoreNames.contains(STORES.saved_phrases)) {
           const s = db.createObjectStore(STORES.saved_phrases, { keyPath: 'id' })
+          s.createIndex('project_id', 'project_id')
+        }
+        if (!db.objectStoreNames.contains(STORES.lexicon)) {
+          const s = db.createObjectStore(STORES.lexicon, { keyPath: 'id' })
+          s.createIndex('project_id', 'project_id')
+        }
+        if (!db.objectStoreNames.contains(STORES.seed_imports)) {
+          const s = db.createObjectStore(STORES.seed_imports, { keyPath: 'id' })
           s.createIndex('project_id', 'project_id')
         }
         if (!db.objectStoreNames.contains(STORES.sync_queue)) {

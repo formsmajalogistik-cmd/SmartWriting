@@ -30,6 +30,7 @@ export function DriveProvider({ children }) {
     places,
     events,
     locations,
+    lexicon,
   } = useStore()
 
   const [connected, setConnected] = useState(false)
@@ -74,8 +75,10 @@ export function DriveProvider({ children }) {
         p: places.map((x) => [x.id, x.updated_at]),
         e: events.map((x) => [x.id, x.updated_at]),
         l: locations.map((x) => [x.id, x.character_id, x.place_id]),
+        // Wörterbuch edits and imports trigger a backup too.
+        lx: lexicon.map((x) => [x.id, x.updated_at]),
       }),
-    [chapters, characters, places, events, locations],
+    [chapters, characters, places, events, locations, lexicon],
   )
 
   // Resolve an access token.

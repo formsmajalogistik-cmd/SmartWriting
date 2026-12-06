@@ -123,6 +123,27 @@ relative to the start of Book 1, `year_precision`, `duration_years`,
 exists` for every column). The start offsets of later books need no schema —
 they live in `projects.settings.bookYearOffsets`.
 
+### 1c-6. Bring the `lexicon` table up to date + add `seed_imports` (Wörterbuch)
+For the Praemali-Wörterbuch and the seed import, run:
+
+```
+supabase/migrations/0020_lexicon_seed_import.sql
+```
+
+The `lexicon` table already exists from `0001_init.sql` with only
+`root / meaning / register / notes`; this migration adds the rest with
+`alter table … add column if not exists` (never relying on
+`create table if not exists`, which does nothing on an existing table):
+`kind` (root / compound / term / function / phrase, CHECKed), `headword`,
+`gloss`, `gloss_de`, `domain`, `source`, `forms` (jsonb list of
+`{template, pos, form, meaning, register, note}`), `notes` (Markdown),
+`name_links` (text[]), `anchor_name`, and the provenance fields `seed_file`,
+`seed_version`, `seed_key`, `seed_hash`, `import_hash`, `imported_at`,
+`app_edited_at`. The old `meaning` / `register` columns stay (unused). It also
+creates `seed_imports` (the import log: `target`, `seed_file`,
+`seed_version`, `counts` jsonb), plus indexes, the `set_updated_at` triggers
+and user-scoped RLS on both. Re-runnable.
+
 ### 1d. (Optional) Google Drive backup table
 Only needed if you offer the opt-in **Google Drive backup**. Run:
 
@@ -664,6 +685,83 @@ Books live in `projects.settings.books` (jsonb); chapters reference a book id.
   referenced anywhere in the codebase (verified by grep).
 - RLS is the enforced boundary (see above).
 - `.env.local` is gitignored; only `.env.example` (placeholders) is committed.
+
+## Praemali-Wörterbuch (top bar → Praemali → Wörterbuch)
+
+The top-bar **Praemali** button opens a workspace with two tabs:
+**Wörterbuch** and **Übersetzer**. The Übersetzer is a placeholder ("Kommt
+später") until it is rebuilt on the project's Wörterbuch; until then a button
+there opens the earlier tools (sentence builder, phrase library — see the
+"Praemali translator" section below), so no saved phrase is hidden.
+
+The Wörterbuch is the per-project `lexicon` table (local-first: IndexedDB store
+`lexicon`, synced like every other table, included in `world-data.json`, the
+ZIP export and the Drive backup). Dictionary content stays English as in the
+sources; labels are German.
+
+- **One search over everything:** headwords, every form, roots (`nkt`,
+  `N-K-T`, `n k t` and `shmn` / `SH-M-N` all find the root), English (and
+  German) meanings, names built on the root, and — with **auch Notizen** — the
+  notes. A result shows *what* matched: the matching form with its meaning,
+  template and register, not just the root. An exact sense ranks first
+  ("light" → *nokt*).
+- **Filters:** Art, Bereich, Quelle, Register (sakral / gemein).
+- **Lists:** Wurzeln (+ Komposita), Funktionswörter (grouped by category with
+  German headings), Begriffe (grouped by domain), Phrasen (phrase · Glossierung
+  · Übersetzung).
+- **Root detail:** gloss, domain, source, provenance badges, the forms table
+  ordered by template (Grundnomen, Täter, Abstraktum, Ort/Werkzeug, Adjektiv,
+  Perfektiv, Imperfektiv, Kausativ, Intensiv, Reziprok, Plural, sonstige) with
+  register badges, notes rendered as Markdown, and `name_links` as links to the
+  matching character / place / region (matched by name or alias; unmatched
+  names stay plain). Dictionary forms the source gives *without* a template are
+  placed by their recognised shape (shown in italics with a dotted underline —
+  the stored data is not changed; the recogniser agrees with every
+  source-labelled form). Irregular forms stay under *sonstige*.
+- **Editing:** create / edit / delete entries; edit, add and delete single
+  forms inline. Adding a root warns when the same consonant root already
+  exists (any spelling: `nkt` = `N-K-T`) — a warning, not a block. Every edit
+  stamps `app_edited_at`; an imported entry whose content differs from what
+  the import wrote shows **in der App geändert**.
+- **Global Suche** lists Wörterbuch hits (form + meaning); a click opens the
+  entry.
+
+## Seed import (reusable)
+
+`src/lib/seedImport.js` (pure) + `src/components/SeedImportDialog.jsx` import a
+JSON seed from `seed/ilema/` into the **active project**, keyed by each record's
+stable key (see `seed/ilema/README.md`). Sources are registered in
+`src/lib/seedSources.js` (adapter + lazy loader — the seed JSON is only
+downloaded when a preview is opened). Open it from the Wörterbuch (**Aus Quelle
+importieren …**) or **Export → Quellen-Import**.
+
+Each imported row remembers `seed_file`, `seed_version`, `seed_key`,
+`seed_hash` (hash of the seed record as imported) and `import_hash` (hash of
+the row content as the import wrote it). There is always a **preview** first —
+neu / geändert / unverändert / Konflikt / nicht mehr in der Quelle, with counts
+and expandable lists — and nothing is written until you confirm.
+
+Re-import rules:
+- **a)** seed record unchanged since the last import → skipped.
+- **b)** seed changed, entry not edited in the app → updated.
+- **c)** seed changed **and** entry edited in the app → **Konflikt**: both
+  versions side by side (only the differing fields), and you choose per
+  record: *Meine behalten* / *Neue übernehmen* / *Überspringen* (undecided =
+  skipped and asked again next time). After *Meine behalten* the same seed
+  asks nothing again; a later seed change asks again. A hand-made root with the
+  same consonants as a seed root is also a conflict (never duplicated, never
+  silently overwritten).
+- **d)** entries from this file that are missing from the new seed are **never
+  deleted automatically**: they are listed as *nicht mehr in der Quelle*
+  (default *Behalten*; *Löschen* only if you pick it).
+
+Every confirmed import is logged in `seed_imports` (time, file, version,
+counts) — shown in the dialog and under Export → Quellen-Import. The writes go
+through the normal local store, so they are queued and synced like any edit.
+Updates from the conlang chat get in by replacing the file in `seed/ilema/`
+(bump its `version`) and running the import again.
+
+Tests: `npm run test:seedimport`, `npm run test:woerterbuch`.
 
 ## Praemali translator — lexicon merge architecture
 

@@ -76,6 +76,9 @@ export function buildWorldJson(snapshot, exportedAt = new Date().toISOString()) 
     relationships: snapshot.relationships ?? [],
     // The in-universe Chronik; book start offsets live in project.settings.
     timeline_entries: snapshot.timelineEntries ?? [],
+    // The Praemali-Wörterbuch, with each row's seed provenance (file, version,
+    // stable key, hashes) so a rebuild keeps the re-import rules working.
     lexicon: snapshot.lexicon ?? [],
+    seed_imports: snapshot.seedImports ?? [],
   }
 }

@@ -22,8 +22,16 @@ import {
   cleanTimelinePatch,
   makeCustomLexiconEntry,
   makeSavedPhrase,
+  makeLexiconEntry,
+  cleanLexiconPatch,
+  makeSeedImport,
   nowIso,
 } from './types.js'
+
+// Tables a seed import may write (the generic importer's targets).
+const SEED_TARGETS = {
+  lexicon: { store: STORES.lexicon, make: makeLexiconEntry, clean: cleanLexiconPatch },
+}
 
 async function byProject(store, projectId) {
   const db = await getDb()
@@ -68,6 +76,8 @@ export function createLocalRepository() {
         STORES.events,
         STORES.name_pool,
         STORES.timeline_entries,
+        STORES.lexicon,
+        STORES.seed_imports,
       ]) {
         const rows = await db.getAllFromIndex(store, 'project_id', id)
         const tx = db.transaction(store, 'readwrite')
@@ -731,9 +741,59 @@ export function createLocalRepository() {
       await db.delete(STORES.events, id)
     },
 
-    // ---- Lexicon (local backend has no lexicon store yet) --------------
-    async listLexicon() {
-      return []
+    // ---- Praemali-Wörterbuch (lexicon) ------------------------------------
+    async listLexicon(projectId) {
+      const rows = await byProject(STORES.lexicon, projectId)
+      return rows.sort(
+        (a, b) =>
+          (a.headword || a.root || '').localeCompare(b.headword || b.root || '', 'de') ||
+          (a.created_at || '').localeCompare(b.created_at || ''),
+      )
+    },
+    async createLexiconEntry(projectId, opts = {}) {
+      const db = await getDb()
+      const entry = makeLexiconEntry({ project_id: projectId, ...opts })
+      await db.put(STORES.lexicon, entry)
+      return entry
+    },
+    async updateLexiconEntry(id, patch) {
+      const db = await getDb()
+      const existing = await db.get(STORES.lexicon, id)
+      if (!existing) throw new Error(`Lexicon entry ${id} not found`)
+      const updated = { ...existing, ...cleanLexiconPatch(patch), updated_at: nowIso() }
+      await db.put(STORES.lexicon, updated)
+      return updated
+    },
+    async deleteLexiconEntry(id) {
+      const db = await getDb()
+      await db.delete(STORES.lexicon, id)
+    },
+
+    // ---- Seed import: apply confirmed writes + the import log ------------
+    // writes: { creates: [row content], updates: [{ id, patch }], deletes: [id] }.
+    // Each write goes through the instrumented put/delete, so it is queued for
+    // sync like any edit.
+    async applySeedWrites(table, projectId, { creates = [], updates = [], deletes = [] } = {}) {
+      const target = SEED_TARGETS[table]
+      if (!target) throw new Error(`Seed-Import: unbekanntes Ziel ${table}`)
+      const db = await getDb()
+      for (const c of creates) await db.put(target.store, target.make({ project_id: projectId, ...c }))
+      for (const u of updates) {
+        const existing = await db.get(target.store, u.id)
+        if (!existing) continue
+        await db.put(target.store, { ...existing, ...target.clean(u.patch), updated_at: nowIso() })
+      }
+      for (const id of deletes) await db.delete(target.store, id)
+    },
+    async listSeedImports(projectId) {
+      const rows = await byProject(STORES.seed_imports, projectId)
+      return rows.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''))
+    },
+    async createSeedImport(projectId, opts = {}) {
+      const db = await getDb()
+      const row = makeSeedImport({ project_id: projectId, ...opts })
+      await db.put(STORES.seed_imports, row)
+      return row
     },
 
     // ---- Drive backup linkage (local: single IndexedDB row) ------------

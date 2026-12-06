@@ -56,6 +56,9 @@ const PULL_TABLES = [
   'terrains',
   'custom_lexicon_entries',
   'saved_phrases',
+  // The Praemali-Wörterbuch and the seed-import log hang off projects only.
+  'lexicon',
+  'seed_imports',
   'chapters',
   'chapter_versions',
   'character_locations',
@@ -100,8 +103,10 @@ export const TABLE_LABELS = {
   relationships: 'Beziehung',
   timeline_entries: 'Chronik-Eintrag',
   terrains: 'Terrain',
-  custom_lexicon_entries: 'Wörterbuch-Eintrag',
+  custom_lexicon_entries: 'Praemali-Zusatz (alt)',
   saved_phrases: 'Phrase',
+  lexicon: 'Wörterbuch-Eintrag',
+  seed_imports: 'Import-Protokoll',
 }
 const listeners = new Set()
 function setState(patch) {
@@ -272,7 +277,7 @@ async function applyRemoteDelete(db, table, id) {
       STORES.chapters, STORES.chapter_versions, STORES.terrains, STORES.characters,
       STORES.places, STORES.character_locations, STORES.events, STORES.regions, STORES.routes,
       STORES.ideas, STORES.geo_features, STORES.name_pool, STORES.relationships,
-      STORES.timeline_entries,
+      STORES.timeline_entries, STORES.lexicon, STORES.seed_imports,
     ]) {
       await del(store, await byIndex(store, 'project_id', id))
     }

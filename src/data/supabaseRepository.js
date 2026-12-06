@@ -7,7 +7,7 @@
 // appropriate project_id. Books still live in projects.settings.books.
 import { supabase, currentUserId } from './supabaseClient.js'
 import { nullifyEmptyRefs } from './db.js'
-import { cleanRelationshipPatch, cleanTimelinePatch } from './types.js'
+import { cleanRelationshipPatch, cleanTimelinePatch, makeLexiconEntry, cleanLexiconPatch, makeSeedImport } from './types.js'
 
 // Private Storage bucket for character portraits. Access is governed by the
 // bucket's RLS policies (user-scoped by path); images are served via short-
@@ -796,16 +796,56 @@ export function createSupabaseRepository() {
       unwrap(await supabase.from('events').delete().eq('id', id))
     },
 
-    // ---- Lexicon (read-only here; no UI yet — used by export) -----------
+    // ---- Praemali-Wörterbuch (lexicon) ------------------------------------
     async listLexicon(projectId) {
-      const { data, error } = await supabase
-        .from('lexicon')
-        .select('*')
-        .eq('project_id', projectId)
-        .order('root', { ascending: true })
+      const { data, error } = await supabase.from('lexicon').select('*').eq('project_id', projectId)
       // If the table is absent/unavailable, treat as "no lexicon".
       if (error) return []
+      return (data ?? []).sort((a, b) =>
+        (a.headword || a.root || '').localeCompare(b.headword || b.root || '', 'de'),
+      )
+    },
+    async createLexiconEntry(projectId, opts = {}) {
+      const user_id = await currentUserId()
+      const { id: _id, created_at: _c, updated_at: _u, ...row } = makeLexiconEntry({ project_id: projectId, ...opts })
+      return unwrap(await supabase.from('lexicon').insert({ ...row, user_id }).select().single())
+    },
+    async updateLexiconEntry(id, patch) {
+      return unwrap(
+        await supabase.from('lexicon').update(nullifyEmptyRefs(cleanLexiconPatch(patch))).eq('id', id).select().single(),
+      )
+    },
+    async deleteLexiconEntry(id) {
+      unwrap(await supabase.from('lexicon').delete().eq('id', id))
+    },
+    async applySeedWrites(table, projectId, { creates = [], updates = [], deletes = [] } = {}) {
+      if (table !== 'lexicon') throw new Error(`Seed-Import: unbekanntes Ziel ${table}`)
+      const user_id = await currentUserId()
+      if (creates.length) {
+        const rows = creates.map((c) => {
+          const { id: _id, created_at: _c, updated_at: _u, ...row } = makeLexiconEntry({ project_id: projectId, ...c })
+          return { ...row, user_id }
+        })
+        for (let i = 0; i < rows.length; i += 200) unwrap(await supabase.from(table).insert(rows.slice(i, i + 200)).select('id'))
+      }
+      for (const u of updates) {
+        unwrap(await supabase.from(table).update(nullifyEmptyRefs(cleanLexiconPatch(u.patch))).eq('id', u.id).select('id'))
+      }
+      if (deletes.length) unwrap(await supabase.from(table).delete().in('id', deletes))
+    },
+    async listSeedImports(projectId) {
+      const { data, error } = await supabase
+        .from('seed_imports')
+        .select('*')
+        .eq('project_id', projectId)
+        .order('created_at', { ascending: false })
+      if (error) return []
       return data ?? []
+    },
+    async createSeedImport(projectId, opts = {}) {
+      const user_id = await currentUserId()
+      const { id: _id, created_at: _c, updated_at: _u, ...row } = makeSeedImport({ project_id: projectId, ...opts })
+      return unwrap(await supabase.from('seed_imports').insert({ ...row, user_id }).select().single())
     },
 
     // ---- Portrait images (Supabase Storage, PRIVATE bucket) -------------

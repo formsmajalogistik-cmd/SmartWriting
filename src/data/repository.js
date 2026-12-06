@@ -96,6 +96,16 @@
 //     deleteTimelineEntry(id)              -> void
 //     (deleteEvent nulls event_id on linked entries — they keep their dating)
 //
+//   Praemali-Wörterbuch (per-project lexicon table) + seed import
+//     listLexicon(projectId)               -> LexiconEntry[]
+//     createLexiconEntry(projectId, fields) -> LexiconEntry
+//     updateLexiconEntry(id, patch)        -> LexiconEntry
+//     deleteLexiconEntry(id)               -> void
+//     applySeedWrites(table, projectId, { creates, updates: [{id, patch}], deletes })
+//                                          -> void (confirmed import writes)
+//     listSeedImports(projectId)           -> SeedImport[] (newest first)
+//     createSeedImport(projectId, { target, seed_file, seed_version, counts })
+//
 //   Praemali translator (user layer on top of the bundled base lexicon)
 //     listCustomLexicon(projectId)         -> Entry[] (project rows + global
 //                                             project_id-null rows; no deleted)

@@ -1,13 +1,20 @@
-import { useState } from 'react'
-import { FileArchive, FileText, IdCard, Loader2, AlertTriangle, Check, Info, BookOpen } from 'lucide-react'
+import { lazy, Suspense, useState } from 'react'
+import { FileArchive, FileText, IdCard, Loader2, AlertTriangle, Check, Info, BookOpen, FileJson } from 'lucide-react'
 import { useStore } from '../state/store.jsx'
 import { slugify, triggerDownload } from '../lib/export/util.js'
 import { TRIM_PRESETS, DEFAULT_TRIM } from '../lib/export/book.js'
+import { SEED_SOURCES } from '../lib/seedSources.js'
+import { ImportLog } from './SeedImportLog.jsx'
+// The import dialog (and the seed file it reads) loads only when opened.
+const SeedImportDialog = lazy(() => import('./SeedImportDialog.jsx'))
 
 // Export hub: recoverable ZIP (Markdown + JSON) and readable PDFs.
 export default function ExportView() {
-  const { activeProject, chapters, characters, places, exportSnapshot, getPortraitUrl, healLocalPortraits } =
+  const { activeProject, chapters, characters, places, exportSnapshot, getPortraitUrl, healLocalPortraits, lexicon, seedImports } =
     useStore()
+  const [importSource, setImportSource] = useState(null)
+  // Rows already in the project for each seed target (the import preview's base).
+  const rowsFor = (table) => (table === 'lexicon' ? lexicon : [])
 
   // Per-action status: { busy, msg, type } keyed by action id.
   const [status, setStatus] = useState({})
@@ -272,7 +279,48 @@ export default function ExportView() {
             </div>
           )}
         </section>
+
+        <section className="export-section seed-sources">
+          <h3>
+            <FileJson size={16} /> Quellen-Import
+          </h3>
+          <p className="hint">
+            Daten aus <code>seed/</code> ins aktive Projekt übernehmen. Du siehst immer zuerst eine Vorschau (neu /
+            geändert / unverändert / Konflikt); in der App geänderte Einträge werden nie stillschweigend
+            überschrieben, und nichts wird gelöscht, ohne dass du es wählst.
+          </p>
+          <ul className="seed-source-list">
+            {SEED_SOURCES.map((src) => {
+              const last = seedImports.find((l) => l.seed_file === src.adapter.file)
+              return (
+                <li key={src.adapter.id}>
+                  <span>
+                    <b>{src.adapter.label}</b> <code>{src.folder}/{src.adapter.file}</code>
+                    <span className="hint">
+                      {' '}
+                      · {last ? `zuletzt importiert: Version ${last.seed_version}, ${new Date(last.created_at).toLocaleString('de-DE')}` : 'noch nie importiert'}
+                    </span>
+                  </span>
+                  <button type="button" className="toggle sm" onClick={() => setImportSource(src)}>
+                    Vorschau &amp; Import …
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          {seedImports.length > 0 && (
+            <details className="si-log" open>
+              <summary>Importprotokoll ({seedImports.length})</summary>
+              <ImportLog rows={seedImports} />
+            </details>
+          )}
+        </section>
       </div>
+      {importSource && (
+        <Suspense fallback={null}>
+          <SeedImportDialog source={importSource} existingRows={rowsFor(importSource.adapter.table)} onClose={() => setImportSource(null)} />
+        </Suspense>
+      )}
     </div>
   )
 }

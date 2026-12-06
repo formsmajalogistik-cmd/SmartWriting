@@ -19,9 +19,9 @@ import MapView from './components/MapView.jsx'
 import SearchView from './components/SearchView.jsx'
 import ProgressView from './components/ProgressView.jsx'
 import SyncStatus from './components/SyncStatus.jsx'
-// The Praemali translator (and its ~100 kB base lexicon) is only needed when
-// its tab is opened — loaded on demand like the 3D map, not at start-up.
-const PraemaliView = lazy(() => import('./components/PraemaliView.jsx'))
+// The Praemali workspace (Wörterbuch + Übersetzer) is only needed when its tab
+// is opened — loaded on demand like the 3D map, not at start-up.
+const PraemaliWorkspace = lazy(() => import('./components/PraemaliWorkspace.jsx'))
 import IdeasView from './components/IdeasView.jsx'
 
 // Section navigation lives in the collapsible LEFT sidebar. The two big
@@ -161,7 +161,7 @@ export default function App() {
             </div>
           }
         >
-          <PraemaliView />
+          <PraemaliWorkspace />
         </Suspense>
       )
     }

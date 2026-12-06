@@ -456,3 +456,80 @@ export function makeEvent({ project_id, title }) {
     updated_at: nowIso(),
   }
 }
+
+// lexicon — the per-project Praemali-WÖRTERBUCH (see 0020_lexicon_seed_import.sql).
+// Every row carries the FULL field set (a batch upsert of rows with differing
+// keys would null the missing NOT NULL columns). Provenance fields are filled
+// by the seed import; entries made in the app leave them null.
+export const LEXICON_PROVENANCE_FIELDS = [
+  'seed_file', 'seed_version', 'seed_key', 'seed_hash', 'import_hash', 'imported_at', 'app_edited_at',
+]
+const LEXICON_KINDS = ['root', 'compound', 'term', 'function', 'phrase']
+const LEXICON_FORM_KEYS = ['template', 'pos', 'form', 'meaning', 'register', 'note']
+export function cleanLexiconPatch(patch = {}) {
+  const out = { ...patch }
+  for (const k of ['root', 'headword', 'gloss', 'gloss_de', 'domain', 'source', 'notes', 'anchor_name']) {
+    if (k in out) out[k] = out[k] == null ? '' : String(out[k])
+  }
+  if ('kind' in out && !LEXICON_KINDS.includes(out.kind)) out.kind = 'root'
+  if ('forms' in out) {
+    out.forms = (Array.isArray(out.forms) ? out.forms : []).map((f) => {
+      const o = {}
+      for (const k of LEXICON_FORM_KEYS) if (f?.[k] != null && String(f[k]) !== '') o[k] = String(f[k])
+      return o
+    })
+  }
+  if ('name_links' in out) {
+    out.name_links = (Array.isArray(out.name_links) ? out.name_links : [])
+      .map((s) => String(s ?? '').trim())
+      .filter(Boolean)
+  }
+  for (const k of LEXICON_PROVENANCE_FIELDS) {
+    if (k in out && (out[k] === '' || out[k] === undefined)) out[k] = null
+  }
+  if ('seed_version' in out && out.seed_version != null) out.seed_version = String(out.seed_version)
+  return out
+}
+export function makeLexiconEntry({ project_id, ...opts } = {}) {
+  return {
+    id: newId(),
+    user_id: LOCAL_USER_ID,
+    project_id,
+    kind: 'root',
+    root: '',
+    headword: '',
+    gloss: '',
+    gloss_de: '',
+    domain: '',
+    source: '',
+    forms: [],
+    notes: '',
+    name_links: [],
+    anchor_name: '',
+    seed_file: null,
+    seed_version: null,
+    seed_key: null,
+    seed_hash: null,
+    import_hash: null,
+    imported_at: null,
+    app_edited_at: null,
+    ...cleanLexiconPatch(opts),
+    created_at: nowIso(),
+    updated_at: nowIso(),
+  }
+}
+
+// seed_imports — the import log (one row per confirmed seed import).
+export function makeSeedImport({ project_id, target = '', seed_file = '', seed_version = '', counts = {} } = {}) {
+  return {
+    id: newId(),
+    user_id: LOCAL_USER_ID,
+    project_id,
+    target,
+    seed_file,
+    seed_version: String(seed_version ?? ''),
+    counts: counts && typeof counts === 'object' ? counts : {},
+    created_at: nowIso(),
+    updated_at: nowIso(),
+  }
+}

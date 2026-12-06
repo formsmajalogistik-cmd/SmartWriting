@@ -37,6 +37,9 @@ const UPSERT_ORDER = [
   'terrains',
   'custom_lexicon_entries',
   'saved_phrases',
+  // lexicon + seed_imports reference only the project.
+  'lexicon',
+  'seed_imports',
   'chapters',
   'chapter_versions',
   'character_locations',

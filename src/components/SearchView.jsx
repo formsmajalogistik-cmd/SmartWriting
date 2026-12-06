@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react'
-import { Search, User, MapPin, CalendarClock, ArrowRight } from 'lucide-react'
+import { Search, User, MapPin, CalendarClock, ArrowRight, Languages } from 'lucide-react'
 import { useStore } from '../state/store.jsx'
 import { searchManuscript } from '../lib/search.js'
+import { searchLexiconBrief, KIND_LABELS } from '../lib/woerterbuch.js'
 
 // Manuscript-wide search: matches the active-version body of every chapter
 // (case-insensitive), with highlighted snippets and jump-to. Card names match
 // too, shown in a separate section.
 export default function SearchView() {
-  const { chapters, characters, places, events, activeProject, openChapterAt, openCard } = useStore()
+  const { chapters, characters, places, events, activeProject, openChapterAt, openCard, lexicon, openLexiconEntry } = useStore()
   const [query, setQuery] = useState('')
   const books = activeProject?.settings?.books ?? []
 
@@ -15,6 +16,9 @@ export default function SearchView() {
     () => searchManuscript(query, { chapters, books, characters, places, events }),
     [query, chapters, books, characters, places, events],
   )
+
+  // The Praemali-Wörterbuch: forms, roots, meanings (best matches only).
+  const words = useMemo(() => searchLexiconBrief(lexicon, query, 12), [lexicon, query])
 
   const bookTitle = (id) => books.find((b) => b.id === id)?.title || null
   const chapterLabel = (r) => {
@@ -43,13 +47,14 @@ export default function SearchView() {
           <span className="search-summary">
             {totalHits} Treffer in {results.chapters.length} Kapitel
             {results.cards.length > 0 ? ` · ${results.cards.length} Karten` : ''}
+            {words.length > 0 ? ` · ${words.length} Wörterbuch` : ''}
           </span>
         )}
       </div>
 
       {!query.trim() ? (
-        <p className="hint search-hint">Tippe, um alle Kapitel des Projekts zu durchsuchen.</p>
-      ) : results.chapters.length === 0 && results.cards.length === 0 ? (
+        <p className="hint search-hint">Tippe, um alle Kapitel, Karten und das Wörterbuch des Projekts zu durchsuchen.</p>
+      ) : results.chapters.length === 0 && results.cards.length === 0 && words.length === 0 ? (
         <p className="hint search-hint">Keine Treffer für „{query.trim()}“.</p>
       ) : (
         <div className="search-results">
@@ -114,6 +119,31 @@ export default function SearchView() {
                     </li>
                   )
                 })}
+              </ul>
+            </section>
+          )}
+
+          {words.length > 0 && (
+            <section className="search-section search-lexicon">
+              <h3 className="search-section-title">Wörterbuch (Praemali)</h3>
+              <ul className="search-cards">
+                {words.map((w) => (
+                  <li key={w.id}>
+                    <button
+                      type="button"
+                      className="search-card search-word"
+                      onClick={() => openLexiconEntry(w.id)}
+                      title="Im Wörterbuch öffnen"
+                    >
+                      <Languages size={14} />
+                      <span className="sw-head">{w.form || w.headword}</span>
+                      <span className="sw-meaning">{w.form ? w.meaning : w.gloss}</span>
+                      <span className="sw-kind">
+                        {w.root ? w.root : KIND_LABELS[w.kind]}
+                      </span>
+                    </button>
+                  </li>
+                ))}
               </ul>
             </section>
           )}
