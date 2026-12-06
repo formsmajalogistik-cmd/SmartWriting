@@ -163,6 +163,15 @@ npm run build
 npm run preview
 ```
 
+**Install scripts (npm 11+/12):** newer npm blocks dependency install scripts
+unless they are approved in `package.json` → `allowScripts`. The only one this
+project needs is esbuild's `postinstall` (it checks that the right native
+esbuild binary for the platform is installed), approved and pinned to the
+installed version (`"esbuild@0.21.5": true`). When an update brings a new
+esbuild version, re-approve it with `npm install-scripts approve esbuild`
+(otherwise npm just warns again and skips the script). Older npm ignores the
+field.
+
 ### Install as an app
 Open the URL in Chrome/Edge or Safari and use **Install app / Add to Home
 Screen**. The app shell is precached for fast loads; data syncs from Supabase

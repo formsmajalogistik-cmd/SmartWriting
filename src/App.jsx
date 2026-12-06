@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Menu, AlertTriangle, X, LogOut, UserCog } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Menu, AlertTriangle, X, LogOut, UserCog, Loader2 } from 'lucide-react'
 import { useStore } from './state/store.jsx'
 import { useAuth } from './auth/AuthProvider.jsx'
 import ProjectSwitcher from './components/ProjectSwitcher.jsx'
@@ -19,7 +19,9 @@ import MapView from './components/MapView.jsx'
 import SearchView from './components/SearchView.jsx'
 import ProgressView from './components/ProgressView.jsx'
 import SyncStatus from './components/SyncStatus.jsx'
-import PraemaliView from './components/PraemaliView.jsx'
+// The Praemali translator (and its ~100 kB base lexicon) is only needed when
+// its tab is opened — loaded on demand like the 3D map, not at start-up.
+const PraemaliView = lazy(() => import('./components/PraemaliView.jsx'))
 import IdeasView from './components/IdeasView.jsx'
 
 // Section navigation lives in the collapsible LEFT sidebar. The two big
@@ -150,7 +152,19 @@ export default function App() {
     if (view === 'places') return <PlacesView />
     if (view === 'events') return <EventsView />
     if (view === 'map') return <MapView />
-    if (view === 'praemali') return <PraemaliView />
+    if (view === 'praemali') {
+      return (
+        <Suspense
+          fallback={
+            <div className="map-state">
+              <Loader2 className="spin" size={22} /> Praemali wird geladen …
+            </div>
+          }
+        >
+          <PraemaliView />
+        </Suspense>
+      )
+    }
     if (view === 'names') return <NamesView />
     if (view === 'relations') return <RelationsView />
     if (view === 'chronik') return <ChronikView />
