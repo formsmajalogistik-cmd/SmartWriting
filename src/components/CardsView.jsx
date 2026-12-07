@@ -6,6 +6,7 @@ import { BOOK_STATUSES, deriveCharacterStatus } from '../lib/characterStatus.js'
 import PortraitField from './PortraitField.jsx'
 import ListField from './ListField.jsx'
 import CharacterRelations from './CharacterRelations.jsx'
+import CharacterSky from './CharacterSky.jsx'
 import { aliasWarning as sharedAliasWarning } from '../lib/aliases.js'
 import { matchesBookFilter, bookPresence, setBookPresencePatch } from '../lib/presence.js'
 import { characterSearchMatch, primaryTitle } from '../lib/titles.js'
@@ -261,6 +262,10 @@ function buildDraft(config, card) {
   if (config.titles) {
     cardObj.titles = Array.isArray(card.card?.titles) ? card.card.titles : []
   }
+  if (config.relations) {
+    // Familiensterne (constellation id) — characters only.
+    cardObj.family_constellation_id = card.card?.family_constellation_id || null
+  }
   return { ...top, card: cardObj }
 }
 
@@ -322,8 +327,13 @@ function CardEditor({ config, card, onUpdate, onDelete }) {
     })
   }
 
+  // The draft only knows the card fields this editor shows. A save merges it
+  // over the card AS IT IS NOW, so keys the editor doesn't know (e.g. import
+  // provenance in card.seed_meta) are never dropped by an edit.
+  const latestCard = useRef(card)
+  latestCard.current = card
   function buildPatch(next) {
-    const patch = { name: next.name, name_final: next.name_final, card: next.card }
+    const patch = { name: next.name, name_final: next.name_final, card: { ...(latestCard.current?.card || {}), ...next.card } }
     for (const f of config.topFields) {
       patch[f.key] = next[f.key]
       if (f.legacyKey) patch[f.legacyKey] = next[f.legacyKey]
@@ -608,6 +618,13 @@ function CardEditor({ config, card, onUpdate, onDelete }) {
       </div>
 
       {config.relations && <CharacterRelations characterId={card.id} />}
+      {config.relations && (
+        <CharacterSky
+          characterId={card.id}
+          value={draft.card?.family_constellation_id || ''}
+          onChange={(v) => setCardField('family_constellation_id', v)}
+        />
+      )}
 
       {hasPhysical && (
         <div className="card-physical">

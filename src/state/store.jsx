@@ -75,6 +75,11 @@ export function StoreProvider({ children }) {
   // The per-project Praemali-Wörterbuch (lexicon table) and the seed-import log.
   const [lexicon, setLexicon] = useState([])
   const [seedImports, setSeedImports] = useState([])
+  // Wissen (library) + Sternbilder (night sky).
+  const [loreDocs, setLoreDocs] = useState([])
+  const [constellations, setConstellations] = useState([])
+  const [skyStars, setSkyStars] = useState([])
+  const [skyChart, setSkyChart] = useState(null)
   const [savedPhrases, setSavedPhrases] = useState([])
   // Versions of the currently open chapter (PROSE only; metadata stays on the chapter).
   const [chapterVersions, setChapterVersions] = useState([])
@@ -167,6 +172,17 @@ export function StoreProvider({ children }) {
   const refreshSeedImports = useCallback(async (pid) => {
     setSeedImports(pid ? await repo.listSeedImports(pid) : [])
   }, [])
+  const refreshLoreDocs = useCallback(async (pid) => {
+    setLoreDocs(pid ? await repo.listLoreDocs(pid) : [])
+  }, [])
+  const refreshSky = useCallback(async (pid) => {
+    const [c, st, ch] = pid
+      ? await Promise.all([repo.listConstellations(pid), repo.listSkyStars(pid), repo.getSkyChart(pid)])
+      : [[], [], null]
+    setConstellations(c)
+    setSkyStars(st)
+    setSkyChart(ch)
+  }, [])
   const refreshChapterVersions = useCallback(async (pid, chapterId) => {
     setChapterVersions(pid && chapterId ? await repo.listChapterVersions(pid, { chapterId }) : [])
   }, [])
@@ -219,13 +235,15 @@ export function StoreProvider({ children }) {
           refreshSavedPhrases(activeProjectId),
           refreshLexicon(activeProjectId),
           refreshSeedImports(activeProjectId),
+          refreshLoreDocs(activeProjectId),
+          refreshSky(activeProjectId),
         ])
         setActiveChapterId((cur) => (chs.some((c) => c.id === cur) ? cur : null))
       } catch {
         /* error already surfaced via the guarded repo */
       }
     })()
-  }, [activeProjectId, refreshChapters, refreshCharacters, refreshPlaces, refreshLocations, refreshEvents, refreshRegions, refreshRoutes, refreshIdeas, refreshGeoFeatures, refreshNamePool, refreshRelationships, refreshTimelineEntries, refreshCustomLexicon, refreshSavedPhrases, refreshLexicon, refreshSeedImports])
+  }, [activeProjectId, refreshChapters, refreshCharacters, refreshPlaces, refreshLocations, refreshEvents, refreshRegions, refreshRoutes, refreshIdeas, refreshGeoFeatures, refreshNamePool, refreshRelationships, refreshTimelineEntries, refreshCustomLexicon, refreshSavedPhrases, refreshLexicon, refreshSeedImports, refreshLoreDocs, refreshSky])
 
   // Persist the active chapter so a reload reopens it.
   useEffect(() => {
@@ -259,6 +277,8 @@ export function StoreProvider({ children }) {
         if (t.has('saved_phrases')) await refreshSavedPhrases(activeProjectId)
         if (t.has('lexicon')) await refreshLexicon(activeProjectId)
         if (t.has('seed_imports')) await refreshSeedImports(activeProjectId)
+        if (t.has('lore_docs')) await refreshLoreDocs(activeProjectId)
+        if (t.has('constellations') || t.has('sky_stars') || t.has('sky_chart') || t.has('characters')) await refreshSky(activeProjectId)
         if (t.has('chapter_versions') && activeChapterId) {
           await refreshChapterVersions(activeProjectId, activeChapterId)
         }
@@ -286,6 +306,8 @@ export function StoreProvider({ children }) {
     refreshSavedPhrases,
     refreshLexicon,
     refreshSeedImports,
+    refreshLoreDocs,
+    refreshSky,
     refreshChapterVersions,
   ])
 
@@ -586,6 +608,96 @@ export function StoreProvider({ children }) {
       return log
     },
     [activeProjectId, refreshLexicon, refreshSeedImports],
+  )
+
+  // --- Wissen (library) ----------------------------------------------------
+  const loreCategories = useMemo(() => {
+    const list = activeProject?.settings?.loreCategories
+    return Array.isArray(list) && list.length ? list : ['Sprache', 'Welt', 'Kultur']
+  }, [activeProject])
+  const setLoreCategories = useCallback(
+    async (list) => {
+      if (!activeProjectId) return
+      const clean = [...new Set((list || []).map((c) => String(c).trim()).filter(Boolean))]
+      await repo.updateProject(activeProjectId, { settings: { ...(activeProject?.settings || {}), loreCategories: clean } })
+      await refreshProjects()
+    },
+    [activeProject, activeProjectId, refreshProjects],
+  )
+  const createLoreDoc = useCallback(
+    async (fields) => {
+      const d = await repo.createLoreDoc(activeProjectId, fields || {})
+      await refreshLoreDocs(activeProjectId)
+      return d
+    },
+    [activeProjectId, refreshLoreDocs],
+  )
+  // Edits stamp app_edited_at; the seed re-import compares content hashes.
+  const updateLoreDoc = useCallback(async (id, patch, { edit = true } = {}) => {
+    const updated = await repo.updateLoreDoc(id, edit ? { ...patch, app_edited_at: new Date().toISOString() } : patch)
+    setLoreDocs((prev) => prev.map((d) => (d.id === id ? updated : d)))
+    return updated
+  }, [])
+  const deleteLoreDoc = useCallback(async (id) => {
+    await repo.deleteLoreDoc(id)
+    setLoreDocs((prev) => prev.filter((d) => d.id !== id))
+  }, [])
+  // Reordering is not an edit of the content (no app_edited_at).
+  const reorderLoreDocs = useCallback(
+    async (updates) => {
+      for (const u of updates) await repo.updateLoreDoc(u.id, { sort_order: u.sort_order })
+      await refreshLoreDocs(activeProjectId)
+    },
+    [activeProjectId, refreshLoreDocs],
+  )
+
+  // --- Sternbilder ------------------------------------------------------------
+  const updateConstellation = useCallback(async (id, patch) => {
+    const updated = await repo.updateConstellation(id, { ...patch, app_edited_at: new Date().toISOString() })
+    setConstellations((prev) => prev.map((c) => (c.id === id ? updated : c)))
+    return updated
+  }, [])
+  const createSkyStar = useCallback(
+    async (fields) => {
+      const st = await repo.createSkyStar(activeProjectId, { origin: 'user', ...(fields || {}) })
+      setSkyStars((prev) => [...prev.filter((x) => x.id !== st.id), st])
+      return st
+    },
+    [activeProjectId],
+  )
+  const updateSkyStar = useCallback(async (id, patch) => {
+    const updated = await repo.updateSkyStar(id, { ...patch, app_edited_at: new Date().toISOString() })
+    setSkyStars((prev) => prev.map((x) => (x.id === id ? updated : x)))
+    return updated
+  }, [])
+  const deleteSkyStar = useCallback(async (id) => {
+    await repo.deleteSkyStar(id)
+    setSkyStars((prev) => prev.filter((x) => x.id !== id))
+  }, [])
+
+  // A multi-part seed import (Wissen, Sternbilder): upsert parts + optional
+  // merge parts (e.g. the Familiensterne prefill on character cards), then one
+  // log row per file.
+  const applySeedBundle = useCallback(
+    async ({ parts = [], logs = [] }) => {
+      for (const p of parts) {
+        const w = p.writes
+        if (!w || (!w.creates?.length && !w.updates?.length && !w.deletes?.length)) continue
+        await repo.applySeedWrites(p.table, activeProjectId, w)
+      }
+      const made = []
+      for (const l of logs) {
+        made.push(await repo.createSeedImport(activeProjectId, { target: l.target, seed_file: l.file, seed_version: l.version, counts: l.counts }))
+      }
+      const tables = new Set(parts.map((p) => p.table))
+      if (tables.has('lore_docs')) await refreshLoreDocs(activeProjectId)
+      if (tables.has('constellations') || tables.has('sky_stars') || tables.has('sky_chart')) await refreshSky(activeProjectId)
+      if (tables.has('characters')) await refreshCharacters(activeProjectId)
+      if (tables.has('lexicon')) await refreshLexicon(activeProjectId)
+      await refreshSeedImports(activeProjectId)
+      return made
+    },
+    [activeProjectId, refreshLoreDocs, refreshSky, refreshCharacters, refreshLexicon, refreshSeedImports],
   )
 
   // Seed MERGE (Orte & Pantheon …): confirmed writes into the author's own
@@ -1114,8 +1226,12 @@ export function StoreProvider({ children }) {
       timelineEntries,
       lexicon: lexiconRows,
       seedImports,
+      loreDocs,
+      constellations,
+      skyStars,
+      skyChart,
     }
-  }, [activeProjectId, activeProject, chapters, characters, places, events, locations, regions, routes, geoFeatures, namePool, relationships, timelineEntries, lexicon, seedImports])
+  }, [activeProjectId, activeProject, chapters, characters, places, events, locations, regions, routes, geoFeatures, namePool, relationships, timelineEntries, lexicon, seedImports, loreDocs, constellations, skyStars, skyChart])
 
   // --- Drive backup linkage (read/write; Drive logic lives in DriveProvider) -
   const getDriveLink = useCallback(() => repo.getDriveLink(), [])
@@ -1144,6 +1260,23 @@ export function StoreProvider({ children }) {
     setView('praemali')
   }, [])
   const consumeLexiconFocus = useCallback(() => setLexiconFocus(null), [])
+  // Open a Wissen document (optionally at a heading) / centre a star in the sky.
+  const [loreFocus, setLoreFocus] = useState(null) // { id, anchor } | null
+  const openLoreDoc = useCallback((id, anchor = null) => {
+    setLoreFocus({ id, anchor })
+    setView('wissen')
+  }, [])
+  const consumeLoreFocus = useCallback(() => setLoreFocus(null), [])
+  const [skyFocus, setSkyFocus] = useState(null) // { starId } | { constellationId } | null
+  const openSkyStar = useCallback((starId) => {
+    setSkyFocus({ starId, at: Date.now() })
+    setView('sky')
+  }, [])
+  const openSkyConstellation = useCallback((constellationId) => {
+    setSkyFocus({ constellationId, at: Date.now() })
+    setView('sky')
+  }, [])
+  const consumeSkyFocus = useCallback(() => setSkyFocus(null), [])
 
   // Open a chapter in the writing view and (optionally) jump the editor to a
   // character range — used by manuscript search to land on the match.
@@ -1283,6 +1416,11 @@ export function StoreProvider({ children }) {
     customLexicon,
     lexicon,
     seedImports,
+    loreDocs,
+    loreCategories,
+    constellations,
+    skyStars,
+    skyChart,
     savedPhrases,
     chapterVersions,
     activeChapter,
@@ -1303,6 +1441,13 @@ export function StoreProvider({ children }) {
     lexiconFocus,
     openLexiconEntry,
     consumeLexiconFocus,
+    loreFocus,
+    openLoreDoc,
+    consumeLoreFocus,
+    skyFocus,
+    openSkyStar,
+    openSkyConstellation,
+    consumeSkyFocus,
     consumeFocusCard,
     focusMatch,
     openChapterAt,
@@ -1339,6 +1484,16 @@ export function StoreProvider({ children }) {
     deleteLexiconEntry,
     applySeedImport,
     applySeedMerge,
+    applySeedBundle,
+    setLoreCategories,
+    createLoreDoc,
+    updateLoreDoc,
+    deleteLoreDoc,
+    reorderLoreDocs,
+    updateConstellation,
+    createSkyStar,
+    updateSkyStar,
+    deleteSkyStar,
     createCustomLexicon,
     updateCustomLexicon,
     deleteCustomLexicon,

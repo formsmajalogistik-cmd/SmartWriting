@@ -40,6 +40,11 @@ const UPSERT_ORDER = [
   // lexicon + seed_imports reference only the project.
   'lexicon',
   'seed_imports',
+  // constellations reference characters (character_id), so they follow them.
+  'lore_docs',
+  'constellations',
+  'sky_stars',
+  'sky_chart',
   'chapters',
   'chapter_versions',
   'character_locations',

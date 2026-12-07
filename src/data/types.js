@@ -533,3 +533,125 @@ export function makeSeedImport({ project_id, target = '', seed_file = '', seed_v
     updated_at: nowIso(),
   }
 }
+
+// ---- Wissen + Sternbilder (see 0022_wissen_sternbilder.sql) -----------------
+// Seed provenance (seed_file … app_edited_at) is shared with the lexicon.
+const provenanceDefaults = () => Object.fromEntries(LEXICON_PROVENANCE_FIELDS.map((k) => [k, null]))
+const txt = (v) => (v == null ? '' : String(v))
+const numOr = (v, d) => (v === null || v === '' || !Number.isFinite(+v) ? d : +v)
+
+export function cleanLoreDocPatch(patch = {}) {
+  const out = { ...patch }
+  for (const k of ['slug', 'title', 'category', 'body', 'source', 'source_version']) if (k in out) out[k] = txt(out[k])
+  if ('sort_order' in out) out.sort_order = Math.round(numOr(out.sort_order, 0))
+  return out
+}
+export function makeLoreDoc({ project_id, ...opts } = {}) {
+  return {
+    id: newId(),
+    user_id: LOCAL_USER_ID,
+    project_id,
+    slug: '',
+    title: 'Neues Dokument',
+    category: '',
+    body: '',
+    source: '',
+    source_version: '',
+    sort_order: 0,
+    ...provenanceDefaults(),
+    ...cleanLoreDocPatch(opts),
+    created_at: nowIso(),
+    updated_at: nowIso(),
+  }
+}
+
+export function cleanConstellationPatch(patch = {}) {
+  const out = { ...patch }
+  for (const k of ['god_name', 'element_en', 'element_de', 'pair_partner', 'root', 'colour']) if (k in out) out[k] = txt(out[k])
+  if ('stars' in out) {
+    out.stars = (Array.isArray(out.stars) ? out.stars : []).map((s) => ({
+      gap: numOr(s?.gap, 0),
+      height: numOr(s?.height, 0),
+      letter: txt(s?.letter).toUpperCase(),
+    }))
+  }
+  if ('sky_anchor' in out) out.sky_anchor = { x: numOr(out.sky_anchor?.x, 0), y: numOr(out.sky_anchor?.y, 0) }
+  if ('sort_order' in out) out.sort_order = Math.round(numOr(out.sort_order, 0))
+  return out
+}
+export function makeConstellation({ project_id, ...opts } = {}) {
+  return {
+    id: newId(),
+    user_id: LOCAL_USER_ID,
+    project_id,
+    god_name: '',
+    character_id: null,
+    element_en: '',
+    element_de: '',
+    pair_partner: '',
+    root: '',
+    colour: '#ffffff',
+    stars: [],
+    sky_anchor: { x: 0, y: 0 },
+    sort_order: 0,
+    ...provenanceDefaults(),
+    ...cleanConstellationPatch(opts),
+    created_at: nowIso(),
+    updated_at: nowIso(),
+  }
+}
+
+// Brightness is made legal (never the anchor band, never above 0.90) by the
+// shared scale in src/lib/sky/brightness.js before it gets here.
+export function cleanSkyStarPatch(patch = {}) {
+  const out = { ...patch }
+  for (const k of ['x', 'y', 'brightness']) if (k in out) out[k] = numOr(out[k], 0)
+  if ('name' in out) out.name = txt(out.name)
+  if ('notes' in out) out.notes = txt(out.notes)
+  if ('origin' in out) out.origin = out.origin === 'seed' ? 'seed' : 'user'
+  if ('character_ids' in out) {
+    out.character_ids = [...new Set((Array.isArray(out.character_ids) ? out.character_ids : []).filter(Boolean).map(String))]
+  }
+  return out
+}
+export function makeSkyStar({ project_id, ...opts } = {}) {
+  return {
+    id: newId(),
+    user_id: LOCAL_USER_ID,
+    project_id,
+    x: 0,
+    y: 0,
+    brightness: 0.25,
+    name: '',
+    character_ids: [],
+    notes: '',
+    origin: 'user',
+    ...provenanceDefaults(),
+    ...cleanSkyStarPatch(opts),
+    created_at: nowIso(),
+    updated_at: nowIso(),
+  }
+}
+
+export function cleanSkyChartPatch(patch = {}) {
+  const out = { ...patch }
+  for (const k of ['width', 'height']) if (k in out) out[k] = numOr(out[k], 0)
+  if ('note' in out) out.note = txt(out.note)
+  if ('code_rules' in out) out.code_rules = out.code_rules && typeof out.code_rules === 'object' ? out.code_rules : {}
+  return out
+}
+export function makeSkyChart({ project_id, ...opts } = {}) {
+  return {
+    id: newId(),
+    user_id: LOCAL_USER_ID,
+    project_id,
+    width: 538.29,
+    height: 380.61,
+    note: '',
+    code_rules: {},
+    ...provenanceDefaults(),
+    ...cleanSkyChartPatch(opts),
+    created_at: nowIso(),
+    updated_at: nowIso(),
+  }
+}

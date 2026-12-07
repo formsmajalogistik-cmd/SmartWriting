@@ -30,7 +30,9 @@
 //     content(row)      → the same content fields read from a stored row,
 //     describe(recordOrRow) → short label for lists,
 //     fields?           → [[field, German label]] for the side-by-side view,
-//     matchUnlinked?(record, rowsWithoutProvenance) → row | null }
+//     matchUnlinked?(record, rowsWithoutProvenance) → row | null,
+//     createOnly?(record) → fields set only when the row is created,
+//     diffFields?       → fields shown as a side-by-side line diff }
 
 // --- hashing ------------------------------------------------------------------
 
@@ -81,7 +83,7 @@ export const STATUS_LABELS = {
 // existingRows: ALL rows of the target table in the active project.
 // Returns { file, version, items: [...], missing: [...], counts, duplicates }.
 //   item: { key, status, record, seedHash, mapped, row?, unlinked? }
-export function planSeedImport(adapter, seedJson, existingRows = []) {
+export function planSeedImport(adapter, seedJson, existingRows = [], { newId } = {}) {
   const records = adapter.records(seedJson) || []
   const version = String(adapter.version(seedJson) ?? '')
   const file = adapter.file
@@ -110,7 +112,7 @@ export function planSeedImport(adapter, seedJson, existingRows = []) {
         unlinkedPool = unlinkedPool.filter((r) => r !== match)
         items.push({ key, status: 'konflikt', record, seedHash, mapped, row: match, unlinked: true })
       } else {
-        items.push({ key, status: 'neu', record, seedHash, mapped })
+        items.push({ key, status: 'neu', record, seedHash, mapped, id: newId ? newId(key) : undefined })
       }
       continue
     }
@@ -180,7 +182,10 @@ export function buildImportWrites(adapter, plan, decisions = {}, now = new Date(
   }
   for (const it of plan.items) {
     if (it.status === 'neu') {
-      creates.push({ ...it.mapped, ...prov(it, importHashOf(it.mapped)) })
+      // createOnly: fields set once on creation and never compared afterwards
+      // (e.g. sort order, a link to an existing card).
+      const extra = adapter.createOnly ? adapter.createOnly(it.record) : {}
+      creates.push({ ...it.mapped, ...extra, ...prov(it, importHashOf(it.mapped)), ...(it.id ? { id: it.id } : {}) })
       counts.neu++
     } else if (it.status === 'geaendert') {
       updates.push({ id: it.row.id, patch: { ...it.mapped, ...prov(it, importHashOf(it.mapped)) } })

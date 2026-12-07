@@ -32,3 +32,26 @@ export const MERGE_SOURCES = [
 ]
 
 export const seedSourceFor = (adapterId) => SEED_SOURCES.find((s) => s.adapter.id === adapterId) || null
+
+// MULTI-PART sources (one preview, several tables): Wissen and Sternbilder.
+export const BUNDLE_SOURCES = [
+  {
+    type: 'bundle',
+    id: 'wissen',
+    label: 'Wissen (Bibliothek)',
+    folder: 'seed/ilema',
+    files: ['bibliothek'],
+    shownFiles: ['bibliothek/*.md (10 Dokumente)'],
+    load: () => import('./seedBundles.js').then((m) => m.loadLibrary()),
+  },
+  {
+    type: 'bundle',
+    id: 'sternbilder',
+    label: 'Sternbilder (Nachthimmel)',
+    folder: 'seed/ilema',
+    files: ['ilema-sternbilder.json'],
+    shownFiles: ['ilema-sternbilder.json'],
+    load: () => import('./seedBundles.js').then((m) => m.loadSky()),
+  },
+]
+export const bundleSourceFor = (id) => BUNDLE_SOURCES.find((s) => s.id === id) || null

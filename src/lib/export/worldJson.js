@@ -83,5 +83,11 @@ export function buildWorldJson(snapshot, exportedAt = new Date().toISOString()) 
     // stable key, hashes) so a rebuild keeps the re-import rules working.
     lexicon: snapshot.lexicon ?? [],
     seed_imports: snapshot.seedImports ?? [],
+    // Wissen (also as wissen/<kategorie>/<slug>.md in the ZIP).
+    lore_docs: snapshot.loreDocs ?? [],
+    // Sternbilder: the 12 constellations, EVERY sky star, and the chart.
+    constellations: snapshot.constellations ?? [],
+    sky_stars: snapshot.skyStars ?? [],
+    sky_chart: snapshot.skyChart ?? null,
   }
 }

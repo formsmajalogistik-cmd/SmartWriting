@@ -30,15 +30,24 @@ const SECTION_LABELS = {
   gods: 'Gottheiten',
   relationships: 'Beziehungen',
   chapterTitles: 'Kapiteltitel',
+  lore_docs: 'Dokumente',
+  constellations: 'Sternbilder',
+  sky_stars: 'Sterne',
+  sky_chart: 'Himmelskarte',
+  family: 'Familiensterne',
 }
 const MERGE_LABELS = [
   ['neu', 'neu'],
   ['ergaenzt', 'ergänzt'],
+  ['geaendert', 'aktualisiert'],
   ['unveraendert', 'unverändert'],
   ['konflikt', 'Konflikt'],
+  ['konflikt_meine', 'davon meine behalten'],
+  ['konflikt_neu', 'davon neue übernommen'],
   ['offen', 'offen'],
   ['uebersprungen', 'übersprungen'],
   ['nicht_mehr_in_quelle', 'nicht mehr in der Quelle'],
+  ['geloescht', 'gelöscht'],
 ]
 export function countsText(counts = {}) {
   if (counts.sections) {

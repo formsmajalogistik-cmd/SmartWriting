@@ -3,12 +3,13 @@ import { Search, User, MapPin, CalendarClock, ArrowRight, Languages } from 'luci
 import { useStore } from '../state/store.jsx'
 import { searchManuscript } from '../lib/search.js'
 import { searchLexiconBrief, KIND_LABELS } from '../lib/woerterbuch.js'
+import { searchDocs } from '../lib/library.js'
 
 // Manuscript-wide search: matches the active-version body of every chapter
 // (case-insensitive), with highlighted snippets and jump-to. Card names match
 // too, shown in a separate section.
 export default function SearchView() {
-  const { chapters, characters, places, events, activeProject, openChapterAt, openCard, lexicon, openLexiconEntry } = useStore()
+  const { chapters, characters, places, events, activeProject, openChapterAt, openCard, lexicon, openLexiconEntry, loreDocs, openLoreDoc } = useStore()
   const [query, setQuery] = useState('')
   const books = activeProject?.settings?.books ?? []
 
@@ -19,6 +20,8 @@ export default function SearchView() {
 
   // The Praemali-Wörterbuch: forms, roots, meanings (best matches only).
   const words = useMemo(() => searchLexiconBrief(lexicon, query, 12), [lexicon, query])
+  // Wissen: library documents with snippets.
+  const docHits = useMemo(() => searchDocs(loreDocs, query), [loreDocs, query])
 
   const bookTitle = (id) => books.find((b) => b.id === id)?.title || null
   const chapterLabel = (r) => {
@@ -48,13 +51,14 @@ export default function SearchView() {
             {totalHits} Treffer in {results.chapters.length} Kapitel
             {results.cards.length > 0 ? ` · ${results.cards.length} Karten` : ''}
             {words.length > 0 ? ` · ${words.length} Wörterbuch` : ''}
+            {docHits.length > 0 ? ` · ${docHits.length} Wissen` : ''}
           </span>
         )}
       </div>
 
       {!query.trim() ? (
-        <p className="hint search-hint">Tippe, um alle Kapitel, Karten und das Wörterbuch des Projekts zu durchsuchen.</p>
-      ) : results.chapters.length === 0 && results.cards.length === 0 && words.length === 0 ? (
+        <p className="hint search-hint">Tippe, um alle Kapitel, Karten, das Wörterbuch und Wissen zu durchsuchen.</p>
+      ) : results.chapters.length === 0 && results.cards.length === 0 && words.length === 0 && docHits.length === 0 ? (
         <p className="hint search-hint">Keine Treffer für „{query.trim()}“.</p>
       ) : (
         <div className="search-results">
@@ -120,6 +124,38 @@ export default function SearchView() {
                   )
                 })}
               </ul>
+            </section>
+          )}
+
+          {docHits.length > 0 && (
+            <section className="search-section search-wissen">
+              <h3 className="search-section-title">Wissen</h3>
+              {docHits.map((r) => (
+                <div className="search-chapter" key={r.id}>
+                  <button type="button" className="search-chapter-head" onClick={() => openLoreDoc(r.id, r.snippets[0]?.anchor || null)} title="Dokument öffnen">
+                    <span className="search-chapter-name">
+                      {r.title}
+                      {r.category ? ` · ${r.category}` : ''}
+                    </span>
+                    <span className="search-count">{r.count}</span>
+                  </button>
+                  <ul className="search-snippets">
+                    {r.snippets.map((sn, i) => (
+                      <li key={i}>
+                        <button type="button" className="search-snippet" onClick={() => openLoreDoc(r.id, sn.anchor)} title="Zur Stelle springen">
+                          <span className="snippet-text">
+                            {sn.pre}
+                            <mark>{sn.match}</mark>
+                            {sn.post}
+                          </span>
+                          <ArrowRight size={13} className="snippet-go" />
+                        </button>
+                      </li>
+                    ))}
+                    {r.count > r.snippets.length && <li className="search-more">+{r.count - r.snippets.length} weitere im Dokument</li>}
+                  </ul>
+                </div>
+              ))}
             </section>
           )}
 

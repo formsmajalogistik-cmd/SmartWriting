@@ -28,7 +28,7 @@
 // Pull always runs BEFORE push, so pending changes are conflict-checked
 // against fresh server state before they overwrite anything.
 import { useEffect, useState } from 'react'
-import { getDb, STORES, SYNCED_STORES, setSyncSink, suspendSync } from './db.js'
+import { getDb, getSilentDb, STORES, SYNCED_STORES, setSyncSink } from './db.js'
 import { makeChapterVersion } from './types.js'
 
 const RETRY_MS = 6000
@@ -59,6 +59,11 @@ const PULL_TABLES = [
   // The Praemali-Wörterbuch and the seed-import log hang off projects only.
   'lexicon',
   'seed_imports',
+  // Wissen + Sternbilder (constellations AFTER characters: character_id FK).
+  'lore_docs',
+  'constellations',
+  'sky_stars',
+  'sky_chart',
   'chapters',
   'chapter_versions',
   'character_locations',
@@ -107,6 +112,10 @@ export const TABLE_LABELS = {
   saved_phrases: 'Phrase',
   lexicon: 'Wörterbuch-Eintrag',
   seed_imports: 'Import-Protokoll',
+  lore_docs: 'Wissen-Dokument',
+  constellations: 'Sternbild',
+  sky_stars: 'Stern',
+  sky_chart: 'Himmelskarte',
 }
 const listeners = new Set()
 function setState(patch) {
@@ -255,6 +264,12 @@ async function applyRemoteDelete(db, table, id) {
       (r) => r.from_character_id === id || r.to_character_id === id,
     )
     await del(STORES.relationships, rels)
+    const linked = (await db.getAll(STORES.constellations)).filter((c) => c.character_id === id)
+    if (linked.length) {
+      const tx = db.transaction(STORES.constellations, 'readwrite')
+      for (const c of linked) tx.store.put({ ...c, character_id: null })
+      await tx.done
+    }
   } else if (table === 'events') {
     // Chronik entries keep their dating when their event disappears (the
     // server's ON DELETE SET NULL does the same).
@@ -278,6 +293,7 @@ async function applyRemoteDelete(db, table, id) {
       STORES.places, STORES.character_locations, STORES.events, STORES.regions, STORES.routes,
       STORES.ideas, STORES.geo_features, STORES.name_pool, STORES.relationships,
       STORES.timeline_entries, STORES.lexicon, STORES.seed_imports,
+      STORES.lore_docs, STORES.constellations, STORES.sky_stars, STORES.sky_chart,
     ]) {
       await del(store, await byIndex(store, 'project_id', id))
     }
@@ -315,7 +331,10 @@ async function pullChanges() {
   const changed = new Set()
   if (!remote?.fetchChangesSince || !activeProjectId) return changed
   if (typeof navigator !== 'undefined' && !navigator.onLine) return changed
-  const db = await getDb()
+  // Server rows are applied through the SILENT handle (not re-queued); the
+  // author's own writes keep going through the recorded one meanwhile.
+  const db = await getSilentDb()
+  const recordedDb = await getDb()
   const pid = activeProjectId
 
   const cursors = {}
@@ -335,7 +354,6 @@ async function pullChanges() {
   // tombstone for it is stale (deleted, then re-created/edited elsewhere).
   const liveOnServer = new Set()
 
-  suspendSync(true)
   try {
     for (const table of PULL_TABLES) {
       const rows = tables[table] || []
@@ -347,7 +365,9 @@ async function pullChanges() {
         const base = await getBase(db, table, row.id)
         if (row.updated_at && base === row.updated_at) continue // already seen this server state
 
-        if (pendingKeys.has(key)) {
+        // Pending = queued at the start of this pull OR queued since (an edit
+        // made while the pull was running must get the conflict rules too).
+        if (pendingKeys.has(key) || (await db.get(STORES.sync_queue, key))) {
           // A locally-unsynced change meets a server change → the server moved
           // since our base (checked above) → conflict rules.
           const local = await db.get(table, row.id)
@@ -453,7 +473,7 @@ async function pullChanges() {
     }
     if (tCursor !== tombstoneCursor) await setCursor(db, pid, 'tombstones', tCursor)
   } finally {
-    suspendSync(false)
+    /* nothing to restore: no global switch */
   }
 
   // Chapter prose conflicts: preserve the SERVER side as a new labelled
@@ -461,7 +481,7 @@ async function pullChanges() {
   for (const [chapterId, info] of chapterConflicts) {
     const chapter = await db.get(STORES.chapters, chapterId)
     if (!chapter || info.serverBody == null || info.serverBody === chapter.body) continue
-    const version = await createConflictVersion(db, chapter, info.serverBody)
+    const version = await createConflictVersion(recordedDb, chapter, info.serverBody)
     changed.add(STORES.chapter_versions)
     await addConflict(db, {
       type: 'chapter',
@@ -595,16 +615,11 @@ export const flush = sync
 export async function bootstrapProjects() {
   if (!remote?.fetchProjects) return
   if (typeof navigator !== 'undefined' && !navigator.onLine) return
-  const db = await getDb()
+  const db = await getSilentDb()
   const rows = await remote.fetchProjects()
-  suspendSync(true)
-  try {
-    for (const r of rows || []) {
-      await db.put(STORES.projects, r)
-      await setBase(db, STORES.projects, r.id, r.updated_at)
-    }
-  } finally {
-    suspendSync(false)
+  for (const r of rows || []) {
+    await db.put(STORES.projects, r)
+    await setBase(db, STORES.projects, r.id, r.updated_at)
   }
 }
 
@@ -620,12 +635,11 @@ export function setSyncProject(projectId) {
 export async function hydrateProject(projectId) {
   if (!remote || !projectId) return { skipped: 'no-remote' }
   if (typeof navigator !== 'undefined' && !navigator.onLine) return { skipped: 'offline' }
-  const db = await getDb()
+  const db = await getSilentDb()
   if ((await countPending()) > 0) return { skipped: 'pending' }
   setState({ hydrating: true })
   try {
     const data = await remote.fetchProject(projectId)
-    suspendSync(true)
     for (const [table, rows] of Object.entries(data || {})) {
       if (!SYNCED_STORES.has(table) || !rows?.length) continue
       let cursor = await getCursor(db, projectId, table)
@@ -643,8 +657,6 @@ export async function hydrateProject(projectId) {
   } catch (e) {
     setState({ hydrating: false })
     return { error: e?.message || 'Laden fehlgeschlagen.' }
-  } finally {
-    suspendSync(false)
   }
 }
 

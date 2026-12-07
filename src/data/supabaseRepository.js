@@ -17,6 +17,14 @@ import {
   makePlace,
   makeCharacter,
   makeRelationship,
+  makeLoreDoc,
+  cleanLoreDocPatch,
+  makeConstellation,
+  cleanConstellationPatch,
+  makeSkyStar,
+  cleanSkyStarPatch,
+  makeSkyChart,
+  cleanSkyChartPatch,
 } from './types.js'
 import { applyMergeOps } from '../lib/seedMerge.js'
 
@@ -25,6 +33,31 @@ import { applyMergeOps } from '../lib/seedMerge.js'
 // lived signed URLs.
 const PORTRAIT_BUCKET = 'character-portraits'
 const SIGNED_URL_TTL = 3600 // seconds
+
+// list<Name>s / create<Name> / update<Name> / delete<Name> for one table.
+function remoteCrud(table, name, make, clean, orderBy) {
+  return {
+    async [`list${name}s`](projectId) {
+      let q = supabase.from(table).select('*').eq('project_id', projectId)
+      if (orderBy) q = q.order(orderBy, { ascending: true })
+      const { data, error } = await q
+      if (error) return [] // table not created yet → empty
+      return data ?? []
+    },
+    async [`create${name}`](projectId, opts = {}) {
+      const user_id = await currentUserId()
+      const { created_at: _c, updated_at: _u, ...row } = make({ project_id: projectId, ...opts })
+      if (opts.id) row.id = opts.id
+      return unwrap(await supabase.from(table).insert(nullifyEmptyRefs({ ...row, user_id })).select().single())
+    },
+    async [`update${name}`](id, patch) {
+      return unwrap(await supabase.from(table).update(nullifyEmptyRefs(clean(patch))).eq('id', id).select().single())
+    },
+    async [`delete${name}`](id) {
+      unwrap(await supabase.from(table).delete().eq('id', id))
+    },
+  }
+}
 
 function unwrap({ data, error }) {
   if (error) throw new Error(error.message || 'Supabase-Fehler')
@@ -832,18 +865,27 @@ export function createSupabaseRepository() {
     async applySeedWrites(table, projectId, { creates = [], updates = [], deletes = [] } = {}) {
       const user_id = await currentUserId()
       const strip = ({ created_at: _c, updated_at: _u, ...row }) => row
-      if (table === 'lexicon') {
+      // Upsert targets: whole rows owned by the seed (patches, not merge ops).
+      const UPSERT = {
+        lexicon: [makeLexiconEntry, cleanLexiconPatch],
+        lore_docs: [makeLoreDoc, cleanLoreDocPatch],
+        constellations: [makeConstellation, cleanConstellationPatch],
+        sky_stars: [makeSkyStar, cleanSkyStarPatch],
+        sky_chart: [makeSkyChart, cleanSkyChartPatch],
+      }
+      if (UPSERT[table]) {
+        const [make, clean] = UPSERT[table]
         if (creates.length) {
           const rows = creates.map((c) => {
-            const { id: _id, ...row } = strip(makeLexiconEntry({ project_id: projectId, ...c }))
-            return { ...row, user_id }
+            const row = strip(make({ project_id: projectId, ...c }))
+            return nullifyEmptyRefs({ ...row, id: c.id || row.id, user_id })
           })
           for (let i = 0; i < rows.length; i += 200) unwrap(await supabase.from(table).insert(rows.slice(i, i + 200)).select('id'))
         }
         for (const u of updates) {
-          unwrap(await supabase.from(table).update(nullifyEmptyRefs(cleanLexiconPatch(u.patch))).eq('id', u.id).select('id'))
+          unwrap(await supabase.from(table).update(nullifyEmptyRefs(clean(u.patch))).eq('id', u.id).select('id'))
         }
-        if (deletes.length) unwrap(await supabase.from(table).delete().in('id', deletes))
+        for (let i = 0; i < deletes.length; i += 200) unwrap(await supabase.from(table).delete().in('id', deletes.slice(i, i + 200)))
         return
       }
       // Merge targets: creates carry their planned id (other rows reference it);
@@ -870,6 +912,16 @@ export function createSupabaseRepository() {
       }
       if (deletes.length) unwrap(await supabase.from(table).delete().in('id', deletes))
     },
+    // ---- Wissen + Sternbilder (plain per-project CRUD) --------------------
+    ...remoteCrud('lore_docs', 'LoreDoc', makeLoreDoc, cleanLoreDocPatch, 'sort_order'),
+    ...remoteCrud('constellations', 'Constellation', makeConstellation, cleanConstellationPatch, 'sort_order'),
+    ...remoteCrud('sky_stars', 'SkyStar', makeSkyStar, cleanSkyStarPatch, null),
+    async getSkyChart(projectId) {
+      const { data, error } = await supabase.from('sky_chart').select('*').eq('project_id', projectId).order('created_at').limit(1)
+      if (error) return null
+      return data?.[0] || null
+    },
+
     async listSeedImports(projectId) {
       const { data, error } = await supabase
         .from('seed_imports')

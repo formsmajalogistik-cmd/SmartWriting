@@ -22,6 +22,9 @@ import SyncStatus from './components/SyncStatus.jsx'
 // The Praemali workspace (Wörterbuch + Übersetzer) is only needed when its tab
 // is opened — loaded on demand like the 3D map, not at start-up.
 const PraemaliWorkspace = lazy(() => import('./components/PraemaliWorkspace.jsx'))
+// Wissen (library) and Sternbilder (night sky) load on demand too.
+const WissenView = lazy(() => import('./components/WissenView.jsx'))
+const SkyView = lazy(() => import('./components/sky/SkyView.jsx'))
 import IdeasView from './components/IdeasView.jsx'
 
 // Section navigation lives in the collapsible LEFT sidebar. The two big
@@ -39,6 +42,8 @@ const NAV_VIEWS = [
   { key: 'places', label: 'Orte' },
   { key: 'events', label: 'Ereignisse' },
   { key: 'chronik', label: 'Chronik' },
+  { key: 'sky', label: 'Sternbilder' },
+  { key: 'wissen', label: 'Wissen' },
   { key: 'names', label: 'Namen' },
   { key: 'export', label: 'Export' },
 ]
@@ -162,6 +167,19 @@ export default function App() {
           }
         >
           <PraemaliWorkspace />
+        </Suspense>
+      )
+    }
+    if (view === 'wissen' || view === 'sky') {
+      return (
+        <Suspense
+          fallback={
+            <div className="map-state">
+              <Loader2 className="spin" size={22} /> {view === 'sky' ? 'Sternbilder werden geladen …' : 'Wissen wird geladen …'}
+            </div>
+          }
+        >
+          {view === 'sky' ? <SkyView /> : <WissenView />}
         </Suspense>
       )
     }

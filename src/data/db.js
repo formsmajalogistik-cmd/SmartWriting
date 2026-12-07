@@ -4,7 +4,7 @@
 import { openDB } from 'idb'
 
 const DB_NAME = 'smartwriting'
-const DB_VERSION = 17
+const DB_VERSION = 18
 
 export const STORES = {
   projects: 'projects',
@@ -35,6 +35,11 @@ export const STORES = {
   // The per-project Praemali-Wörterbuch (lexicon table) and the seed-import log.
   lexicon: 'lexicon',
   seed_imports: 'seed_imports',
+  // Wissen (library) and Sternbilder (night sky).
+  lore_docs: 'lore_docs',
+  constellations: 'constellations',
+  sky_stars: 'sky_stars',
+  sky_chart: 'sky_chart',
   // Per-version chapter prose (the chapter row mirrors its active version's body).
   chapter_versions: 'chapter_versions',
   // Per-project 3D terrain (Phase 3, Stage A). One row per project.
@@ -72,6 +77,10 @@ export const SYNCED_STORES = new Set([
   STORES.saved_phrases,
   STORES.lexicon,
   STORES.seed_imports,
+  STORES.lore_docs,
+  STORES.constellations,
+  STORES.sky_stars,
+  STORES.sky_chart,
 ])
 
 // --- reference-field sanitisation -------------------------------------------
@@ -137,6 +146,16 @@ function record(store, id, op, row) {
 }
 
 let _dbPromise = null
+let _rawDb = null
+
+// The SYNC ENGINE's own handle: the same database, but its put/delete are NOT
+// recorded for outgoing sync. Applying server rows goes through this handle,
+// so a write the author makes WHILE a pull is being applied is still recorded
+// (a global "suspend recording" switch used to swallow such writes).
+export async function getSilentDb() {
+  await getDb()
+  return _rawDb
+}
 
 export function getDb() {
   if (!_dbPromise) {
@@ -229,6 +248,12 @@ export function getDb() {
           const s = db.createObjectStore(STORES.seed_imports, { keyPath: 'id' })
           s.createIndex('project_id', 'project_id')
         }
+        for (const name of [STORES.lore_docs, STORES.constellations, STORES.sky_stars, STORES.sky_chart]) {
+          if (!db.objectStoreNames.contains(name)) {
+            const s = db.createObjectStore(name, { keyPath: 'id' })
+            s.createIndex('project_id', 'project_id')
+          }
+        }
         if (!db.objectStoreNames.contains(STORES.sync_queue)) {
           // keyPath 'key' = "table:id" so repeated edits to a row COALESCE into
           // one pending entry (we push the row's latest local state).
@@ -276,7 +301,10 @@ export function getDb() {
           })
         }
       },
-    }).then(instrument)
+    }).then((raw) => {
+      _rawDb = raw
+      return instrument(raw)
+    })
   }
   return _dbPromise
 }

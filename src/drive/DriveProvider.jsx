@@ -31,6 +31,9 @@ export function DriveProvider({ children }) {
     events,
     locations,
     lexicon,
+    loreDocs,
+    constellations,
+    skyStars,
   } = useStore()
 
   const [connected, setConnected] = useState(false)
@@ -77,8 +80,12 @@ export function DriveProvider({ children }) {
         l: locations.map((x) => [x.id, x.character_id, x.place_id]),
         // Wörterbuch edits and imports trigger a backup too.
         lx: lexicon.map((x) => [x.id, x.updated_at]),
+        // Wissen and Sternbilder edits trigger a backup too.
+        wd: loreDocs.map((x) => [x.id, x.updated_at]),
+        sb: constellations.map((x) => [x.id, x.updated_at]),
+        st: skyStars.map((x) => [x.id, x.updated_at]),
       }),
-    [chapters, characters, places, events, locations, lexicon],
+    [chapters, characters, places, events, locations, lexicon, loreDocs, constellations, skyStars],
   )
 
   // Resolve an access token.

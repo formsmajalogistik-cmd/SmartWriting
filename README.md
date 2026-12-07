@@ -156,6 +156,20 @@ Adds `chapters.praemali_title`, `chapters.praemali_etymology`, and a
 characters keep the same provenance in `card.seed_meta` (no schema change).
 Re-runnable.
 
+### 1c-8. Wissen + Sternbilder tables
+For the library (nav **Wissen**) and the night sky (nav **Sternbilder**), run:
+
+```
+supabase/migrations/0022_wissen_sternbilder.sql
+```
+
+Creates/updates `lore_docs`, `constellations` (`character_id` → characters,
+`ON DELETE SET NULL`), `sky_stars` (one row per lesser star; brightness CHECK
+0–0.45 or 0.55–0.90) and `sky_chart` (one per project), each with the seed
+provenance fields, `ADD COLUMN IF NOT EXISTS` for every column, the
+`set_updated_at` trigger and user-scoped RLS. "Familiensterne" lives in
+`characters.card.family_constellation_id` (no schema change). Re-runnable.
+
 ### 1d. (Optional) Google Drive backup table
 Only needed if you offer the opt-in **Google Drive backup**. Run:
 
@@ -825,6 +839,72 @@ Mapping:
 - New names and aliases resolve in `#` autocomplete and Offene Namen at once.
 
 Tests: `npm run test:seedmerge`.
+
+## Wissen (library)
+
+Nav **Wissen**: the project's reference documents (`lore_docs`), grouped by
+category (Sprache, Welt, Kultur, plus your own — the category order lives in
+`projects.settings.loreCategories`). The reading view renders GitHub-flavoured
+Markdown (tables scroll inside the page, blockquotes, nested lists, IPA) at the
+same fixed width as the writing column, with a table of contents and jump links
+(collapsible on phones). **Bearbeiten** is a Markdown editor with autosave
+(debounced, "speichert … / gespeichert", saved on leave) plus a preview. New
+documents and categories, reorder (arrows; not counted as an edit), delete with
+confirmation. Documents appear in the global **Suche** with snippets (a click
+jumps to the heading above the match), in the ZIP export as
+`wissen/<kategorie>/<slug>.md` (front matter + body), in `world-data.json` and
+in the Drive backup.
+
+Import: **Export → Quellen-Import → Wissen** (or the icon in the view) reads the
+ten `seed/ilema/bibliothek/*.md` files (YAML front matter: title, slug,
+category, source, source_version), keyed by slug. The folder has no version
+number, so a short content hash stands in for it. A changed seed document you
+edited in the app is a Konflikt with a side-by-side line diff (unchanged
+stretches collapsed).
+
+## Sternbilder (night sky)
+
+Nav **Sternbilder**: the whole sky as SVG from the data — `constellations`
+(12; code stars at `(anchor.x + cumulative gaps, anchor.y − height)`, sky units,
+origin top-left, y downward), `sky_stars` (one row per lesser star: 950 unnamed
+soul stars + Edda and Petran) and `sky_chart` (size + code rules).
+
+**The brightness scale** (`src/lib/sky/brightness.js`, the ONE function used by
+rendering, import and editing): code stars core 2.43 / opacity 1 / #fff7e6 /
+strong glow; anchors 1.21 / 0.75 / #b8c4eb / no glow; lesser dim tier
+0.00–0.45 → core 0.32–1.02, opacity 0.25–0.80, #c9d4ef; the band 0.45–0.55 (the
+anchor level) is never produced; bright tier 0.55–0.90 → core 1.45–2.10,
+opacity 0.85–1.0, #ffe8c2 with a soft glow that stays smaller than a code
+star's; nothing above 0.90. Seed soul stars map back from their diameter and
+opacity (all land in the dim tier); Edda & Petran (core 1.92) land at 0.803.
+
+- **Ansehen** (never edits): Nacht / Tag (by day only lesser stars ≥ 0.40 stay,
+  faintly; constellations stay readable in their colours), labels, anchors
+  circled, pair brackets, star names; pan (drag), zoom (wheel / pinch / buttons).
+- **Bearbeiten**: click empty sky → new dim star; click a star → panel with
+  name, linked characters (searchable, several), notes, the brightness slider
+  (skips the anchor band, stops at 0.90), delete with confirmation; drag to
+  move. Warnings never block: within 3 units of a code star; a bright star
+  inside a constellation's area. Undo (button / Ctrl+Z) for create, move,
+  delete, brightness. Code stars and anchors only change in the constellation
+  detail.
+- **Constellation detail** (click a constellation or its label): measuring grid
+  (A–Z at 2-unit steps, anchor on the baseline), decoded name with ✓, editable
+  gaps, "Höhen aus Namen berechnen", anchor position, link to the god's card.
+- **Benannte Sterne**: searchable list (by star or linked character); a click
+  centres and highlights. On character cards: **Familiensterne** (constellation
+  selector, also a filter in the sky view) and **Sterne am Himmel** with "Am
+  Himmel zeigen".
+
+Import: **Export → Quellen-Import → Sternbilder** reads
+`seed/ilema/ilema-sternbilder.json` (keys: god / `soul:<i>` / `extra:<i>` /
+`chart`). The Familiensterne prefill comes from the seed's canon line "Amrex's
+family stars lie in Fire": if an Amrex card exists and its field is empty, the
+preview offers Nargea (Feuer). Constellations link to the god's card when one
+exists; the Edda star links to an "Edda" card. Constellations, all sky stars and
+the chart are in the export JSON and the Drive backup.
+
+Tests: `npm run test:sky`, `npm run test:library`.
 
 ## Praemali translator — lexicon merge architecture
 

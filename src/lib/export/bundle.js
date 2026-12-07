@@ -14,6 +14,7 @@ import {
   buildManuscriptMarkdown,
 } from './markdown.js'
 import { buildWorldJson } from './worldJson.js'
+import { docFilePath, toFrontMatterDoc } from '../library.js'
 import { characterImagePaths, primaryImagePath, portraitBundleName, isLocalOnlyPath } from '../portraits.js'
 
 const leafOf = (p) => String(p || '').split('/').pop()
@@ -62,6 +63,12 @@ export async function buildRecoverableBundle(snapshot, { getPortraitUrl, onProgr
     for (const ch of g.chapters) {
       addText(`chapters/${folder}/${chapterFileName(ch)}`, chapterToMarkdown(ch, snapshot), 'text/markdown')
     }
+  }
+
+  // Wissen: one Markdown file per library document (front matter + body),
+  // grouped by category — readable and re-importable.
+  for (const d of snapshot.loreDocs ?? []) {
+    addText(docFilePath(d), toFrontMatterDoc(d), 'text/markdown')
   }
 
   // Convenience: the whole manuscript compiled in book order.

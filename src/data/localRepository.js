@@ -25,6 +25,14 @@ import {
   makeLexiconEntry,
   cleanLexiconPatch,
   makeSeedImport,
+  makeLoreDoc,
+  cleanLoreDocPatch,
+  makeConstellation,
+  cleanConstellationPatch,
+  makeSkyStar,
+  cleanSkyStarPatch,
+  makeSkyChart,
+  cleanSkyChartPatch,
   nowIso,
 } from './types.js'
 import { applyMergeOps } from '../lib/seedMerge.js'
@@ -39,7 +47,46 @@ const SEED_TARGETS = {
   characters: { store: STORES.characters, make: makeCharacter, spread: true },
   relationships: { store: STORES.relationships, make: (o) => makeRelationship(o) },
   chapters: { store: STORES.chapters, make: null },
+  // Upsert targets of the Wissen / Sternbilder seeds.
+  lore_docs: { store: STORES.lore_docs, make: makeLoreDoc, clean: cleanLoreDocPatch },
+  constellations: { store: STORES.constellations, make: makeConstellation, clean: cleanConstellationPatch },
+  sky_stars: { store: STORES.sky_stars, make: makeSkyStar, clean: cleanSkyStarPatch },
+  sky_chart: { store: STORES.sky_chart, make: makeSkyChart, clean: cleanSkyChartPatch },
 }
+
+// Plain per-project CRUD for one store (list / create / update / delete).
+function crud(store, make, clean, sort) {
+  return {
+    async list(projectId) {
+      const rows = await byProject(store, projectId)
+      return sort ? rows.sort(sort) : rows
+    },
+    async create(projectId, opts = {}) {
+      const db = await getDb()
+      const row = make({ project_id: projectId, ...opts })
+      if (opts.id) row.id = opts.id // undo of a delete re-creates the same row
+      await db.put(store, row)
+      return row
+    },
+    async update(id, patch) {
+      const db = await getDb()
+      const existing = await db.get(store, id)
+      if (!existing) throw new Error(`${store} ${id} not found`)
+      const updated = { ...existing, ...clean(patch), updated_at: nowIso() }
+      await db.put(store, updated)
+      return updated
+    },
+    async remove(id) {
+      const db = await getDb()
+      await db.delete(store, id)
+    },
+  }
+}
+const byOrder = (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || String(a.title ?? a.god_name ?? '').localeCompare(String(b.title ?? b.god_name ?? ''), 'de')
+const LORE = crud(STORES.lore_docs, makeLoreDoc, cleanLoreDocPatch, byOrder)
+const CONST = crud(STORES.constellations, makeConstellation, cleanConstellationPatch, byOrder)
+const STARS = crud(STORES.sky_stars, makeSkyStar, cleanSkyStarPatch)
+const CHART = crud(STORES.sky_chart, makeSkyChart, cleanSkyChartPatch, (a, b) => String(a.created_at).localeCompare(String(b.created_at)))
 
 async function byProject(store, projectId) {
   const db = await getDb()
@@ -86,6 +133,10 @@ export function createLocalRepository() {
         STORES.timeline_entries,
         STORES.lexicon,
         STORES.seed_imports,
+        STORES.lore_docs,
+        STORES.constellations,
+        STORES.sky_stars,
+        STORES.sky_chart,
       ]) {
         const rows = await db.getAllFromIndex(store, 'project_id', id)
         const tx = db.transaction(store, 'readwrite')
@@ -348,6 +399,13 @@ export function createLocalRepository() {
         const rtx = db.transaction(STORES.relationships, 'readwrite')
         await Promise.all(rels.map((r) => rtx.store.delete(r.id)))
         await rtx.done
+      }
+      // Its constellation link is released (server: ON DELETE SET NULL).
+      const cons = (await db.getAll(STORES.constellations)).filter((c) => c.character_id === id)
+      if (cons.length) {
+        const ctx = db.transaction(STORES.constellations, 'readwrite')
+        await Promise.all(cons.map((c) => ctx.store.put({ ...c, character_id: null })))
+        await ctx.done
       }
       await db.delete(STORES.characters, id)
     },
@@ -775,6 +833,23 @@ export function createLocalRepository() {
     async deleteLexiconEntry(id) {
       const db = await getDb()
       await db.delete(STORES.lexicon, id)
+    },
+
+    // ---- Wissen (lore_docs) ------------------------------------------------
+    listLoreDocs: LORE.list,
+    createLoreDoc: LORE.create,
+    updateLoreDoc: LORE.update,
+    deleteLoreDoc: LORE.remove,
+
+    // ---- Sternbilder -------------------------------------------------------
+    listConstellations: CONST.list,
+    updateConstellation: CONST.update,
+    listSkyStars: STARS.list,
+    createSkyStar: STARS.create,
+    updateSkyStar: STARS.update,
+    deleteSkyStar: STARS.remove,
+    async getSkyChart(projectId) {
+      return (await CHART.list(projectId))[0] || null
     },
 
     // ---- Seed import: apply confirmed writes + the import log ------------

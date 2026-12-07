@@ -17,7 +17,9 @@
     "test:titles": "node src/lib/titles.test.mjs",
     "test:seedimport": "node src/lib/seedImport.test.mjs",
     "test:woerterbuch": "node src/lib/woerterbuch.test.mjs",
-    "test:seedmerge": "node src/lib/seedMerge.test.mjs"
+    "test:seedmerge": "node src/lib/seedMerge.test.mjs",
+    "test:sky": "node src/lib/sky/sky.test.mjs",
+    "test:library": "node src/lib/library.test.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
